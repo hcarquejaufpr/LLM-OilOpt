@@ -1,0 +1,245 @@
+{
+  "natureza": "Leitura de objetos Git; nenhuma avaliacao ou ajuste executado",
+  "historico": [
+    {
+      "commit": "d86a2155d2c1035060f5a3424f4b917da90c611f",
+      "author_time": "2026-10-22T12:43:24-03:00",
+      "commit_time": "2026-10-22T12:43:24-03:00",
+      "title": "Registra desenvolvimento das camadas 1 e 2 do P2",
+      "model_blob_sha256": "9bfa7caee93e273cfe8ce4304f76ab8196ae365792d880001163faa40f657b7e",
+      "n_calibration": 39,
+      "n_development": 12,
+      "n_refit": 51,
+      "sources": {
+        "layer1_dataset": "032d510f672a48d4c8b57b5cce64d3159860690cb2dc554d99a0b1feabdca2e6",
+        "layer1_models": "f8d7128e67065ba46c4e32da8cfd0ee357d1b474cacedd85aec4dc5ddac52721",
+        "stage2_results": "df0e2a218a103ca93a1eb2bea40c8ff403142c95e3ff6fb7422d3c57a5644795",
+        "e1_results": "88d2750cbcb4aea98a07ded67624c2ccb0dc9231f2b7502e66145a0470073787",
+        "e3_results": "cbe1aab65ef078678d16c0165d6fc96651a0d7a052c53cf309958ab45ee32812",
+        "old_direct_surrogate": "d27af4fc6a3565679c2ed3a819060a80e8f00e2c3564ca5b0b6a8a5e79be876e"
+      },
+      "FOPT": {
+        "family": "linear_8d_plus_total2",
+        "feature_names": [
+          "intercept",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "rtotal2"
+        ],
+        "coefficients": [
+          501555.5938340376,
+          -14719.837617462217,
+          235.1707114443161,
+          1599.6347095184774,
+          318.9085949158334,
+          570.0842702497193,
+          1606.473270241966,
+          1703.0746679149643,
+          1783.656679566027,
+          -167.73716538798362
+        ],
+        "refit_n": 51,
+        "calibration_LOO_RMSE": 276.19167458320896,
+        "development_E3_oracle_RMSE": 430.21515219849346,
+        "development_E3_e2e_RMSE": 223.4126720866535,
+        "refit_oracle_metrics": {
+          "n": 51,
+          "MAE": 112.66220559149082,
+          "RMSE": 159.58192763911015,
+          "max_abs": 454.74619757867185,
+          "bias": -1.906015563244913e-10
+        }
+      }
+    },
+    {
+      "commit": "30506a580c2ac2a0742b4239da2122f2b478d631",
+      "author_time": "2026-10-22T12:47:13-03:00",
+      "commit_time": "2026-10-22T12:47:13-03:00",
+      "title": "Refina arquitetura P2 com previsao agregada de FWIT",
+      "model_blob_sha256": "57fb613eb8014dc4e130dcfcf2eb8e7d2200870c1695bd9b0e8ea41bc58aafb0",
+      "n_calibration": 39,
+      "n_development": 12,
+      "n_refit": 51,
+      "sources": {
+        "layer1_dataset": "032d510f672a48d4c8b57b5cce64d3159860690cb2dc554d99a0b1feabdca2e6",
+        "layer1_models": "e1ab687f27768bd808badfa05f35f335d0a28e88b6d3e6a1e73c1a6e42956016",
+        "stage2_results": "df0e2a218a103ca93a1eb2bea40c8ff403142c95e3ff6fb7422d3c57a5644795",
+        "e1_results": "88d2750cbcb4aea98a07ded67624c2ccb0dc9231f2b7502e66145a0470073787",
+        "e3_results": "cbe1aab65ef078678d16c0165d6fc96651a0d7a052c53cf309958ab45ee32812",
+        "old_direct_surrogate": "d27af4fc6a3565679c2ed3a819060a80e8f00e2c3564ca5b0b6a8a5e79be876e"
+      },
+      "FOPT": {
+        "family": "linear_8d_plus_total2",
+        "feature_names": [
+          "intercept",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "rtotal2"
+        ],
+        "coefficients": [
+          501555.5938340376,
+          -14719.837617462217,
+          235.1707114443161,
+          1599.6347095184774,
+          318.9085949158334,
+          570.0842702497193,
+          1606.473270241966,
+          1703.0746679149643,
+          1783.656679566027,
+          -167.73716538798362
+        ],
+        "refit_n": 51,
+        "calibration_LOO_RMSE": 276.19167458320896,
+        "development_E3_oracle_RMSE": 430.21515219849346,
+        "development_E3_e2e_RMSE": 223.4126720866535,
+        "refit_oracle_metrics": {
+          "n": 51,
+          "MAE": 112.66220559149082,
+          "RMSE": 159.58192763911015,
+          "max_abs": 454.74619757867185,
+          "bias": -1.906015563244913e-10
+        }
+      }
+    },
+    {
+      "commit": "0861f040fe481ab14be4bef9d0a914a711c8c0f3",
+      "author_time": "2026-10-22T12:49:53-03:00",
+      "commit_time": "2026-10-22T12:49:53-03:00",
+      "title": "Corrige avaliacao end-to-end sem refit no E3",
+      "model_blob_sha256": "57fb613eb8014dc4e130dcfcf2eb8e7d2200870c1695bd9b0e8ea41bc58aafb0",
+      "n_calibration": 39,
+      "n_development": 12,
+      "n_refit": 51,
+      "sources": {
+        "layer1_dataset": "032d510f672a48d4c8b57b5cce64d3159860690cb2dc554d99a0b1feabdca2e6",
+        "layer1_models": "e1ab687f27768bd808badfa05f35f335d0a28e88b6d3e6a1e73c1a6e42956016",
+        "stage2_results": "df0e2a218a103ca93a1eb2bea40c8ff403142c95e3ff6fb7422d3c57a5644795",
+        "e1_results": "88d2750cbcb4aea98a07ded67624c2ccb0dc9231f2b7502e66145a0470073787",
+        "e3_results": "cbe1aab65ef078678d16c0165d6fc96651a0d7a052c53cf309958ab45ee32812",
+        "old_direct_surrogate": "d27af4fc6a3565679c2ed3a819060a80e8f00e2c3564ca5b0b6a8a5e79be876e"
+      },
+      "FOPT": {
+        "family": "linear_8d_plus_total2",
+        "feature_names": [
+          "intercept",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "rtotal2"
+        ],
+        "coefficients": [
+          501555.5938340376,
+          -14719.837617462217,
+          235.1707114443161,
+          1599.6347095184774,
+          318.9085949158334,
+          570.0842702497193,
+          1606.473270241966,
+          1703.0746679149643,
+          1783.656679566027,
+          -167.73716538798362
+        ],
+        "refit_n": 51,
+        "calibration_LOO_RMSE": 276.19167458320896,
+        "development_E3_oracle_RMSE": 430.21515219849346,
+        "development_E3_e2e_RMSE": 223.4126720866535,
+        "refit_oracle_metrics": {
+          "n": 51,
+          "MAE": 112.66220559149082,
+          "RMSE": 159.58192763911015,
+          "max_abs": 454.74619757867185,
+          "bias": -1.906015563244913e-10
+        }
+      }
+    },
+    {
+      "commit": "0605b5cc102f83d04706d5fe3225107ed6ee8b50",
+      "author_time": "2026-10-22T19:33:09-03:00",
+      "commit_time": "2026-10-22T19:33:09-03:00",
+      "title": "research: consolidate P2 architecture hypotheses and audit trail",
+      "model_blob_sha256": "8e0492cff7bbe3fc206db241321f7704f6ce641276bd5c53e80d79f1da62df9c",
+      "n_calibration": 39,
+      "n_development": 12,
+      "n_refit": 51,
+      "sources": {
+        "layer1_dataset": "032d510f672a48d4c8b57b5cce64d3159860690cb2dc554d99a0b1feabdca2e6",
+        "layer1_models": "6407cfbce1f1c6ad1ba04ea3435ecedc7fcd8c8ad9d9fe90a8b630bdadc259a9",
+        "stage2_results": "df0e2a218a103ca93a1eb2bea40c8ff403142c95e3ff6fb7422d3c57a5644795",
+        "e1_results": "88d2750cbcb4aea98a07ded67624c2ccb0dc9231f2b7502e66145a0470073787",
+        "e3_results": "cbe1aab65ef078678d16c0165d6fc96651a0d7a052c53cf309958ab45ee32812",
+        "old_direct_surrogate": "d27af4fc6a3565679c2ed3a819060a80e8f00e2c3564ca5b0b6a8a5e79be876e"
+      },
+      "FOPT": {
+        "family": "linear_8d_plus_total2",
+        "feature_names": [
+          "intercept",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "rtotal2"
+        ],
+        "coefficients": [
+          501555.5938340376,
+          -14719.837617462217,
+          235.1707114443161,
+          1599.6347095184774,
+          318.9085949158334,
+          570.0842702497193,
+          1606.473270241966,
+          1703.0746679149643,
+          1783.656679566027,
+          -167.73716538798362
+        ],
+        "refit_n": 51,
+        "calibration_LOO_RMSE": 276.19167458320896,
+        "development_E3_oracle_RMSE": 430.21515219849346,
+        "development_E3_e2e_RMSE": 211.50070023116936,
+        "refit_oracle_metrics": {
+          "n": 51,
+          "MAE": 112.66220559149082,
+          "RMSE": 159.58192763911015,
+          "max_abs": 454.74619757867185,
+          "bias": -1.906015563244913e-10
+        }
+      }
+    }
+  ],
+  "modelo_atual": "03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_MODELOS.json",
+  "codigo": "03_Modelo_Reduzido/P2_ARTIGO_20261022/camada2_reservoir.py",
+  "cenarios_E3": [
+    "P2E3_620_A",
+    "P2E3_620_B",
+    "P2E3_620_C",
+    "P2E3_620_D",
+    "P2E3_628_A",
+    "P2E3_628_B",
+    "P2E3_628_C",
+    "P2E3_628_D",
+    "P2E3_636_A",
+    "P2E3_636_B",
+    "P2E3_636_C",
+    "P2E3_636_D"
+  ]
+}

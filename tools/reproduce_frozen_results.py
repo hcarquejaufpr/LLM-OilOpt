@@ -108,6 +108,16 @@ def audit():
         frozen_physics.append({'case':x['policy'],'FOPT':x['FOPT_OPM_sm3'],'FWIT':x['FWIT_OPM_sm3'],'FWIT_budget_ok':x['FWIT_budget_ok']})
     assert len(frozen_physics)==7 and sum(x['FWIT_budget_ok'] for x in frozen_physics)==4
     out['seven_complementary_OPM_runs']=frozen_physics
+    model=load(ARC/'03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_MODELOS.json')['models']['FOPT']
+    assert model['development_E3_e2e_RMSE']==211.50070023116936
+    assert model['refit_oracle_metrics']['RMSE']==159.58192763911015
+    out['FOPT_saved_metrics']={'development_E3_e2e_RMSE':model['development_E3_e2e_RMSE'],'refit_oracle_RMSE':model['refit_oracle_metrics']['RMSE']}
+    temporal=ROOT/'revised-paper/temporal-cal51/series_temporais_cal51.csv.gz'
+    with gzip.open(temporal,'rt') as f: reports=list(csv.DictReader(f))
+    partial=[r for r in reports if 0<float(r['WWIR_sm3_day'])<float(r['requested_sm3_day'])-1e-4]
+    assert len(reports)==48960 and len({r['case_id'] for r in reports})==51
+    assert len(partial)==2708 and all(float(r['WBHP_barsa'])>=419.999 for r in partial)
+    out['selected_temporal_calibration_association']={'reports':len(reports),'partial_reports':len(partial),'all_partial_pressure_ge419_999':True,'causal_claim':False}
     return out
 
 if __name__=='__main__':

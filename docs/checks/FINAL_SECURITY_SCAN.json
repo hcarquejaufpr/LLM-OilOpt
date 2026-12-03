@@ -1,0 +1,19 @@
+{
+  "files_screened": 2512,
+  "findings": [],
+  "symlinks": [],
+  "forbidden_file_types": [],
+  "syntax_errors": [],
+  "patterns": [
+    "private_key",
+    "github_token",
+    "openai_key",
+    "aws_access_key",
+    "bearer_value",
+    "personal_home",
+    "personal_mount",
+    "windows_personal_path"
+  ],
+  "method": "Text and decompressed gzip screening plus Python AST/JSON syntax; no archived program executed",
+  "limitations": "Not a formal proof of absence of every secret or private datum. Public author metadata and generic /home/pilot are intentional. Old already-published tags are preserved; this screen applies to the proposed tag tree."
+}

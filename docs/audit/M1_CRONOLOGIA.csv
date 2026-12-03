@@ -1,0 +1,23 @@
+data,hora_Brasilia,evento_e_evidencia
+2026-10-24,00:41–01:25,geração das 16 respostas P2 v3. Elas antecedem o desenvolvimento do executável M1.
+2026-10-24,01:33:05,"pedido de HC para avaliação cega, sem mapa ou metadados reveladores (EV 4225)."
+2026-10-24,01:38:11.926,criação do executável e da rubrica; primeira versão SHA edeac0d…875a7 (EV 4394; VC).
+2026-10-24,01:41:12.072,primeira aplicação aos 16 candidatos: 0 PASS/16 FAIL (EV 4408).
+2026-10-24,01:41:21–01:41:37,buscas em solve.py/evidence.json do pacote; o resultado sobre normalizações inclui trechos dos 16 candidatos (EV 4529).
+2026-10-24,01:41:37.015,exposição dos dois marcadores B no resultado EV 4532.
+2026-10-24,01:41:45–01:41:49,"evidence.json de C01, C04, C13 e solve.py de C11 inspecionados individualmente (EV 4538–4541; resultados 4583,4589,4592,4595)."
+2026-10-24,01:41:57,"buscas dirigidas por limites auxiliares em C01, C11, C13 (EV 4601–4603)."
+2026-10-24,01:42:53.144,"ajuste 1: amplia padrões textuais de capacidade e normalizações nos critérios C03–C06; detector passa a ignorar comentários # e reconhecer nomes d/deficit e r/realized; corrige padrão de constraints; C23 deixa de exigir R01 e exige apenas JSON parseável, registrando ausência R01 como observação (EV 4651/4666)."
+2026-10-24,01:45:47.583,"segunda aplicação aos 16: 8 PASS/8 FAIL. FAIL em C01, C03, C04, C05, C06, C08, C09, C10 (EV 4680)."
+2026-10-24,01:46:13.840,"ajuste 2: aprovação no teste pontual P3 força PASS nos critérios C03, C04, C05, C06, C07, C08, C12, C13, C15 (EV 4686/4701). O agente registra usar a evidência dos testes públicos dos 15 candidatos (EV 4685). Não há aplicação integral autônoma observada dessa versão antes do ajuste 3."
+2026-10-24,01:46:30–01:46:40,diagnóstico do detector em C01 e C11 (EV 4706/4723).
+2026-10-24,01:46:56–01:46:57,"diagnóstico adicional identifica que o detector casou uma docstring de C01, não uma restrição real (EV 4728/4737)."
+2026-10-24,01:47:06,inspeção de C13 e busca de limites no pacote (EV 4742/4743).
+2026-10-24,01:47:34.987,ajuste 3: remoção de docstrings de aspas triplas antes do detector de limites (EV 4776/4791).
+2026-10-24,01:50:32.820,terceira aplicação aos 16: 15 PASS/1 FAIL; C01 falha nos critérios C04 e C20 (EV 4805).
+2026-10-24,01:50:55,busca dirigida de Q/own no solve.py de C01 (EV 4811).
+2026-10-24,01:51:41.770,"ajuste 4: qsum passa a satisfazer o ramo q_formula de C04; adiciona categoria e mensagem do erro P3 em C20, incluindo clipping e FOPT_coherence (EV 4831/4856)."
+2026-10-24,01:54:38.465,"quarta aplicação aos 16: 15 PASS/1 FAIL; C01 falha somente C20/clipping (EV 4870). O último ajuste remove uma justificativa de reprovação, mas não muda o total PASS/FAIL."
+2026-10-24,01:55:40,"congelamento semântico cdd1a4d (EV 4958), depois da exposição e dos ajustes."
+2026-10-24,01:57:01.181,autorização humana para abertura formal do mapa (EV 4968).
+2026-10-24,01:58:51,"registro do unblinding em 1cc3f27 (EV 5022), depois das decisões finais."

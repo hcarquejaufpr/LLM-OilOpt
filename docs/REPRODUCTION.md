@@ -13,3 +13,24 @@ Candidate execution is excluded from the portable route. The archived replay rec
 Physical reruns require an independently authorized Egg deck and includes, recorded input hashes, OPM Flow and `opm.io.ecl.ESmry`, matching horizon, pressure controls and simulator environment. No deck or simulator binary is redistributed. Reported-time WWIR averages and cumulative FWIT are different quantities.
 
 Figure environment: NumPy2.3.5,Matplotlib3.11.2,Pillow13.0.0. Historical preliminary code records other SciPy/HiGHS versions; do not merge those environments. Dependency pins describe recorded versions; installation/full experimental replay were not performed for this release.
+
+
+## Figures 2 and 3 and replaced tables
+
+Archived originals: revised-paper/archive/07_Artigo_Codex/REVISAO_ITEM_5_5_20261203/. Full S1/S2/S3 and original well tables are included. The portable adapter only changes source/output locations; numeric plotting/calculation logic is unchanged.
+
+With the recorded optional requirements-figures.txt environment, run:
+
+```bash
+python3 tools/reproduce_figures.py --output-dir /tmp/llm-oilopt-figures
+```
+
+The output must be outside the release tree. This renders PNG/SVG/PDF and recomputes table percentages from saved values; it does not run experiments. The audit used NumPy2.3.5, Matplotlib3.11.2 and Pillow13.0.0: 118 checks passed. Tables and PNG pixels matched the archived versions; PDF/SVG bytes may contain rendering metadata, so byte-identical PDFs across environments are not promised.
+
+## Documentary temporal extract
+
+revised-paper/temporal-cal51/series_temporais_cal51.csv.gz contains only the51 selected calibration/development case IDs,120 times and8 wells. Its extractor reads pre-existing summary outputs, never Flow; its historical paths/input hashes need authorized external outputs for replay. The portable arithmetic tool checks the published extract directly. The 157 original files checked during extraction retained their hashes.
+
+## Historical M1 source
+
+docs/history/m1/ contains five recovered source snapshots. Do not confuse these with five independent evaluators. The executable original M1 and M1–M4 analyzer are also archived at their research-relative paths so retrospective imports have their documented source. No evaluator was rerun in preparing this candidate.

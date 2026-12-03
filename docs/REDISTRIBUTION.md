@@ -1,9 +1,9 @@
-# Redistribution review
+# Rights and security boundary
 
-Included: project-authored code, model parameters, generated candidate artifacts, evaluation records and simulation-derived tables. Existing MIT retained. Public citation authors are intentional.
+Project-authored code, coefficients, numerical results and author-created Figures 2/3 retain the existing MIT license. MIT does not override third-party rights.
 
-Excluded: Egg `.DATA` reservoir decks and `.INC` property/geology files, simulator binaries/packages, third-party papers/templates, article drafts, full agent event streams, authentication/environment files, account data, caches and compiled Python. Full binary simulator outputs are not bundled; extracted evidence is provided.
+Figure 1 components under revised-paper/manuscript-figures/ were extracted unmodified from the author-supplied manuscript labelled CC BY 4.0; attribute Henrique Carqueja and Cassius Tadeu Scarpin, 2026, with the source-PDF hash in FIGURE1_PROVENANCE.json. They are excluded from the MIT blanket. The whole PDF and journal branding are not redistributed. The known count erratum is documented and requires author correction before final approval.
 
-MIT does not override third-party rights. Exact physical reruns require an independently authorized deck; its expected hashes are retained. No new license for the external Egg model is asserted.
+Excluded: Egg .DATA decks, .INC geological inputs, external tar archives, simulator binaries, third-party papers/templates, full manuscripts, raw agent event streams/databases, account state, authentication/environment files, caches and compiled Python. Local-session IDs were removed from curated public metadata; scientific candidate/run IDs and source hashes are intentionally retained.
 
-Publication path normalization is documented file-by-file. Numerical scientific values are preserved. Source and publication hashes are separate; historical inner manifests are source evidence rather than checksums for normalized bytes. Automated screening does not certify absence of all possible confidential material.
+See EGG_MODEL_PROVENANCE.md for the verified FlowNet member identity and unresolved external-terms boundary. Exact physical replay requires independently authorized inputs. Automated secret/path screening and manual selection reduce risk but cannot certify an absolute absence of every possible confidential string. Author names/affiliations in citation metadata and /home/pilot inside the recorded container interface are intentional public metadata, not personal host paths.

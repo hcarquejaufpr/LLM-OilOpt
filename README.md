@@ -13,6 +13,10 @@ python3 tools/reproduce_frozen_results.py
 
 These commands check release hashes and recompute paired counts, exact McNemar tests, exploration counts, calibration deficits, minimum-dispersion optimality identities and physical comparison differences from archived results. They do not import candidate programs, fit models, run optimizers, OPM or LLM sessions. Optional `--output FILE.json` saves the arithmetic report outside archived evidence.
 
+## Revised manuscript audit
+
+The supplied 24-page revised PDF has now been audited. See docs/ARTICLE_CORRESPONDENCE.md for remaining author corrections, including 666 complete simulations, Equation (14), the version DOI and retrospective N1/N2 labeling. This is a local candidate pending explicit publication approval. No new DOI has been assigned.
+
 ## Structure
 
 - `benchmark/p2-v3/`: previously published N0 public problem, reference solver, 16 candidate artifacts and evaluation records.
@@ -51,3 +55,10 @@ Own code/results retain MIT. Third-party reservoir decks, includes, simulator bi
 ## Citation
 
 Existing archives: [v1.0-paper](https://github.com/hcarquejaufpr/LLM-OilOpt/releases/tag/v1.0-paper), DOI[10.5281/zenodo.23865034](https://doi.org/10.5281/zenodo.23865034); [v1.0.1](https://github.com/hcarquejaufpr/LLM-OilOpt/releases/tag/v1.0.1), DOI[10.5281/zenodo.23897265](https://doi.org/10.5281/zenodo.23897265). Concept DOI[10.5281/zenodo.23865033](https://doi.org/10.5281/zenodo.23865033). None is the DOI of this proposed new version.
+
+
+## Figures, full tables and documentary additions
+
+Figures 2/3, their generator and full S1/S2/S3 replaced tables are under revised-paper/archive/07_Artigo_Codex/REVISAO_ITEM_5_5_20261203/. Use `python3 tools/reproduce_figures.py --output-dir /tmp/llm-oilopt-figures` with requirements-figures.txt; the release tree is protected from output writes. Figure1 components are separately attributed CC BY4.0 and carry the supplied count erratum; no editable diagram source is claimed.
+
+Five historical M1 source versions are in docs/history/m1/; curated M1/RMSE/FWIT documentary evidence is in docs/audit/. The selected temporal-cal51 extract contains48,960 reports and verifies2,708 partial-rate observations with simultaneous WBHP>=419.999bar. No physical simulation was rerun to obtain this extract.

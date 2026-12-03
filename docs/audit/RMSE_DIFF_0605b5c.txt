@@ -1,0 +1,74 @@
+commit 0605b5cc102f83d04706d5fe3225107ed6ee8b50
+Author: hcarquejaufpr <206626865+hcarquejaufpr@users.noreply.github.com>
+Date:   Thu Oct 22 19:33:09 2026 -0300
+
+    research: consolidate P2 architecture hypotheses and audit trail
+
+diff --git a/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_CV.csv b/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_CV.csv
+index 400d5fc..4263d3b 100644
+--- a/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_CV.csv
++++ b/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_CV.csv
+@@ -1,7 +1,7 @@
+ target,family,parameters,rank,eligible,LOO_RMSE,LOO_MAE,E3_oracle_RMSE,E3_oracle_MAE,E3_e2e_RMSE,E3_e2e_MAE
+-FOPT,linear_8d,9,9,True,277.6862765164202,188.7352514071405,707.9630123445675,686.7741487526849,471.9830807211666,370.8600763320089
+-FOPT,linear_8d_plus_total2,10,10,True,276.19167458320896,188.22408909573167,430.21515219849346,414.06570307012106,223.4126720866535,178.18716469788342
+-FOPT,quadratic_additive_8d,17,17,True,181.47915539992312,127.27016731399672,531.5525772240343,458.25986420326325,821.052564269299,741.8930811014579
+-FWIT,total_real_linear,2,2,True,58.86695473003198,33.55626737993831,205.29503795490206,145.51679819166506,901.7072300881026,677.9609694683846
+-FWIT,total_real_quadratic,3,3,True,58.26066766414925,34.190237287437924,203.61423387953567,147.2711245144795,904.930340008577,681.6340814067516
+-FWIT,linear_8d,9,9,True,39.004910883367494,28.27566041252934,230.7288858734842,147.41195698594674,5847.697685816309,4661.115657611401
++FOPT,linear_8d,9,9,True,277.6862765164202,188.7352514071405,707.9630123445675,686.7741487526849,396.6741755167993,309.36832972475776
++FOPT,linear_8d_plus_total2,10,10,True,276.19167458320896,188.22408909573167,430.21515219849346,414.06570307012106,211.50070023116936,185.48530654507826
++FOPT,quadratic_additive_8d,17,17,True,181.47915539992312,127.27016731399672,531.5525772240343,458.25986420326325,1015.7721313726194,941.646671992227
++FWIT,total_real_linear,2,2,True,58.86695473003198,33.55626737993831,205.29503795490206,145.51679819166506,12234.977833937803,11745.53515876104
++FWIT,total_real_quadratic,3,3,True,58.26066766414925,34.190237287437924,203.61423387953567,147.2711245144795,12235.404730980892,11747.957528957166
++FWIT,linear_8d,9,9,True,39.004910883367494,28.27566041252934,230.7288858734842,147.41195698594674,10288.80583404851,9156.52591380477
+diff --git a/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_MODELOS.json b/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_MODELOS.json
+index 64ce246..500b650 100644
+--- a/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_MODELOS.json
++++ b/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_MODELOS.json
+@@ -6,7 +6,7 @@
+   "refit_n": 51,
+   "sources": {
+     "layer1_dataset": "032d510f672a48d4c8b57b5cce64d3159860690cb2dc554d99a0b1feabdca2e6",
+-    "layer1_models": "e1ab687f27768bd808badfa05f35f335d0a28e88b6d3e6a1e73c1a6e42956016",
++    "layer1_models": "6407cfbce1f1c6ad1ba04ea3435ecedc7fcd8c8ad9d9fe90a8b630bdadc259a9",
+     "stage2_results": "df0e2a218a103ca93a1eb2bea40c8ff403142c95e3ff6fb7422d3c57a5644795",
+     "e1_results": "88d2750cbcb4aea98a07ded67624c2ccb0dc9231f2b7502e66145a0470073787",
+     "e3_results": "cbe1aab65ef078678d16c0165d6fc96651a0d7a052c53cf309958ab45ee32812",
+@@ -43,7 +43,7 @@
+       "refit_n": 51,
+       "calibration_LOO_RMSE": 276.19167458320896,
+       "development_E3_oracle_RMSE": 430.21515219849346,
+-      "development_E3_e2e_RMSE": 223.4126720866535,
++      "development_E3_e2e_RMSE": 211.50070023116936,
+       "refit_oracle_metrics": {
+         "n": 51,
+         "MAE": 112.66220559149082,
+@@ -65,7 +65,7 @@
+       "refit_n": 51,
+       "calibration_LOO_RMSE": 58.86695473003198,
+       "development_E3_oracle_RMSE": 205.29503795490206,
+-      "development_E3_e2e_RMSE": 901.7072300881026,
++      "development_E3_e2e_RMSE": 12234.977833937803,
+       "refit_oracle_metrics": {
+         "n": 51,
+         "MAE": 58.82422949916537,
+diff --git a/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_RELATORIO.md b/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_RELATORIO.md
+index 180cc41..fee4856 100644
+--- a/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_RELATORIO.md
++++ b/03_Modelo_Reduzido/P2_ARTIGO_20261022/P2_CAMADA2_RELATORIO.md
+@@ -1,11 +1,11 @@
+ # P2 Camada 2 — realized_mean → FOPT/FWIT
+ 
+-**Status:** desenvolvimento; E2 não usado no ajuste. E3 é validação de desenvolvimento.
++**Status:** desenvolvimento; E2 não usado no ajuste. E3 é validação de desenvolvimento sem refit da Camada 1.
+ 
+ |Resposta|Família|RMSE LOO calib.|RMSE E3 oracle|RMSE E3 end-to-end|RMSE surrogate direto antigo E3|
+ |---|---|---:|---:|---:|---:|
+-|FOPT|linear_8d_plus_total2|276.192|430.215|223.413|692.382|
+-|FWIT|total_real_linear|58.867|205.295|901.707|7782.235|
++|FOPT|linear_8d_plus_total2|276.192|430.215|211.501|692.382|
++|FWIT|total_real_linear|58.867|205.295|12234.978|7782.235|
+ 
+ ## Leitura
+ - **Oracle:** usa realized_mean observado no OPM para testar se a representação física resolve o erro.
