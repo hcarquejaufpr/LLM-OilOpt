@@ -1,0 +1,29 @@
+Parecer estatístico e metodológico do PDF referência
+
+Escopo: N0/N1/N2 originais, M1–M4, replicação N2, verificações pontuais/sensibilidades, literatura contextual e conclusões. Somente leitura de fontes; nenhum candidato, solver, avaliador ou simulador foi executado. Foram recontados os rótulos já gravados em JSON para conferir denominadores.
+
+Leitura visual integral das páginas 10–17,18–19,20–21. Texto das páginas 1–2,11–16,18–21 lido integralmente; o agente principal completa a leitura visual das demais páginas. A extração contém24 páginas de conteúdo e um segmento final vazio; a numeração usada é a impressa do PDF.
+
+Resultado: as principais correções estatísticas e metodológicas das auditorias anteriores foram incorporadas. M1 não é apresentado como cegamento perfeito, há dois marcadores B explicitados e ausência de influência causal demonstrada. FWIT em M3 é descrito com5 sinais favoráveisA,1B,1empate,p = 0,21875, medianasiguais e médiaB. C01 não é tratado como cinco falhas substantivas; M2–M4 se restringem a N0. Alias/snapshot foram distinguidos. Replicação é verificação pontual e não certificação de equivalência;395 políticas não são observações independentes. Sensibilidades permanecem posteriores, e a limitação da automatização integral está declarada.
+
+Achados relevantes:
+1. A Tabela 3 traz números corretos da aplicação retrospectiva do instrumento histórico em N1/N2, mas esse caráter retrospectivo não está expresso na metodologia ou na legenda. A fonte RESULTADOS_AB_HISTORICO.json é explícita: “Post-hoc complementary historical evaluator; original and strict protocols preserved”. O relatório de origem preserva5 FAIL/59 PENDING principais. Correção mínima: acrescentar queN1/N2 resultam de aplicação retrospectiva, sem substituir a triagem principal. Não trocar esses números pelas taxas de outro instrumento.
+2. Seção4.8 aponta novos artefatos à release/DOI v1.0-paper, que antecede campanhas e análises ampliadas. A nova publicação deve ter versão e DOIpróprios, sem reatribuir dados novos ao registro histórico. O manuscrito foi mantido intacto; é uma recomendação para oautor.
+
+Achados editoriais:
+3. M3 é descrito como valores “calculados pela LLM”; preferir “calculados pelas formulações geradas pela LLM”.
+4. Tabela 4p.16 tem cabeçalhos repetidos dentro da mesma página, entreA/B e antes das diferenças. Pode simplificar sem afetar resultados.
+
+Achado colateral comunicado ao coordenador: Eq.(14)p.10 está renderizada semΣq_i=Q_k; a linha mostraΣQ_k, faltando variável e igualdade. Correção deve ser classificada pela auditoria matemática; não é divergência de cálculo das fontes.
+
+Denominadores conferidos:
+OriginalN0/N1/N2: 16+32+32=80 sessões/40 pares.
+Replicação:79 sessões/39 pares completos+1 B sem par.
+Total consideradas:159 sessões/79 pares+1 sem par.
+Primário replicação:380/395pontos sem violação,5violação,10insuficientes;75/79 sessões completas. No pareamentoA36/B38de 39,p = 0,625;75inclui umaBsem par.
+Sensibilidade recupera10 pontos de 2 A:390/395;77/79 sessões; pareadoA=B38de 39,p = 1. A variantehistorical temA36/B39de 39,p = 0,25 e não deve ser misturada com recuperação.
+As390 soluções ótimas são relatadas emOTIMALIDADE_N2.md e consolidação posterior; isso não converte o instrumento primário em teste global. Ausência de código autônomo completo da recuperação é limitação declarada, não motivo para reexecutar candidatos agora.
+
+Literatura: AstorgaPDF Tabela1 confirma92,21%(arredonda92,2) e42,0% para N=3; a seção5.1 declaraPass@N. SAGE primária confirma72,7→80,3 em8benchmarks. ReLoop v6 declara feasible-correctnessgap. O manuscrito usa esses resultados contextualmente, ressalvando diferenças de tarefas e critérios; não executou esses sistemas como baselines nem pode comparar diretamente percentuais.
+
+Matriz detalhada: estatistica_claims.tsv,37 linhas, com páginas, evidências e correções. Nenhuma inconsistência científica crítica identificada na minha parte estatística; a proveniência retrospectiva deN1/N2 e o endereço da nova release exigem correção relevante.

@@ -1,0 +1,13 @@
+Limitações de reprodutibilidade
+
+1. A reprodução verificada cobre hashes, contagens e testes dos resultados congelados, identidades KKT dos vetores salvos, percentuais, extrato temporal e Figuras 2/3 com tabelas integrais. Não equivale à reprodução experimental integral.
+2. As gerações por LLM dependem de serviço externo. Alias e configuração estão registrados, mas não há snapshot imutável do modelo servido nem controle completo de semente e temperatura que permita prometer respostas idênticas.
+3. A imagem Docker histórica não é distribuída nem foi demonstrada publicamente recuperável. Executar os programas gerados requer isolamento e reconstrução de dependências equivalentes.
+4. M1 foi ajustado sobre a própria amostra. Cinco versões do código não são cinco avaliadores independentes. Mascaramento incompleto e ausência de validação independente continuam como limitações.
+5. N1/N2 da Tabela 3 representam aplicação retrospectiva do instrumento histórico, separada da triagem principal de 5 FAIL/59 PENDING. Os fluxos não devem ser substituídos ou fundidos.
+6. As recuperações de sensibilidade e os 390 valores ótimos têm saídas e diagnósticos preservados, mas não um reclassificador histórico autônomo integral. A ferramenta portátil recompõe agregados; não refaz a avaliação.
+7. O deck Egg e os includes externos não são distribuídos. Reprodução física depende de termos aplicáveis, OPM, leitor ESmry, schedules, controles, horizonte e ambiente compatíveis. Não houve nova simulação nesta auditoria.
+8. E3 participou do desenvolvimento, seleção e reajuste final dos 51 casos; não é teste final independente. Políticas extrapolam o fecho convexo, e P1–P3 violam orçamentos físicos de FWIT.
+9. Scripts históricos preservam interfaces que podem exigir adaptação em área separada. Hashes de origem e publicação são distintos quando caminhos foram normalizados. Manifestos internos descrevem bytes históricos; SHA256SUMS superior descreve o pacote atual.
+10. Figura 1 tem apenas dois componentes JPEG extraídos, sem fonte editável, com a errata de contagem. Figuras 2/3 têm SVG, código e tabelas; seus PNGs foram idênticos no ambiente registrado. Não se promete identidade binária de PDF/SVG entre ambientes.
+11. MIT não concede direitos sobre inputs Egg externos. Figura 1 tem atribuição CC BY 4.0 separada. O arquivamento GitHub–Zenodo e o novo DOI somente poderão ser confirmados depois de publicação autorizada.

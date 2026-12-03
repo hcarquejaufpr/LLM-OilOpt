@@ -1,0 +1,45 @@
+Parecer de cobertura do pacote candidato v1.1-paper
+
+Escopo: leitura do candidato inicial ${HOME}/LLM-OilOpt-v1.1-preparacao-20261203 e confronto com o PDF de referência de 24 páginas. A matriz pacote_cobertura.tsv contém 26 itens. Não alterei o candidato, as fontes, o artigo ou os resultados; não executei avaliadores, candidatos, ajustes, solver ou OPM. As verificações verify_package/reproduce_frozen ficaram com o coordenador. Escrevi somente este parecer e sua matriz.
+
+O candidato contém dados e modelos, benchmarks, protocolos e respostas N0/N1/N2, replicação N2, diagnósticos e agregados físicos substanciais. Os 2433 registros de proveniência não asseguram, por si só, completude para o manuscrito atualizado. A matriz descreve o estado do candidato inicial; não certifica as adições posteriores que o coordenador prepara em uma cópia isolada.
+
+Lacunas remediáveis por cópia curada
+
+1. O executável histórico M1 final e ANALISAR_M1_M4_P2_V3.py não estão no candidato inicial. Há fichas, rubrica e agregados, mas avaliar_historico.py importa um AVAlIAR_SEMANTICA_CEGA_P2_V3.py que não foi incluído. A cópia deve manter hashes originais e publicados separados; esses executores não precisam ser executados para a presente publicação.
+
+2. Os cinco snapshots históricos de desenvolvimento de M1, sua cronologia e a evidência dos dois marcadores não estão incluídos. Devem ser extraídos das versões já preservadas, por leitura do SQLite, e publicados em cópias revisadas. Não publicar o banco pessoal nem fluxos completos de eventos. O aprofundamento de 03/12 fornece os resumos e o extrato dirigido pertinentes.
+
+3. As Figuras 2 e 3 finais, seu gerador e as tabelas completas substituídas estão ausentes. O candidato contém somente a figura de domínio de uma revisão anterior. Incluir o conjunto REVISAO_ITEM_5_5_20261203: gerar_figuras.py, fig55_previsoes_e_opm e fig55_ganhos_minima_dispersao nos formatos de entrega, VERIFICACAO.json, tabelas S1–S3 e cópias completas das tabelas originais, incluindo vazões individuais. Não basta haver números-fonte dispersos em outros diretórios.
+
+4. A documentação ARTICLE_CORRESPONDENCE e RELEASE ainda afirma que o manuscrito corrente não foi identificado. Ela deve ser atualizada com o nome/hash do PDF agora fornecido e sua matriz de correspondência. docs/ARTIFACT_SELECTION é triagem antiga de P1 e docs/README ainda diz Planned: rotular o primeiro como histórico e substituir o índice corrente, preservando o registro original na origem.
+
+Limite da reprodução de 390/395
+
+O pacote preserva 390/395 e 38/39 em diagnóstico, relatório de otimalidade e estatísticas de contagens fixas. Não contém o reclassificador autônomo histórico integral dessa sensibilidade. O próprio RESULT_BOUNDARIES declara a lacuna. Não se deve inventar um novo programa e apresentá-lo como código histórico, nem executar nova avaliação sem autorização.
+
+Uma recuperação, C-a1e70d6c4e04f310, tem inputs e cinco outputs de reexecução isolada preservados. A outra, C-a51bc09a4a4e9e73, corresponde ao reconhecimento do status OPTIMAL conforme diagnóstico e registros primários. Preservar IDs, outputs originais/recuperados, critério, tolerâncias, mapa e referência. Um ledger por candidato/política pode ser derivado aritmeticamente dos outputs existentes, caso todos os elos sejam demonstráveis; isso deve ser identificado como derivação posterior, não reclassificador original. Caso contrário, divulgar a limitação junto do resultado reportado.
+
+Rastreabilidade dos 2708 registros temporais
+
+O número da página 7 não foi rastreado neste recorte. O gzip público dados_wbhp_cenarios.csv.gz contém 639576 linhas e 669 cenários históricos, sem os IDs dos 51 casos de calibração C/P2E1/P2E3. Das 637656 linhas com WWIR solicitada, 77329 satisfazem 1e-4 < WWIR_real < WWIR_solicitada - 1e-4; todas têm WBHP = 420. Essa contagem é apenas uma tabulação aritmética do arquivo, não uma simulação nova.
+
+Portanto, esse gzip não prova diretamente 2708 registros no universo dos 51. O número não foi declarado falso: é preciso localizar a extração temporal dos 51, os IDs elegíveis e a regra de injeção parcial/tolerância usada. Não substituir o universo ou o corte para obter uma contagem desejada. Não foram abertos conjuntos reservados para tuning ou refit.
+
+Arquivos mínimos sugeridos para acrescentar
+
+- P2_V3_20261023/AVALIAR_SEMANTICA_CEGA_P2_V3.py e ANALISAR_M1_M4_P2_V3.py.
+- Cinco versões históricas do instrumento, extraídas de evidência já preservada, com hashes e cronologia saneados.
+- APROFUNDAMENTO_RMSE_M1_M3_20261203: RMSE_PROVENIENCIA.json, diffs RMSE, M1_CRONOLOGIA.csv, M1_MARCADORES_EVIDENCIA.json, M3_FWIT_PARES.csv e M3_FWIT_DESCRITIVAS.json.
+- REVISAO_ITEM_5_5_20261203: as duas figuras finais, gerador, fontes, verificações e suplementos integrais S1–S3.
+- Correspondência com o PDF, documentação de limitações atualizada e evidência temporal de 2708, se já preservada.
+
+Adaptar caminhos somente nas novas cópias públicas e declarar que os executores históricos exigem ambiente e topologia próprios. A geração das Figuras 2 e 3 deve ler o archive e gravar fora da evidência; os pins de NumPy, Matplotlib e Pillow devem ser separados dos requisitos do solver. A rota Python de biblioteca padrão reproduz agregados e não repete experimentos com LLMs, ajustes ou simulações físicas.
+
+Inspeção visual das referências
+
+As páginas 22, 23 e 24 foram vistas integralmente: legíveis, sem clipping observado. O rodapé da página 22 mantém v.?? e n.?? como campos editoriais. Isso não certifica os DOIs ou o conteúdo científico de todas as referências.
+
+Gate deste recorte
+
+O candidato inicial ainda não satisfaz a completude expressamente solicitada. As cópias curadas e a atualização documental podem resolver as lacunas de conteúdo. A reprodução de 390 e a rastreabilidade de 2708 devem permanecer ressalvas explícitas até a verificação dos seus elos. Não declarar reprodução integral.

@@ -1,0 +1,30 @@
+Parecer físico e matemático do PDF identificado Rev1 — 03/12/2026
+
+Escopo: leitura textual do PDF e inspeção visual integral das páginas 6–10 e 17–19; leitura adicional das páginas 11,16,20–21. Não foram executados modelos, avaliadores, simuladores ou solvers. Somente aritmética dos CSVs existentes. Nenhuma fonte original foi alterada.
+
+Correções anteriores incorporadas: RMSE 211,5 com calibração 39; residual 159,6 com realizadas observadas e refit 51; E3 de desenvolvimento não independente; três regimes de clipping; associação WBHP sem causalidade exclusiva; limites auxiliares Big-M não físicos; extrapolação/fechoconvexo; violaçõesFWIT P1–P3; retornomarginal físico monotônico apenasN2; igualdade solicitada e não realizada no comparador;sete execuções P1–P5 diagnósticas equatro execuções factíveis;ótimo MILP não é ótimo físico global. Valores e arredondamentos das Figuras 2 e 3 conferem com os derivados de03/12.
+
+Achados com correção antes de publicar:
+1. Relevante: Figura 1, p.5, e4.2, p.6, dizem667completos entre669. A fonte primária contém666 completos e3 incompletos(T510,120,180). A contagem foi feita apenas por aritmética de registros históricos já preservados. Não tratar669como políticas independentes.
+2. Relevante: Eq.(14), p.10,linha de igualdade da soma foi perdida. O PDF mostra sujeito aΣQk, semqi ouigualdade. O corretoéΣqi=Qk. O textoadjacente e código/vetores de mínima dispersão preservam a restrição correta; não invalida os resultados, mas deixa a formulação publicada incompleta e deve ser corrigido.
+3. Relevante: p7,2708 passos de injeção parcial têm origem rastreável como soma derating_steps=901(Stage2cal27)+568(E1)+1239(E3). A simultaneidade de cada passo comWBHP>=419,999não foi demonstrada pelos agregados consultados. Publicar evidência temporal conjunta, ou reduzir a afirmação ao agregado comprovado. A soma2708nãoé nova experiência.
+4. Relevante: p17,11pares com déficit precisam serqualificados 'em cada formulação'. A frase vem após8simulaçõesdistintas; nesse conjunto são21paresdistintos comdéficit, pois11+11 menos1par P2compartilhado. P1nãoapresenta déficit.
+5. Editorial: referências à cobertura na4.4,p6/p8,devem apontar à seção6ou ao trecho efetivo.
+6. Editorial: unidadebarpode ser explicitadacomobarabsoluto/BARSA,conforme JSONsOPM.
+
+Correspondência de Figuras2/3 com tabelas completas:
+Figura2(p17): REVISAO_ITEM_5_5_20261203/suplementos/S1_previsoes_e_simulacoes_completas.csv(10registros),S1_caso_base_nominal.csv(1),originaisTabela5_N0_N1.csv eTabela5_N2.csv. Formulaerro100*(OPM-previsto)/previsto;unidadespainelFOPT10^3Sm³ eFWIT10^6Sm³. PontosP1/P2N2reusamfísicaoriginal e nãosãoreplicações.
+Figura3(p18): S2_comparacao_minima_dispersao_completa.csv(5pares),original_Tabela6_comparacao.csv,original_Tabela6_fisica_completa.csv,original_Tabela6_vazoes_por_injetor.csv. Fórmula100*(otimizada-minimadispersão)/minimadispersão;comparador preserva total solicitado,nãoimpõeepsilon,eexcedeFWITP1P4. ValoresrótuloFigura3P4+1,443%/-2,975%;textocom2casas1,44%/2,97%correto.
+S3_sete_simulacoes_complementares.csv mantém7execuções epressão,FWIT/horizonte/desviosseparados;deveacompanharp18.
+
+Não encontrei essesnovosderivados de03/12naárvore candidataexistente consultadaquandoinicieiaauditoria; a equipe coordenadora deve incorporar as figuras,tabelascompletas e código de derivação somente emcópias públicas,revisando caminhos ede pendências e preservando originais.
+
+Gate físico sugerido: GO COM RESSALVAS se corrigidos os erros documentaisEq14econtagem e resolvida/reduzida a afirmaçãotemporal; não há evidência de invalidação dos resultados físicos/matemáticos preservados. Nenhum crítico de erro computacional demonstrado. Matriz individual: fisica_claims.tsv.
+
+Contagem da matriz: {'NS': 3, 'S': 36, 'P': 3}
+
+ATUALIZAÇÃO DE VERIFICAÇÃO TEMPORAL
+
+A pendência do item3 foi resolvida por extração somente de leitura dos outputs SMSPEC/UNSMRY existentes, com opm.io.ecl.ESmry já instalado. Foram selecionados somente os51IDs do dataset final, filtrados antes do acesso às medidas. Resultado:48.960 registros temporais poço-relatório (51x120x8),2.708 registros de taxa parcial definida por0<WWIR<solicitada−1e−4 Sm³/d; todos2.708 têm WBHP>=419,999 BARSA, zero exceções e nenhuma taxa nula. Contagens por origem: Stage2 901, E1 568, E3 1.239. Todos408totais derating_steps por poço-cenário coincidem com as tabelas preservadas. Os157arquivos acompanhados por SHA-256 (CSVorigem eSMSPEC/UNSMRY/ESMRY) mantiveram o mesmohash antes/depois. Não houve qualquer simulação ou execução de modelo.
+
+Arquivos novos apenas no diretório temporal_cal51_private/: extrair_temporal_cal51.py, RESULTADO_TEMPORAL.json e series_temporais_cal51.csv.gz. JSON/script contêm caminhos pessoais privados e devem ser normalizados somente em cópias públicas. O CSV contém apenas IDs científicos, origem,poço,tempo,vazão epressão eflags. A matriz atualizada classifica a afirmação2708como sustentada. A simultaneidade comprovada mantém natureza associativa, não identifica causalidade exclusiva do limiteWBHP.

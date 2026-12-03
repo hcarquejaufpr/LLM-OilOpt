@@ -1,0 +1,25 @@
+Conferência documental delimitada do manuscrito consolidado
+
+Referência: Artigo_Mundi_Carqueja_Scarpin_Identificado Rev1(2).pdf, 24 páginas.
+SHA-256: 311116a3d623ff4385fb71dbb2b5ac853c86dd42376cffe52ac97554bba9b150
+
+Escopo: confirmação das correções anteriores e dos pontos indicados para consolidação; não é nova investigação científica. Foram lidos os trechos pertinentes do texto integral extraído e inspecionadas visualmente as páginas 5 e 10. O manuscrito não foi alterado. Nenhum modelo, avaliador, solver, campanha LLM ou simulador foi executado.
+
+Confirmado no manuscrito consolidado:
+- Página 6: 669 registros de simulação, 666 completos.
+- Páginas 6–7: RMSE end-to-end de FOPT de 211,5 Sm³, usando ambas as camadas ajustadas nos 39 casos; RMSE residual de 159,6 Sm³ com vazões realizadas observadas e reajuste nos 51 casos. O texto nega validação independente do modelo final.
+- Página 11: cobertura total calibrada de 556–636 Sm³/d versus domínio matemático de 421–636; P1–P3 fora da faixa e todas as referências fora do fecho convexo dos 51 cenários.
+- Resumo/abstract e limitações: 159 sessões concluídas e 79 blocos pareados completos, preservando uma sessão sem par.
+- Página 12 e limitações: M1 automatizado, ajustado sobre candidatos N0, congelado antes do mapa formal e exposto a dois marcadores B; ausência de múltiplos avaliadores independentes. Não há alegação de influência comprovada dos marcadores nas classificações.
+- Página 15: FWIT em M3 com cinco pares favoráveis a A, um a B e um empate; p=0,21875, medianas iguais e média favorável a B. M2–M4 restritos a N0.
+- Páginas 16–17: replicação com 380 instâncias primárias consistentes, cinco violações e dez inconclusivas; sensibilidade posterior com 390/395 e p=1 nos 39 pares. Variante de tolerância alternativa separada, p=0,25. Verificação pontual não é apresentada como equivalência global.
+- Páginas 17–18: oito simulações físicas de referência distintas, reutilização P1/P2, violações de FWIT em P1–P3, retorno marginal físico monotônico apenas em N2, comparação de mínima dispersão sob mesma solicitação sem impor epsilon ao comparador, e sete simulações complementares com quatro atendendo FWIT.
+
+Ressalvas documentais remanescentes, já cobertas pelas auditorias anteriores:
+1. Figura 1, página 5: o diagrama ainda contém “669 simulações; 667 completas”. O texto da página 6 já foi corrigido para 666. A imagem deve ser descrita no pacote como fornecida, com errata, sem modificar silenciosamente a evidência histórica.
+2. Equação (14), página 10: visualmente permanece “sujeito a Σ Q_k”, sem q_i e sem igualdade. A relação correta é Σ_i q_i = Q_k, já usada pelos códigos, definição e vetores preservados. É a mesma omissão documental anterior; não demonstra erro nos resultados computacionais.
+3. Seção 4.8, página 13: ainda aponta a versão ampliada para v1.0-paper e DOI 10.5281/zenodo.23865034. A redação definitiva solicitada na entrega deverá usar a release e o DOI novo efetivamente confirmados, preservando o identificador antigo como histórico. Não editar o manuscrito nesta etapa.
+4. N1/N2, páginas 12 e 14–15: o texto diz “avaliador histórico”, mas não acrescentou explicitamente “aplicação retrospectiva”. A documentação pública deve manter essa identificação e a separação da triagem principal de 5 FAIL/59 PENDING.
+5. Página 17: permanecem “11 pares poço–cenário” sem explicitar “em cada formulação”. O pacote deve conservar o esclarecimento anterior; 21 pares são distintos no conjunto de oito simulações, devido à reutilização de P2.
+
+Resultado desta conferência: nenhum impedimento científico crítico novo foi demonstrado. As ressalvas acima são documentais e já tinham sido classificadas como relevantes/editoriais, sem evidência de alteração dos resultados primários. Não constituem reabertura das investigações. A decisão de publicação dos artefatos pertence ao coordenador, considerando a autorização do autor, a integridade e a segurança finais.

@@ -1,0 +1,57 @@
+Parecer final de auditoria científica e preparação da publicação
+03/12/2026
+
+GATE: GO COM RESSALVAS
+
+O pacote foi preparado e validado localmente. A publicação permanece condicionada às correções documentais abaixo e à autorização explícita de Henrique. Não houve push, release, depósito Zenodo, novo DOI, campanha LLM, ajuste de modelo, execução de solver ou simulação física. O manuscrito não foi alterado.
+
+Referência integralmente lida e inspecionada: Artigo_Mundi_Carqueja_Scarpin_Identificado Rev 1.pdf, 24 páginas, SHA-256 5eec14995292f79001f1f07c322986e2efe5a7afd83ba21f2103aaf24ccf8480. A matriz consolidada tem 79 registros, 71 sustentados, 4 parcialmente sustentados e 4 não sustentados, incluindo duas referências internas editoriais agrupadas. Há sobreposição de temas entre revisões independentes; esses números não são uma métrica estatística de qualidade do artigo.
+
+Nenhuma inconsistência computacional crítica foi demonstrada nos resultados principais. As inconsistências relevantes são documentais ou de delimitação de protocolo e exigem correção antes da aprovação da publicação.
+
+Correções relevantes do manuscrito
+
+R01 — Figura 1, p.5, e seção 4.2, p.6: substituir 667 por 666 simulações completas entre 669 registros; três incompletos encerram em 510,120 e 180 dias. Fonte:06_Resultados/auditoria_milp_pwl_20261021/cenarios_reconstruidos.csv, role=historico, horizonte 3600. Não alterar fonte para coincidir com o texto. A figura fornecida foi preservada em dois componentes, com errata explícita, sem alteração gráfica.
+
+R02 — Equação (14), p.10: restaurar a igualdade SUM_i q_i=Q_k. O PDF mostra uma soma deQ_k sem q_i e sem igualdade. Código e vetores de mínima dispersão preservados usam a igualdade correta; os resultados numéricos não foram demonstrados incorretos. Correção exclusivamente da apresentação matemática.
+
+R03 — Seção 4.8, p.13: a versão ampliada corresponde à futura v1.1-paper; não atribuí-la ao DOI10.5281/zenodo.23865034 da release histórica v1.0-paper. Preservar tags e DOIs anteriores. Inserir DOI novo só após publicação autorizada e confirmação do arquivo Zenodo.
+
+R04 — Seção 4.6/Tabela 3, seção 5.2, pp.12,14–15: explicitar que os resultados N1/N2 são aplicação retrospectiva do instrumento histórico M1, separada da triagem principal preservada de 5FAIL/59 inconclusivos. As contagens 12/16 vs 10/16 e 8/16 vs 12/16 conferem; não são substituição retroativa da triagem.
+
+R05 — Seção 5.4, p.17: qualificar 11 pares poço–cenário EM CADA FORMULAÇÃO. Nas oito simulações distintas são 21 pares distintos, pois um par deP2 é compartilhado. Preservar o corte déficit>1e-4Sm³/d e distinguir associação de causalidade.
+
+Ajustes editoriais: seção 4.6, p.12,“valores calculados pela LLM”->“pelas formulações geradas pela LLM”; referências de cobertura naspp.6/8->seção 6; revisar cabeçalhos repetidos internamente naTabela 4 e explicitar que as pressões são absolutas(BARSA). Os placeholders de edição/aceite/volume pertencem à preparação editorial da revista, não são resultados científicos.
+
+Correções anteriores incorporadas adequadamente
+
+RMSE211,5 é avaliação end-to-end E3 com ambas camadas calibradas em 39;159,6 é residual com vazões realizadas observadas no refit 51. E3 é desenvolvimento/seleção, não validação independente final. O histórico 223,412672 é preservado como anterior à correção 0861 f 04/saídas 0605 b 5 c.
+M1 é descrito como instrumento automatizado, adaptado à amostra e com dois marcadoresB expostos antes do freeze, sem alegar influência demonstrada desses marcadores.Não há falsa alegação de múltiplos avaliadores independentes.
+FWIT emM3 registra 5 pares favoráveisA,1B,1 empate, p 0,21875, medianas iguais e média favorávelB.
+M2–M4 restritosN0;incidenteC01 separado;ausência de diferença não transformada em equivalência.
+Extrapolação de todas políticas para fora do fecho convexo é declarada;WBHP indireto, violaçõesFWITP1–P3, retorno marginal físico decrescente apenasN2 e comparador sob mesma solicitação estão qualificados.
+
+Evidências centrais conferidas
+
+159 sessões concluídas=80 originais+79 replicação;79 pares completos+1 sessão sem par. A leitura dos checkpoints congelados confirma 79 finished/exit 0 e 1 failed/exit 1(REP-022-2);não foi tentada retomada após o relato do usuário sobre reset de limite.
+N0 M1:A7/8, B8/8, p 1. N1 retrospectivo:A12/16, B10/16, p 0,75390625. N2 retrospectivo:A8/16, B12/16, p 0,2890625. Contraste exploratório de permutação p 0,238.
+Replicação:395 instâncias de 79 candidatos;380 semviolação pontual detectada,5 comviolação,10 inconclusivas;75 sessões consistentes. Nos 39 pares completos:A36/39, B38/39, p 0,625.
+Sensibilidade pós-identificação:390/395,77 sessões;A38/39, B38/39, p 1. Variantehistorical separada:p 0,25. Reprodução dos 390 ótimos é sustentada por saídas/diagnósticos preservados, mas não há reclassificador histórico autônomo integral arquivado; a reprodução aritmética não refaz essa avaliação.
+51 cenários x 120 relatórios x 8 injetores=48.960 linhas temporais selecionadas.2.708 taxas parciais, distribuídas 901Stage 2+568E1+1239E3, todas comWBHP>=419,999 bar;zeroexceções. Foram lidos outputs existentes, não executado Flow;157 arquivos-fonte mantiveram hashes idênticos.
+Oito simulações de referência distintas, N0/N1 eN2, comP1/P2 reutilizadas. Sete simulações complementares:seisvetores+umarepetiçãoP5;quatroexecuções atendemFWIT, correspondendoP4/P5. Ganhos de mínima dispersão até 1,442533%FOPT e redução até 2,974808%FWIT, ambosP4, com mesma vazão solicitada, não necessariamente mesmoFWITrealizado.
+Figuras 2/3 conferem com fontes epercentuais;suplementosS1, S2, S3 e originais integrais foram incluídos. Comparação bibliográfica deAstorga, SAGEeReLoop é contextual;percentuais foram conferidos nasfontes primárias, não houve benchmarking experimental direto local.
+
+Pacote final
+
+Diretório:${RELEASE_ROOT}
+Commit:d802f040b12e3e025c4c6a8e66f464ff9e40d2db
+Tag candidata local:v1.1-paper-rc 2;tag final proposta:v1.1-paper.
+Base anterior preservada:v1.0-paper9aaaf748c4895a5fc84523808df70794ad1916ab;v1.0.14362ee 0 c 83 ea 5 c 9519 de 15 c 5404741 a 2 ec 69 ea 60.
+
+Lacunas iniciais reparadas:executável/analisadorM1 nos caminhos necessários,5 snapshots históricos, cronologia curada e marcadores, proveniênciaRMSE, pareamentoFWIT, Figuras 2/3 códigoe imagens, tabelascompletassubstituídas, extrato temporal 51, documentação atualizada eorigem/licenciamentoEgg. Não foram exportados bancos, eventosbrutos deagentes ou manuscrito.
+
+Validação final:2512 entradas SHA256 do pacote e 2484 registros de proveniênciaPASS;115 comparações em 8 manifestos originais sem ausências/divergências;varredura estática sem padrões detectados de credenciais, caminhos pessoais ou tipos proibidos e sem errosPython AST/JSON. Figuras:118 verificações,30 fontes, PNGpixels idênticos eCSVsuplementares byte a byte iguais. Não foi prometida identidade binária dePDF/SVG em outros ambientes.
+
+GitHub–Zenodo:tagv1.1-paper não estava no remoto na consulta;webhookGitHub ativo parazenodo.org/eventrelease.Nenhum evento de teste foi disparado.Isso confirma o ladoGitHub, não garante sucesso de arquivamento futuro. Após autorização, confirmar registro/checksum/DOI da nova versãoantes de atualizar citaçãofinal do artigo.
+
+Entregas complementares:matriz de afirmações;inventário de arquivos;relatório de integridade, segurança e licença;release notes;metadata commit/tag;limitações de reprodução;ZIP candidato e respectivos hashes. O gate não dispensa as correçõesR01–R05 nem autoriza publicação automática.

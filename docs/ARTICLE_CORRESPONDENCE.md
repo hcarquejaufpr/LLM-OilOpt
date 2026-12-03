@@ -1,19 +1,11 @@
-# Correspondence with the supplied revised manuscript
+# Consolidated article and publication correspondence
 
-Reference: `Artigo_Mundi_Carqueja_Scarpin_Identificado Rev1.pdf`, 24 pages, SHA-256 `5eec14995292f79001f1f07c322986e2efe5a7afd83ba21f2103aaf24ccf8480`. The PDF was fully read and visually inspected; it is not redistributed. No manuscript edits were made.
+Reference supplied by the authors: `Artigo_Mundi_Carqueja_Scarpin_Identificado Rev1(2).pdf`, 24 pages, SHA-256 `311116a3d623ff4385fb71dbb2b5ac853c86dd42376cffe52ac97554bba9b150`. The manuscript is not included or modified. This is a documentary consolidation after completed scientific audits, not a new investigation.
 
-Verified: 159 completed LLM sessions, 79 complete paired blocks plus one unpaired session; N0/N1/N2 historical counts and exact tests; separate 79-session replication, point assessment and post-unblinding sensitivity; 211.5 development end-to-end versus 159.6 refit-oracle RMSE; reference and complementary physical results; equal-requested-total minimum-dispersion comparisons; contextual literature comparisons. Historical M1 adaptation, two exposed B markers and the FWIT sign/mean distinction are now stated in the manuscript.
+The package supports 669 historical simulation records/666 complete; FOPT RMSE211.5 development end-to-end and159.6 refit-oracle;39+12/refit51;multidimensional extrapolation;159 completed sessions/79 complete pairs;M1 development and two-marker limitation;FWIT signs, equal medians and opposite mean;original and replication primary results,separate retrospective/post-unblinding analyses;physical references and seven complementary runs;equal-requested-total minimum-dispersion comparisons.
 
-Remaining author corrections before approving publication:
+Author-supplied consolidated text corrects the simulation count and expands calibration coverage discussion. Non-critical documentary errata remain in the supplied PDF: Figure1 retains667 rather than666;Equation14 is visually missing sum_i q_i=Q_k although code/data implement the intended equality;N1/N2 historical M1 should explicitly say retrospective;the11 well-policy pairs should say in each formulation;section4.8 still points to the old DOI and needs the final confirmed release citation. These do not change the correct archived numerical results. No new critical scientific error was identified;publication of the artifacts is authorized by the authors.
 
-1. Figure 1 (p.5) and section 4.2 (p.6): 669 historical records contain **666 complete and 3 incomplete**, not 667 complete. No source record was changed to match the PDF.
-2. Equation (14), p.10: restore **sum_i q_i = Q_k**. The supplied PDF omits the variable and equality in that constraint; saved comparator code and vectors use the intended equality.
-3. Section 4.8, p.13: the expanded companion belongs to the proposed **v1.1-paper**, not historical v1.0-paper/its DOI. Preserve both prior DOI links and insert a new version DOI only after authorized archival.
-4. Section 5.2/Table 3, pp.14–15: explicitly identify N1/N2 as a **retrospective application of the historical M1 procedure**, separate from the preserved strict triage (5 FAIL, 59 inconclusive).
-5. Section 5.4, p.17: specify **11 well-policy pairs in each formulation**. Across 8 distinct reference simulations there are 21 distinct such pairs, because one P2 pair is shared.
+Previous audit reports/matrices are preserved under docs/audit/history-20261203/ with their original reference/version context. They are historical documents, not claims that every listed erratum remains a publication blocker. The present note records final correspondence and the author's publication authorization without rewriting experimental classifications.
 
-The 2,708 partial-rate reports in section 4.2 were independently confirmed by reading existing selected summary outputs: 51 cases x120 reports x8 wells =48,960 rows; all 2,708 have WBHP >=419.999 BARSA. This documentary extraction is included under `revised-paper/temporal-cal51/` and does not imply exclusive causality.
-
-Editorial: section 4.6 says values calculated by the LLM; prefer calculated by the generated formulations. Table 4 has repeated internal headers; two coverage cross-references should lead to section 6.
-
-Figures 2/3 and full replaced tables: `revised-paper/archive/07_Artigo_Codex/REVISAO_ITEM_5_5_20261203/`; S1 contains both formulation references and nominal baseline, S2 the full minimum-dispersion comparison, S3 the seven complementary runs, and `original_*.csv` preserves full original tables and well allocations. Figure 1's two embedded JPEG components are preserved separately, unmodified and explicitly marked with the known 667-count erratum; editable diagram source was not supplied.
+Figure2: archive/07_Artigo_Codex/REVISAO_ITEM_5_5_20261203/fig55_previsoes_e_opm.*; full S1 and nominal baseline tables. Figure3: fig55_ganhos_minima_dispersao.*; full S2 and original comparison/well tables. S3 contains all seven complementary runs. The source generator and portable rendering adapter are included.
