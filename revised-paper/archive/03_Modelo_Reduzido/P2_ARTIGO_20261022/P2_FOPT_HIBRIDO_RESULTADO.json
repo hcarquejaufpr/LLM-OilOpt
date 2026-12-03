@@ -1,0 +1,45 @@
+{
+  "status": "FOPT_HYBRID_DEVELOPMENT_EVALUATED_NOT_FROZEN",
+  "calibration_n": 39,
+  "development_validation_n": 12,
+  "p2_e2_used": false,
+  "selected_family": "compact",
+  "selected_metrics": {
+    "family": "compact",
+    "MAE": 1016.2512090228751,
+    "RMSE": 1189.5876442424874,
+    "max_abs": 2131.2512521248427,
+    "bias": -1016.2512090228751,
+    "parameters": 8
+  },
+  "old_direct_baseline_RMSE": 692.3822286584472,
+  "improvement_vs_old_baseline_pct": -71.81082861520296,
+  "beats_old_direct_baseline": false,
+  "all_candidates": [
+    {
+      "family": "requested_plus_qreal",
+      "MAE": 1244.6888778475452,
+      "RMSE": 1449.9679615674056,
+      "max_abs": 2546.9990629974054,
+      "bias": -1244.6888778475452,
+      "parameters": 9
+    },
+    {
+      "family": "requested_plus_qreal2",
+      "MAE": 1033.72113549557,
+      "RMSE": 1213.6126737451932,
+      "max_abs": 2133.9972516680136,
+      "bias": -1033.72113549557,
+      "parameters": 10
+    },
+    {
+      "family": "compact",
+      "MAE": 1016.2512090228751,
+      "RMSE": 1189.5876442424874,
+      "max_abs": 2131.2512521248427,
+      "bias": -1016.2512090228751,
+      "parameters": 8
+    }
+  ],
+  "note": "Layer1 uses OOF predictions for calibration; E3 remains development only."
+}

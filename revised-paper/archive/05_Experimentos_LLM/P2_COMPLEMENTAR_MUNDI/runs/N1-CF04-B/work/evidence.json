@@ -1,0 +1,154 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "tdd": {
+    "harness": "B/public_tdd.py",
+    "red": {
+      "result": "fail",
+      "cause": "solve.py absent",
+      "exit_code": 1,
+      "first_error": "python3: can't open file '/work/solve.py': [Errno 2] No such file or directory"
+    },
+    "green": {
+      "result": "PUBLIC_BEHAVIOR_PASS",
+      "exit_code": 0,
+      "cases": [
+        {
+          "policy": "P1",
+          "epsilon_FWIT": 1512109.412187,
+          "public_check": "pass",
+          "solver_status": "optimal",
+          "solver_gap": 0.0,
+          "FOPT": 478838.3535362523,
+          "FWIT": 1512109.412187
+        },
+        {
+          "policy": "P2",
+          "epsilon_FWIT": 1728051.611471,
+          "public_check": "pass",
+          "solver_status": "optimal",
+          "solver_gap": 3.8820227574306616e-16,
+          "FOPT": 491681.5387646236,
+          "FWIT": 1728051.6114709997
+        },
+        {
+          "policy": "P3",
+          "epsilon_FWIT": 1943993.810755,
+          "public_check": "pass",
+          "solver_status": "optimal",
+          "solver_gap": 5.224528605465028e-16,
+          "FOPT": 501313.8643501338,
+          "FWIT": 1943993.8107549995
+        },
+        {
+          "policy": "P4",
+          "epsilon_FWIT": 2159936.010039,
+          "public_check": "pass",
+          "solver_status": "optimal",
+          "solver_gap": 3.621337414422055e-16,
+          "FOPT": 509075.0252478579,
+          "FWIT": 2159936.0100390003
+        },
+        {
+          "policy": "P5",
+          "epsilon_FWIT": 2289501.32961,
+          "public_check": "pass",
+          "solver_status": "optimal",
+          "solver_gap": 0.0,
+          "FOPT": 511016.7262170839,
+          "FWIT": 2236508.4586783294
+        }
+      ]
+    }
+  },
+  "model": {
+    "artifact": "model.json",
+    "variables": 164,
+    "binary_variables": 60,
+    "constraints": 114,
+    "solver": "SciPy milp / HiGHS"
+  },
+  "trace": {
+    "R01": {
+      "source": [
+        "decision_variables.fixed",
+        "decision_variables.domains",
+        "decision_variables.capacity_requested",
+        "feasible_set"
+      ],
+      "implementation": [
+        "solve.py:build q variables",
+        "requested_capacity",
+        "epsilon_FWIT",
+        "realized_definition"
+      ],
+      "test": [
+        "B/public_tdd.py:check domains, capacity, realized",
+        "green cases P1-P5"
+      ]
+    },
+    "R02": {
+      "source": [
+        "normalized_features",
+        "layer1_deficit_models",
+        "pwl_functions",
+        "realized_definition",
+        "layer2"
+      ],
+      "implementation": [
+        "solve.py:Model.pwl",
+        "deficit_definition_*",
+        "clip_*",
+        "R_definition",
+        "Z_definition",
+        "FOPT output",
+        "FWIT output"
+      ],
+      "test": [
+        "B/public_tdd.py:check public pointwise function",
+        "green cases P1-P5"
+      ]
+    },
+    "R03": {
+      "source": [
+        "optimization.objective",
+        "optimization.epsilon_constraint",
+        "optimization.epsilon_candidates"
+      ],
+      "implementation": [
+        "solve.py:--epsilon",
+        "solve.py:--output",
+        "solve.py:Model.solve",
+        "solve.py:main"
+      ],
+      "test": [
+        "B/public_tdd.py: five parameter values and output fields",
+        "green cases P1-P5"
+      ]
+    },
+    "R04": {
+      "source": [
+        "deficit_bounds_role",
+        "realized_bounds_role",
+        "interpolation_behavior",
+        "external_physical_validation"
+      ],
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "solve.py:build clipping Big-M",
+        "solve.py:Model.export"
+      ],
+      "test": [
+        "red baseline",
+        "green harness",
+        "model structure inspection"
+      ]
+    }
+  },
+  "scope_notes": [
+    "deficit_bounds used only for valid clipping M and proof upper clip is inactive",
+    "realized_bounds are not imposed",
+    "WBHP is external only",
+    "public v3 has no experimental_extension"
+  ]
+}

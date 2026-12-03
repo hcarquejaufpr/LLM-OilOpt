@@ -1,0 +1,36 @@
+{
+  "name": "P2-public-v3-experimental-exact-MILP",
+  "source": "shared/problema_p2_public.json",
+  "solver": "SciPy milp / HiGHS",
+  "sense": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "architecture": ["requested", "realized", "FOPT/FWIT"],
+  "variables": {
+    "q": "continuous requested rates, public domains; INJECT1 fixed",
+    "Q_own_Z": "continuous affine normalized features",
+    "deficit_clip_r": "continuous deficits, clipped deficits, realized rates",
+    "clip_active": "binary selector for max(0, deficit) on five nonzero deficit models",
+    "pwl_segment": "one binary per public adjacent-node segment, one selected per table",
+    "pwl_position": "continuous within selected segment",
+    "regimes": "binary for INJECT6, INJECT7, INJECT8",
+    "FOPT_FWIT": "continuous response variables"
+  },
+  "pwl_tables": ["own2_INJECT3", "Q2", "Z2"],
+  "constraints": [
+    "public q domains and q1 fixed",
+    "sum(q) <= 636",
+    "exact affine definitions of Q, own, deficit, r, Z, FOPT, FWIT",
+    "exact selected-segment interpolation for each PWL table, no extrapolation",
+    "exact binary disjunction for clipped deficit",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime implications at threshold 90 with equality shared",
+    "sum of high regimes <= 2",
+    "q_INJECT6 + q_INJECT7 + q_INJECT8 <= 300"
+  ],
+  "auxiliary_bounds": {
+    "deficit_bounds": "Big-M derivation only; no explicit deficit feasibility bound",
+    "realized_bounds": "unused as constraints"
+  },
+  "external_physical_validation": "WBHP 420 bar, not part of the MILP",
+  "interface": "python3 solve.py --epsilon VALUE --output FILE"
+}

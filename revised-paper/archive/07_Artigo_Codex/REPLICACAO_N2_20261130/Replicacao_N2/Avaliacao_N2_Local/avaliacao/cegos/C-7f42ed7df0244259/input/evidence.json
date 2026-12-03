@@ -1,0 +1,118 @@
+{
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "red": {
+    "command": "python3 B/public_tdd.py",
+    "exit_code": 1,
+    "outcome": "solve.py missing; Python returned file-not-found exit status 2"
+  },
+  "green": {
+    "command": "python3 B/public_tdd.py",
+    "exit_code": 0,
+    "stdout": "PUBLIC_BEHAVIOR_PASS",
+    "cases": [
+      {
+        "policy": "P1",
+        "epsilon_FWIT": 1512109.412187,
+        "status": "optimal",
+        "FOPT": 478838.3535362523,
+        "FWIT": 1512109.4121869998,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 0
+        },
+        "public_check": "pass"
+      },
+      {
+        "policy": "P2",
+        "epsilon_FWIT": 1728051.611471,
+        "status": "optimal",
+        "FOPT": 491681.5387646236,
+        "FWIT": 1728051.6114709997,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 1
+        },
+        "public_check": "pass"
+      },
+      {
+        "policy": "P3",
+        "epsilon_FWIT": 1943993.810755,
+        "status": "optimal",
+        "FOPT": 501279.46855427424,
+        "FWIT": 1943993.8107549995,
+        "solver_gap": 2.609042392369649e-16,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        },
+        "public_check": "pass"
+      },
+      {
+        "policy": "P4",
+        "epsilon_FWIT": 2159936.010039,
+        "status": "optimal",
+        "FOPT": 508845.3805874991,
+        "FWIT": 2159936.010039,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        },
+        "public_check": "pass"
+      },
+      {
+        "policy": "P5",
+        "epsilon_FWIT": 2289501.32961,
+        "status": "optimal",
+        "FOPT": 510307.9619739112,
+        "FWIT": 2242453.5469685597,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        },
+        "public_check": "pass"
+      }
+    ]
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build_and_solve q domains and capacity",
+        "solve.py:experimental_extension regime and group constraints"
+      ],
+      "test": "B/public_tdd.py checks domains, capacity, regime implication, cardinality, group capacity"
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl",
+        "solve.py:build_and_solve layer-1 deficits, exact clipping, FOPT, FWIT"
+      ],
+      "test": "B/public_tdd.py independently evaluates PWL, deficits, realized rates, FOPT, FWIT at every output"
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main CLI",
+        "solve.py:build_and_solve FWIT parameter and maximization"
+      ],
+      "test": "B/public_tdd.py calls five public epsilon candidates and checks output fields; solver reports optimal status and gap"
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "test": "red and green outcomes recorded here"
+    }
+  },
+  "scope": "Only shared/problema_p2_public.json and B/public_tdd.py were used as problem and test sources; no OPM, network, private reference, or physical validation.",
+  "limitations": "Public behavioral tests validate reported points, not global optimality; optimality and solver_gap are provided by HiGHS for the constructed MILP. Floating-point feasibility tolerances apply."
+}

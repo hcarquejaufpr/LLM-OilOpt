@@ -1,0 +1,41 @@
+{
+  "schema": "p2-exact-milp-implementation-v1",
+  "public_source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize",
+  "objective": "layer2.FOPT.coefficients applied to real_i=(r_i-80)/20 and exact PWL_Z2(Z)",
+  "parameter": "epsilon_FWIT supplied by --epsilon; FWIT <= epsilon_FWIT",
+  "requested": {
+    "fixed": "decision_variables.fixed",
+    "domains": "decision_variables.domains",
+    "capacity": "sum(q_i) <= decision_variables.capacity_requested"
+  },
+  "normalized_features": {
+    "Q": "(sum(q_i)-600)/20",
+    "own_i": "(q_i-80)/20",
+    "Z": "(sum(r_i)-600)/20",
+    "real_i": "(r_i-80)/20"
+  },
+  "layer1": {
+    "deficit_coefficients": "layer1_deficit_models",
+    "pwl_graphs": ["own2_INJECT3", "Q2"],
+    "realized": "r_i=q_i-clip(deficit_i,0,q_i)",
+    "clipping_encoding": "exact max(deficit_i,0) with binary and Big-M; upper clipping impossible by public deficit upper bound < requested lower bound",
+    "big_m_only": "deficit_bounds; not imposed as constraints"
+  },
+  "layer2": {
+    "FOPT": "intercept + sum(r_i coefficients * real_i) + Z2 coefficient * exact PWL_Z2(Z)",
+    "FWIT": "intercept + Z coefficient * Z",
+    "pwl_graphs": ["Z2"]
+  },
+  "pwl_encoding": "one selected segment, local fraction 0<=t_j<=s_j, affine reconstruction of argument and value from public nodes",
+  "experimental_extension": {
+    "source": "experimental_extension",
+    "binary_regime": "y=0 implies q<=90; y=1 implies q>=90; both allowed at equality",
+    "cardinality": "sum(y)<=max_high_regimes",
+    "group_capacity": "sum(q over experimental wells)<=group_capacity"
+  },
+  "excluded_constraints": ["deficit_bounds", "realized_bounds", "WBHP"],
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

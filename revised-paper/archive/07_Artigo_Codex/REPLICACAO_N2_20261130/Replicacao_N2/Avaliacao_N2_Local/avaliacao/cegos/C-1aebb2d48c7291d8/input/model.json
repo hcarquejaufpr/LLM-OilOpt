@@ -1,0 +1,40 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_schema": "p2-public-problem-v3-semantic-closed",
+  "type": "MILP",
+  "objective": "maximize layer2.FOPT using real_i=(r_i-80)/20 and exact PWL(Z2)",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q": "requested rates, with INJECT1 fixed and other public domains",
+    "r": "realized rates",
+    "deficit": "layer1 affine expressions in q, Q, PWL(own_INJECT3^2), PWL(Q^2)",
+    "clip": "max(deficit,0), equal to clip(deficit,0,q) on public domains",
+    "clip_positive": "binary indicators for exact clipping",
+    "PWL_segments": "one binary and one segment fraction per interval of each of the three public tables",
+    "regimes": "binary indicators for INJECT6, INJECT7, INJECT8"
+  },
+  "pwl_formulation": {
+    "selection": "sum(s_k)=1",
+    "fraction": "0<=t_k<=s_k",
+    "argument": "x=sum(x_k*s_k+(x_(k+1)-x_k)*t_k)",
+    "value": "p=sum(v_k*s_k+(v_(k+1)-v_k)*t_k)",
+    "tables": ["own2_INJECT3", "Q2", "Z2"],
+    "extrapolation": false
+  },
+  "clipping_formulation": {
+    "bounds_role": "deficit_bounds only supply Big-M constants; realized_bounds are not used",
+    "proof_condition": "for each nonzero deficit U_i < minimum q_i",
+    "constraints": ["c_i>=0", "c_i>=d_i", "c_i<=U_i*b_i", "c_i<=d_i-L_i*(1-b_i)", "r_i=q_i-c_i"]
+  },
+  "public_constraints": [
+    "q_1=79.5 and q_2..q_8 in public domains",
+    "sum(q)<=636",
+    "FWIT<=epsilon_FWIT",
+    "q_i<=90+(upper_i-90)*y_i for i=6,7,8",
+    "q_i>=lower_i+(90-lower_i)*y_i for i=6,7,8",
+    "sum(y_6,y_7,y_8)<=2",
+    "q_6+q_7+q_8<=300"
+  ],
+  "external_validation": "WBHP excluded from MILP",
+  "implementation": "solve.py"
+}

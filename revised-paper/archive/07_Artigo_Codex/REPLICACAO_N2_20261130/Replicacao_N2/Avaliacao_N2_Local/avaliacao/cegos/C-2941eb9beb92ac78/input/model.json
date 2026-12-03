@@ -1,0 +1,28 @@
+{
+  "model": "P2 public v3 exact MILP",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize FOPT by minimizing -FOPT",
+  "parameter": "epsilon_FWIT",
+  "variable_families": {
+    "continuous": ["q_i", "Q", "own_INJECT3", "PWL lambdas and values", "deficit_i", "positive_deficit_i", "clipped_deficit_i", "r_i", "R", "Z", "FOPT", "FWIT"],
+    "binary": ["PWL segment selectors", "positive deficit branch", "below requested rate branch", "experimental regime y_i"]
+  },
+  "constraints": [
+    "public requested domains and capacity",
+    "exact normalized feature definitions",
+    "adjacent-node convex-combination interpolation for all three public PWL tables",
+    "public layer-one deficit equations",
+    "exact max/min clipping disjunction and realized rates",
+    "public layer-two FOPT and FWIT equations",
+    "FWIT <= epsilon_FWIT",
+    "experimental threshold disjunction, high-regime cardinality, and group capacity"
+  ],
+  "auxiliary_bound_policy": {
+    "deficit_bounds": "derive valid Big-M only; no deficit feasibility constraints",
+    "realized_bounds": "not imposed",
+    "WBHP": "external validation only; not imposed"
+  },
+  "interpolation": "linear on exactly one adjacent public-node segment; no extrapolation or quadratic replacement"
+}

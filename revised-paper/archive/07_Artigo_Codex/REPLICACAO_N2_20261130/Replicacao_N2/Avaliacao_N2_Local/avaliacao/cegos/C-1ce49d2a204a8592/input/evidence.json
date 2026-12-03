@@ -1,0 +1,127 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "scope": "public problem only; no network, private reference, OPM, or external files used",
+  "inputs": {
+    "public_problem_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "public_tdd_sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observation": "Before implementation, /usr/bin/python3 could not open solve.py: Errno 2; public_tdd.py raised CalledProcessError."
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "stderr": ""
+    }
+  },
+  "candidate_checks": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "public_check": "PASS",
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "public_check": "PASS",
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "public_check": "PASS",
+      "status": "optimal",
+      "solver_gap": 1.1611818270024594e-16,
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "public_check": "PASS",
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "public_check": "PASS",
+      "status": "optimal",
+      "solver_gap": 1.1406379137867182e-16,
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597
+    }
+  ],
+  "error_outcome": {
+    "command": "python3 solve.py --epsilon 1 --output FILE",
+    "observation": {
+      "exit_code": 1,
+      "output": {
+        "status": "infeasible",
+        "epsilon_FWIT": 1.0,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "stderr": "Solver did not establish optimum: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build q bounds and total requested capacity",
+        "solve.py:build experimental regime, cardinality and group constraints"
+      ],
+      "tests": [
+        "B/public_tdd.py:check domains, capacity, regimes, cardinality, group"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl exact segment graph",
+        "solve.py:build deficit and clipping disjunction",
+        "solve.py:build R, Z, FOPT and FWIT"
+      ],
+      "tests": [
+        "B/public_tdd.py:check realized rates and FOPT/FWIT at reported points"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main epsilon argument, solver call and JSON output",
+        "solve.py:build FWIT <= epsilon_FWIT"
+      ],
+      "tests": [
+        "B/public_tdd.py:five epsilon candidates and required fields",
+        "explicit infeasible epsilon outcome"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md mathematical derivation",
+        "model.json implementation metadata",
+        "evidence.json trace and TDD outcomes"
+      ],
+      "tests": [
+        "public_tdd.py red/green cycle recorded above"
+      ]
+    }
+  },
+  "limits": "Public checks evaluate reported points and do not independently certify global optimality; the MILP construction and solver status/gap provide the optimization certificate within floating-point tolerances."
+}

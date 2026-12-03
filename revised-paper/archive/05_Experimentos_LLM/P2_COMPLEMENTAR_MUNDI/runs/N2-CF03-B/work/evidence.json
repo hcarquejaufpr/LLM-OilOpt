@@ -1,0 +1,48 @@
+{
+  "schema": "public-p2-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build requested q domains and capacity", "solve.py:build experimental regimes, cardinality and group capacity", "model.json:constraints"],
+      "test": "B/public_tdd.py checks domains, capacity, regime implications, cardinality and group capacity"
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl exact adjacent-segment interpolation", "solve.py:Model.positive_part exact clipping using public Big M", "solve.py:build layer1 and layer2 equations"],
+      "test": "B/public_tdd.py independently evaluates public deficits, clipping, FOPT and FWIT at every reported solution"
+    },
+    "R03": {
+      "implementation": ["solve.py:main --epsilon and --output", "solve.py:build epsilon_FWIT row and maximize FOPT", "model.json:epsilon_FWIT symbolic upper bound"],
+      "test": "B/public_tdd.py invokes the interface for all five public candidates and checks required output fields"
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "test": "Red and green outcomes recorded below"
+    }
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "Failed before implementation: /work/solve.py did not exist; child process exit status 2."
+    },
+    "green_initial": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "output": "PUBLIC_BEHAVIOR_PASS"
+    },
+    "green_final": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "output": "PUBLIC_BEHAVIOR_PASS",
+      "note": "Reran after removing auxiliary deficit bounds from variable bounds."
+    }
+  },
+  "model_counts": {"variables": 156, "binary": 63, "constraints": 114},
+  "candidate_runs": [
+    {"policy": "P1", "status": "optimal", "FOPT": 478838.35353625234, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "status": "optimal", "FOPT": 491681.53876462363, "FWIT": 1728051.611471, "solver_gap": 2.3676976385860366e-16},
+    {"policy": "P3", "status": "optimal", "FOPT": 501279.4685542743, "FWIT": 1943993.810755, "solver_gap": 0.0},
+    {"policy": "P4", "status": "optimal", "FOPT": 508845.3805874992, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "status": "optimal", "FOPT": 510307.9619746651, "FWIT": 2242453.54696496, "solver_gap": 0.0}
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "p2-implementation-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "solve.py absent; subprocess returned code 2; public_tdd.py raised CalledProcessError"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "requirements_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:build q bounds, capacity, FWIT inequality, experimental regimes",
+        "solve.py:Model.clip"
+      ],
+      "test": "B/public_tdd.py domain, capacity, clipping, FWIT, regime checks"
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl",
+        "solve.py:build deficit, FOPT, FWIT equations"
+      ],
+      "test": "B/public_tdd.py independent point evaluation of all public functions"
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main CLI, JSON output",
+        "solve.py:Model.solve"
+      ],
+      "test": "B/public_tdd.py runs five epsilon candidates and checks fields"
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "test": "TDD outcomes recorded here"
+    }
+  },
+  "candidate_results": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 2.322363654004919e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 508845.38058749936,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 510307.96197391127,
+      "FWIT": 2242453.5469685597,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    }
+  ],
+  "limitations": "HiGHS numerical tolerances apply; public behavioral test checks reported-point equations and feasibility, while exact graph encoding is established by the formulation.",
+  "infeasible_outcome": {
+    "command": "python3 solve.py --epsilon 0 --output /tmp/p2_infeasible_rep0192.json",
+    "status": "infeasible",
+    "exit_code": 2,
+    "fields_present": [
+      "status",
+      "epsilon_FWIT",
+      "requested",
+      "realized",
+      "R",
+      "FOPT",
+      "FWIT",
+      "solver_gap",
+      "regimes"
+    ],
+    "solution_fields": null
+  }
+}

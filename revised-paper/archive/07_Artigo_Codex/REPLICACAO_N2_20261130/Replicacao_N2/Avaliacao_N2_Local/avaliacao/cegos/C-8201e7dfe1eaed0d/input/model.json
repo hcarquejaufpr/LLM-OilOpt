@@ -1,0 +1,78 @@
+{
+  "schema": "p2-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "experimental_extension_applied": true,
+  "variables": 155,
+  "binary_variables": 63,
+  "linear_rows": 110,
+  "pwl_formulation": "one active segment, local fraction in [0,1], linear interpolation at public nodes",
+  "clip_formulation": "binary max(0,d) valid because all public upper deficit bounds are below minimum requested rates",
+  "auxiliary_bounds_use": "deficit_bounds for valid Big-M; realized_bounds only checked as auxiliary metadata, not imposed on individual realized variables",
+  "constraints": [
+    "public requested domains and fixed INJECT1",
+    "sum requested <= 636",
+    "all published layer-1 deficit equations",
+    "exact deficit clipping",
+    "realized = requested - clipped deficit",
+    "all published layer-2 equations",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime constraints for INJECT6, INJECT7, INJECT8"
+  ],
+  "mathematical_model": {
+    "sets": {
+      "wells": "shared/problema_p2_public.json#wells",
+      "regime_wells": [
+        "INJECT6",
+        "INJECT7",
+        "INJECT8"
+      ]
+    },
+    "variables": {
+      "q_i": "requested rate in public domain",
+      "d_i": "unbounded continuous deficit defined by layer1 equation",
+      "c_i": "clipped deficit",
+      "r_i": "realized rate",
+      "Q": "normalized total requested",
+      "Z": "normalized total realized",
+      "FOPT": "objective value",
+      "FWIT": "water injection total",
+      "pwl_segment_binaries": "one active segment per PWL",
+      "pwl_fractions": "fraction within selected segment",
+      "deficit_sign_binaries": "select max(0,d_i)",
+      "regimes": "binary high regime for extension wells"
+    },
+    "equations": [
+      "q_INJECT1 = 79.5",
+      "sum_i q_i <= 636",
+      "Q = (sum_i q_i - 600)/20",
+      "d_i = intercept_i + own_i*beta_own_i + Q*beta_Q_i + PWL_own2(own_i)*beta_own2_i + PWL_Q2(Q)*beta_Q2_i",
+      "r_i = q_i - c_i",
+      "Z = (sum_i r_i - 600)/20",
+      "FOPT = intercept + sum_i beta_ri*(r_i-80)/20 + beta_Z2*PWL_Z2(Z)",
+      "FWIT = intercept + beta_Z*Z",
+      "FWIT <= epsilon_FWIT"
+    ],
+    "pwl_segment_equations": [
+      "sum_j b_j = 1",
+      "0 <= t_j <= b_j",
+      "x = sum_j [node_j*b_j + (node_(j+1)-node_j)*t_j]",
+      "f = sum_j [value_j*b_j + (value_(j+1)-value_j)*t_j]"
+    ],
+    "clipping_equations": [
+      "c_i >= 0",
+      "c_i >= d_i",
+      "c_i <= U_i*a_i",
+      "c_i <= d_i - L_i*(1-a_i)"
+    ],
+    "regime_equations": [
+      "q_i <= 90+(upper_i-90)*y_i",
+      "q_i >= lower_i+(90-lower_i)*y_i",
+      "sum_i y_i <= 2",
+      "sum_i q_i <= 300 for regime wells"
+    ]
+  }
+}

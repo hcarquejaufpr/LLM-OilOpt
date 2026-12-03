@@ -1,0 +1,42 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_schema": "p2-public-problem-v3-semantic-closed",
+  "implementation": ["solve.py", "model.json", "formulacao.md"],
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build (q domains, capacity, FWIT bound, realized equations)", "solve.py:build (conditional experimental extension)"],
+      "semantics": "No WBHP, deficit_bounds, or realized_bounds feasibility rows; deficit_bounds supply only valid Big-M constants.",
+      "tests": ["B/public_tdd.py:check (fixed value, domains, capacity, realization, epsilon)", "independent candidate evaluation"]
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl (adjacent-node segment graph)", "solve.py:build (layer1 and layer2 equations, clip disjunction)", "solve.py:evaluate (public-function output)"],
+      "semantics": "Public nodes and values are interpolated linearly; no quadratic substitution or extrapolation.",
+      "tests": ["B/public_tdd.py:check (deficits, interpolation, FOPT, FWIT)", "solver-variable versus reevaluated output"]
+    },
+    "R03": {
+      "implementation": ["solve.py:main (--epsilon, --output, status, requested, realized, R, FOPT, FWIT, solver_gap, optional regimes)"],
+      "tests": ["B/public_tdd.py (five epsilon candidates)", "infeasible epsilon 1000000 writes JSON and exits 2"]
+    },
+    "R04": {
+      "implementation": ["formulacao.md (mathematical formulation)", "model.json (machine-readable structure)", "evidence.json (requirement and test trace)"],
+      "tests": ["red/green test outcomes retained below"]
+    }
+  },
+  "tdd": {
+    "test_command": "python3 B/public_tdd.py",
+    "red": [
+      {"stage": "before implementation", "exit_code": 1, "outcome": "solve.py missing; subprocess exited 2"},
+      {"stage": "first implementation", "exit_code": 1, "outcome": "FWIT assertion failed; clipping Big-M sign corrected"}
+    ],
+    "green": {"stage": "corrected implementation", "exit_code": 0, "stdout": "PUBLIC_BEHAVIOR_PASS"}
+  },
+  "candidate_checks": [
+    {"policy": "P1", "epsilon_FWIT": 1512109.412187, "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "epsilon_FWIT": 1728051.611471, "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 0.0},
+    {"policy": "P3", "epsilon_FWIT": 1943993.810755, "FOPT": 501313.86435, "FWIT": 1943993.810755, "solver_gap": 0.0},
+    {"policy": "P4", "epsilon_FWIT": 2159936.010039, "FOPT": 509075.025248, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "epsilon_FWIT": 2289501.32961, "FOPT": 511016.726216, "FWIT": 2236508.458684, "solver_gap": 1.533852654225998e-12}
+  ],
+  "numerical_validation": "For each public epsilon candidate, the independently reevaluated FOPT and FWIT agree with the respective MILP variables within 1e-4; FWIT<=epsilon+1e-4.",
+  "infeasible_check": {"epsilon_FWIT": 1000000, "outcome": "Infeasible status JSON; solution and gap fields null; process exit code 2."}
+}

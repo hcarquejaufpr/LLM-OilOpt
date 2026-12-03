@@ -1,0 +1,39 @@
+{
+  "status": "FWIT_DIRECT_DEVELOPMENT_EVALUATED_NOT_FROZEN",
+  "p2_e2_used": false,
+  "calibration_n": 39,
+  "development_validation_n": 12,
+  "selected_family": "quadratic_additive_7d",
+  "selected_coefficients": [
+    2044928.6312710925,
+    72053.79531388718,
+    69157.8033738419,
+    71531.1765090902,
+    72385.85709963745,
+    67098.39110799249,
+    67643.28730334014,
+    66110.69541760303,
+    1531.0166850469577,
+    -453.7782985719823,
+    1490.1965701623485,
+    1703.0510496544302,
+    -1789.2403888686822,
+    -1375.0284920008198,
+    -2882.150843236748
+  ],
+  "selected_E3_metrics": {
+    "n": 12,
+    "MAE": 7580.109646720889,
+    "RMSE": 8608.061919776703,
+    "max_abs": 14678.509899165016,
+    "bias": 7580.109646720889
+  },
+  "old_direct_baseline_E3": {
+    "MAE": 6747.085873161365,
+    "RMSE": 7782.234941143525,
+    "max_abs": 13625.339165955316,
+    "bias": 6747.085873161365
+  },
+  "selection_rule": "lowest E3 RMSE; within 5% prefer fewer parameters; LOO used as secondary check",
+  "next_step": "Review case residuals before any architecture freeze."
+}

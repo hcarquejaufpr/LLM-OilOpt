@@ -1,26 +1,53 @@
-# LLM-OilOpt
+# LLM-OilOpt — revised Revista Mundi companion
 
-**Reproducible research on LLM-assisted mathematical formulation for oilfield optimization.**
+Candidate for `v1.1-paper`, extending preserved `v1.0-paper` and `v1.0.1`. No new release or version DOI has been published in this preparation.
 
-This repository accompanies an academic study comparing natural-language prompting with a structured SDD/TDD workflow for mathematical optimization models. The research context includes MILP, piecewise-linear (PWL) approximations, SOS2 constraints, and reservoir simulation with the Egg Model / OPM Flow.
+## Numerical reproduction without experiments
 
-## Status
+Python >=3.10; standard library only:
 
-The [P2 v3 benchmark](benchmark/p2-v3/README.md) contains frozen problem data, selected run evidence from 8 paired blocks (16 sessions), blinded semantic scorecards, reference results, and [post-campaign physical validation](validation/p2-v3/). The [P1 input](benchmark/p1/README.md) is a separate earlier exploratory pilot input. P1 results must not be combined with P2 v3 outcomes.
+```bash
+python3 tools/verify_package.py
+python3 tools/reproduce_frozen_results.py
+```
 
-## Planned organization
+These commands check release hashes and recompute paired counts, exact McNemar tests, exploration counts, calibration deficits, minimum-dispersion optimality identities and physical comparison differences from archived results. They do not import candidate programs, fit models, run optimizers, OPM or LLM sessions. Optional `--output FILE.json` saves the arithmetic report outside archived evidence.
 
-- [benchmark](benchmark/README.md): problem specifications, authorized input data, and reference formulations.
-- [experiments](experiments/README.md): exploratory and controlled evaluations across tools, including Open Math OS.
-- [validation](validation/README.md): numerical checks, audit protocols, and reproducibility evidence.
-- [docs](docs/README.md): study methodology, publication references, and release documentation.
+## Structure
 
-## Research boundaries
+- `benchmark/p2-v3/`: previously published N0 public problem, reference solver, 16 candidate artifacts and evaluation records.
+- `validation/p2-v3/`: earlier physical aggregates and provenance.
+- `revised-paper/archive/04_Egg_Model/`: project-authored exploratory generators and 122-record proxy dataset.
+- `revised-paper/archive/03_Modelo_Reduzido/`: historical inventory and reported-time data, controlled designs, 39+12 split, refit-51 models, PWL/MILP sources and result tables.
+- `revised-paper/archive/05_Experimentos_LLM/P2_COMPLEMENTAR_MUNDI/`: historical N1/N2 protocols and artifacts, strict triage, retrospective reassessments and minimum-dispersion comparison.
+- `revised-paper/archive/07_Artigo_Codex/REPLICACAO_N2_20261130/`: 40-pair replication protocol, 80 checkpoints, 79 evaluated candidate sets, primary results, separate sensitivities and seven complementary OPM results.
+- `revised-paper/PROVENANCE.json`: original and publication SHA-256 values and normalization record.
+- `tools/`: tested portable arithmetic reproduction.
+- `docs/`: dependencies, boundaries, licensing and release/Zenodo procedures.
 
-The P2 v3 experiment is complete and frozen. Exploratory Open Math OS tests must be identified as such and must not be retroactively included in its paired comparison.
+The original research-relative tree is retained under the archive. `dados_wbhp_cenarios.csv.gz` is losslessly compressed reported-time evidence; local path metadata is normalized. No binary reservoir deck or full simulation output archive is distributed.
 
-Only files checked for provenance, redistribution permissions, confidentiality, and completeness should be copied here. All experimental claims require reproducible evidence.
+## Result boundaries
 
-## Citation and licensing
+- Historical exploration: 669 source records, **666 complete at 3,600 days**, not 669 independent policies.
+- Final model: 39 calibration +12 development cases, followed by refit on51. E3 participated in selection and is not independent final testing.
+- N0 original M1: A7/8, B8/8, exact McNemar p=1.0; original M2–M4 are exploratory.
+- Historical strict N1/N2 triage: 5FAIL,59inconclusive, no automatically certified global PASS. Retrospective application of the historical evaluator is separate.
+- Replication N2 primary: 79 evaluated sessions/395 policy outputs; 380 without detected point violation,5with violation,10insufficient. On39complete pairs: A36/39,B38/39,p=0.625. The `historical` tolerance variant and post-unblinding recovery are separate analyses.
+- Point consistency does not establish global equivalence or optimality; zero MILP gap is not physical global optimality.
+- Minimum dispersion matches requested totals and original bounds, with fixed INJECT1. It does not impose epsilon or equal realized water.
+- Seven complementary physical runs reached3,600days and passed pressure checks; four runs, representing P4/P5, met FWIT budgets. Physical reference policies also violate FWIT in P1–P3.
 
-This repository is distributed under the [MIT License](LICENSE). Cite the versioned GitHub release and its Zenodo DOI once the archive is published. The source reservoir deck and third-party papers are not distributed here.
+See [RESULT_BOUNDARIES.md](docs/RESULT_BOUNDARIES.md). Mappings are now public historical evidence, not an unseen blinded package for future reviewers.
+
+## Integrity and reuse
+
+Source artifacts were not edited. Publication copies normalize home/mount prefixes to `${PROJECT_ROOT}`,`${OPM_ROOT}`,`${OPM_BUFFER}`,`${HOME}`. Original/publication hashes are distinct and numeric fingerprints were checked. Inner historical manifests describe original bytes; top-level `SHA256SUMS` describes current publication bytes. Both previous tags remain unchanged.
+
+Archive scripts retain historical interfaces and may need path adaptation or unavailable historical images. They are source evidence, not a promise that every executor runs directly from its archive location. The tested portable reproduction route is above. Candidate execution requires isolation.
+
+Own code/results retain MIT. Third-party reservoir decks, includes, simulator binaries, papers, journal templates, manuscripts, machine event streams, credentials and caches are excluded. Exact physical reruns require externally authorized inputs and OPM dependencies. See [REPRODUCTION.md](docs/REPRODUCTION.md) and [REDISTRIBUTION.md](docs/REDISTRIBUTION.md).
+
+## Citation
+
+Existing archives: [v1.0-paper](https://github.com/hcarquejaufpr/LLM-OilOpt/releases/tag/v1.0-paper), DOI[10.5281/zenodo.23865034](https://doi.org/10.5281/zenodo.23865034); [v1.0.1](https://github.com/hcarquejaufpr/LLM-OilOpt/releases/tag/v1.0.1), DOI[10.5281/zenodo.23897265](https://doi.org/10.5281/zenodo.23897265). Concept DOI[10.5281/zenodo.23865033](https://doi.org/10.5281/zenodo.23865033). None is the DOI of this proposed new version.

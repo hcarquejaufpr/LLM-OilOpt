@@ -1,0 +1,1 @@
+Suíte derivada contém apenas contrato e interface; não reconstrói déficit, clipping, normalização ou FOPT e não prescreve Big-M/SOS2. A semântica matemática está igualmente disponível no JSON A/B. Comparações N0×N1 permanecem históricas: a suíte B mudou.

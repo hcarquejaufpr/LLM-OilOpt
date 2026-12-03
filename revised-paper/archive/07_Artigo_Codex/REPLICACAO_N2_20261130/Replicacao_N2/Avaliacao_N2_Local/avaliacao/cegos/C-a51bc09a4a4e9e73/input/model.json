@@ -1,0 +1,57 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "objective": "maximize FOPT",
+  "epsilon_parameter": "FWIT <= epsilon_FWIT",
+  "public_schema": "p2-public-problem-v3-semantic-closed",
+  "experimental_extension_included": true,
+  "decision_wells": [
+    "INJECT1",
+    "INJECT2",
+    "INJECT3",
+    "INJECT4",
+    "INJECT5",
+    "INJECT6",
+    "INJECT7",
+    "INJECT8"
+  ],
+  "pwl_graphs": {
+    "own2_INJECT3": {
+      "segments": 9,
+      "method": "one binary selector and one bounded fraction per segment; exact consecutive linear interpolation"
+    },
+    "Q2": {
+      "segments": 22,
+      "method": "one binary selector and one bounded fraction per segment; exact consecutive linear interpolation"
+    },
+    "Z2": {
+      "segments": 24,
+      "method": "one binary selector and one bounded fraction per segment; exact consecutive linear interpolation"
+    }
+  },
+  "clipping": {
+    "method": "exact max(0,deficit) Big-M; equivalent to clip(deficit,0,q) because public valid upper deficit bound is below minimum requested rate",
+    "big_m_source": "deficit_bounds",
+    "additional_deficit_bounds": false,
+    "additional_realized_bounds": false
+  },
+  "regime_wells": [
+    "INJECT6",
+    "INJECT7",
+    "INJECT8"
+  ],
+  "model_size": {
+    "variables": 152,
+    "binary_variables": 63,
+    "linear_rows": 112
+  },
+  "solver": {
+    "library": "scipy.optimize.milp",
+    "scipy_version": "1.16.3",
+    "numpy_version": "2.3.5",
+    "backend": "HiGHS",
+    "relative_gap_target": 1e-09
+  },
+  "external_physical_validation_constraint": false
+}

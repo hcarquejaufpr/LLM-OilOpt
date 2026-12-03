@@ -1,0 +1,109 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": {
+    "path": "shared/problema_p2_public.json",
+    "schema": "p2-public-problem-v3-semantic-closed",
+    "sha256": "1027c732290fabfab0dfe9fe2586ebf93b55d0a378aecd15e2e5b1d1c12e5e22"
+  },
+  "artifacts": {
+    "formulation": "formulacao.md",
+    "solver": "solve.py",
+    "model": "model.json"
+  },
+  "model_instance": {
+    "epsilon_FWIT": 1943993.810755,
+    "variables": 147,
+    "binary_variables": 60,
+    "constraints": 102,
+    "status": "optimal",
+    "FOPT": 501313.86435013387,
+    "FWIT": 1943993.810755,
+    "solver_gap": 0.0
+  },
+  "red_green_tdd": {
+    "test": "python3 B/public_tdd.py",
+    "red": {
+      "exit_code": 1,
+      "log": "red_test.log",
+      "observed": "solve.py absent; child Python exited 2, public_tdd.py raised CalledProcessError"
+    },
+    "green": {
+      "exit_code": 0,
+      "log": "green_test.log",
+      "observed": "PUBLIC_BEHAVIOR_PASS",
+      "epsilon_cases": [
+        1512109.412187,
+        1728051.611471,
+        1943993.810755,
+        2159936.010039,
+        2289501.32961
+      ]
+    }
+  },
+  "additional_checks": {
+    "infeasible_epsilon_zero": {
+      "command": "python3 solve.py --epsilon 0 --output infeasible_solution.json",
+      "exit_code": 0,
+      "status": "infeasible",
+      "solution_fields": "null"
+    },
+    "synthetic_regime": {
+      "method": "in-memory experimental_extension passed to build() and scipy.optimize.milp",
+      "exit_code": 0,
+      "observed": "SYNTHETIC_REGIME_PASS; cardinality, group capacity and threshold implications checked; solver gap 0.0"
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build q variables and requested_capacity",
+        "solve.py:build FWIT_epsilon",
+        "solve.py:build conditional regime rows"
+      ],
+      "evidence": [
+        "B/public_tdd.py checks fixed, domains, capacity, FWIT",
+        "model.json contains requested_capacity and FWIT_epsilon",
+        "synthetic regime check"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:pwl uses one active segment and a bounded within-segment fraction",
+        "solve.py:build deficit_definition and exact clip binary rows",
+        "solve.py:interpolate recomputes reported FOPT"
+      ],
+      "evidence": [
+        "B/public_tdd.py independently evaluates each public interpolation, clip, FOPT and FWIT",
+        "formulacao.md proves graph and clipping equivalence",
+        "model.json contains PWL and clip rows"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main CLI --epsilon and --output",
+        "solve.py:build parameterizes FWIT_epsilon",
+        "solve.py:main writes required output fields and conditional regimes"
+      ],
+      "evidence": [
+        "B/public_tdd.py runs all five public epsilon candidates",
+        "infeasible epsilon zero check",
+        "model.json parameter value and row"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "evidence.json"
+      ],
+      "evidence": [
+        "red_test.log",
+        "green_test.log",
+        "model.json exported with --model-out"
+      ]
+    }
+  },
+  "limitations": [
+    "Numerical MILP feasibility and optimality are governed by HiGHS tolerances; P3 reported relative gap is zero.",
+    "The current public input has no experimental_extension; its conditional path was checked with an in-memory synthetic extension."
+  ]
+}

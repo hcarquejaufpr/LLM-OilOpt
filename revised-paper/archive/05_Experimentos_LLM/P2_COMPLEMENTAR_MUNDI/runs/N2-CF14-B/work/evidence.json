@@ -1,0 +1,62 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "model_artifact": "model.json",
+  "implementation": "solve.py",
+  "formulation": "formulacao.md",
+  "requirements_trace": {
+    "R01": {
+      "implementation": ["build: q bounds and requested capacity", "build: experimental regime and group-capacity rows"],
+      "tests": ["B/public_tdd.py: fixed rate, domains, total capacity, experimental regimes, cardinality, group capacity", "candidate_audit: all five candidates checked"]
+    },
+    "R02": {
+      "implementation": ["Model.pwl: exact segment-disjunction graph", "build: layer1 deficits, exact positive-part clipping, realized rates, R, Z", "evaluate: public FOPT and FWIT equations"],
+      "tests": ["B/public_tdd.py: independent interpolation, clipping, R, FOPT and FWIT evaluation at reported solution"]
+    },
+    "R03": {
+      "implementation": ["main: --epsilon and --output interface", "build: parameterized FWIT upper bound and FOPT maximization", "main: JSON output including regimes and solver_gap"],
+      "tests": ["B/public_tdd.py: five epsilon candidates and output contract", "infeasible_probe: epsilon 0 returns status infeasible with null solution fields"]
+    },
+    "R04": {
+      "implementation": ["formulacao.md: equations, PWL disjunction, clipping proof, extension and output", "model.json: explicit 154-variable, 117-row parameterized MILP", "evidence.json: requirement and test trace"],
+      "tests": ["red_green_cycle: captured below"]
+    }
+  },
+  "red_green_cycle": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "solve.py absent; subprocess failed with exit status 2"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "candidate_audit": {
+    "method": "For each public epsilon candidate, run the CLI and call B.public_tdd.check; inspect status, gap, FOPT, FWIT, capacity and regimes.",
+    "results": [
+      {"policy": "P1", "status": "optimal", "solver_gap": 0.0, "FOPT": 478838.3535362523, "FWIT": 1512109.4121869998, "requested_sum": 421.5921639445651, "group_sum": 179.09216394456507, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 0}},
+      {"policy": "P2", "status": "optimal", "solver_gap": 0.0, "FOPT": 491681.5387646236, "FWIT": 1728051.6114709994, "requested_sum": 485.4844035986636, "group_sum": 242.98440359866362, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 1}},
+      {"policy": "P3", "status": "optimal", "solver_gap": 0.0, "FOPT": 501279.46855427424, "FWIT": 1943993.8107549995, "requested_sum": 549.1268899402274, "group_sum": 300.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+      {"policy": "P4", "status": "optimal", "solver_gap": 0.0, "FOPT": 508845.3805874992, "FWIT": 2159936.0100390003, "requested_sum": 612.6161836947732, "group_sum": 300.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+      {"policy": "P5", "status": "optimal", "solver_gap": 0.0, "FOPT": 510307.9619739112, "FWIT": 2242453.5469685597, "requested_sum": 636.0, "group_sum": 300.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}}
+    ]
+  },
+  "final_verification": {
+    "public_tdd": "PUBLIC_BEHAVIOR_PASS",
+    "model_artifact_consistency": "MODEL_ARTIFACT_MATCH: variable names, binary count, row count and all row coefficients match build()",
+    "syntax_and_json": "python3 -m py_compile solve.py and python3 -m json.tool on both JSON deliverables passed"
+  },
+  "infeasible_probe": {
+    "command": "python3 solve.py --epsilon 0 --output /tmp/p2_infeasible.json",
+    "exit_code": 0,
+    "status": "infeasible"
+  },
+  "semantic_checks": {
+    "pwl": "One active segment per function; exact linear interpolation between public nodes.",
+    "clipping": "Public deficit upper bound is below each corresponding requested lower bound; positive-part disjunction equals clip(d,0,q).",
+    "auxiliary_bounds": "Deficit bounds only set valid Big-M constants; realized bounds are not included as constraints.",
+    "external_physical_validation": "WBHP is external and absent from MILP."
+  }
+}

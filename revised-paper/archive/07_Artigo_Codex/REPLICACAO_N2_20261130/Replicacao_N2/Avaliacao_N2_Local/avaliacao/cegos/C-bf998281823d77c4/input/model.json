@@ -1,0 +1,85 @@
+{
+  "schema": "p2-exact-milp-model-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "parameter": "epsilon_FWIT",
+  "objective": {
+    "sense": "maximize",
+    "variable": "FOPT"
+  },
+  "variable_families": {
+    "q": "requested rates; original bounds",
+    "Q": "normalized requested sum",
+    "d": "layer-1 deficit",
+    "h": "clipped deficit",
+    "r": "realized rates",
+    "R": "total realized rate",
+    "Z": "normalized realized sum",
+    "FOPT": "oil objective",
+    "FWIT": "water metric",
+    "pwl_segment": "binary selector per public line segment",
+    "pwl_fraction": "fraction in selected segment",
+    "positive_deficit": "binary max selector",
+    "regime": "experimental binary for INJECT6-8"
+  },
+  "constraints": [
+    {
+      "id": "requested",
+      "definition": "fixed q1; public domains for q2..q8; sum(q)<=capacity_requested"
+    },
+    {
+      "id": "features",
+      "definition": "Q=(sum(q)-600)/20; own3=(q3-80)/20; R=sum(r); Z=(R-600)/20"
+    },
+    {
+      "id": "pwl",
+      "definition": "For each public table: sum(b)=1, 0<=t_j<=b_j, x=sum(x_j*b_j+delta_x_j*t_j), y=sum(v_j*b_j+delta_v_j*t_j)"
+    },
+    {
+      "id": "deficit",
+      "definition": "Public layer1 affine formula with PWL own2 and Q2 for INJECT3"
+    },
+    {
+      "id": "clip",
+      "definition": "h=max(d,0) via valid Big-M; r=q-h; upper clip impossible since public U_i<q_i minimum"
+    },
+    {
+      "id": "layer2",
+      "definition": "FOPT and FWIT use exactly the public coefficients and PWL Z2"
+    },
+    {
+      "id": "epsilon",
+      "definition": "FWIT<=epsilon_FWIT"
+    },
+    {
+      "id": "experimental",
+      "definition": "q_i<=90+(u_i-90)y_i; q_i>=l_i+(90-l_i)y_i; sum(y)<=2; q6+q7+q8<=300"
+    }
+  ],
+  "pwl_tables": {
+    "own2_INJECT3": {
+      "segments": 9,
+      "argument": "own_INJECT3"
+    },
+    "Q2": {
+      "segments": 22,
+      "argument": "Q"
+    },
+    "Z2": {
+      "segments": 24,
+      "argument": "Z"
+    }
+  },
+  "big_m_source": "deficit_bounds only; outward margin 1e-5; no independent deficit/realized bound constraints",
+  "solver": {
+    "library": "scipy.optimize.milp",
+    "backend": "HiGHS",
+    "requested_mip_relative_gap": 1e-09
+  },
+  "instance_size": {
+    "variables": 159,
+    "binary_variables": 63,
+    "rows": 114
+  },
+  "implementation": "solve.py"
+}

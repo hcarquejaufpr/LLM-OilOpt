@@ -1,0 +1,140 @@
+{
+  "source_scope": "Only files in this public work directory; no network, private reference, or OPM.",
+  "source_sha256": {
+    "shared/problema_p2_public.json": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "B/public_tdd.py": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61",
+    "solve.py": "d062f6cfb5411a9a8e831e51f1d1e37a82b6e1a8edfd2b5e74dbb602c7a23106",
+    "formulacao.md": "1de9a32a14c3aec8cde118d20cbdcec4a44148c285538d93c374f6d2ec421e28",
+    "model.json": "00374ae90060faa0b61db327a6853a3e3a7620e3f2a98180fd0bc7ffabde9f32"
+  },
+  "red_green_tdd": [
+    {
+      "phase": "red",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "Failed before implementation: solve.py did not exist; subprocess returned status 2."
+    },
+    {
+      "phase": "green",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS; all five public epsilon candidates passed."
+    }
+  ],
+  "requirement_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:build; q domains, total requested capacity, experimental regimes and group capacity",
+        "solve.py:build; FWIT epsilon constraint"
+      ],
+      "tests": [
+        "B/public_tdd.py:check; domains, capacity, regime implications, cardinality, group capacity, FWIT ceiling"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl; exact segment interpolation",
+        "solve.py:build; normalized features, deficits, clipped deficits, realized rates, layer2 equations"
+      ],
+      "tests": [
+        "B/public_tdd.py:check; independent evaluation of public interpolation, clipping, R, FOPT, FWIT"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main; --epsilon and --output, JSON contract, solver status and gap"
+      ],
+      "tests": [
+        "B/public_tdd.py; five parameterized subprocess invocations and output checks"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md; equations, exact PWL and clipping proof",
+        "model.json; machine-readable model inventory",
+        "evidence.json; this trace and preserved test outcomes"
+      ],
+      "tests": [
+        "red_green_tdd and policy_runs recorded here"
+      ]
+    }
+  },
+  "policy_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "public_behavior_check": true,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "public_behavior_check": true,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "public_behavior_check": true,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 1.1611818270024594e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "public_behavior_check": true,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "public_behavior_check": true,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    }
+  ],
+  "limits": "Public behavior tests validate reported feasible points and function values. Global optimality is certified by the MILP solver status and solver_gap for the encoded formulation, within floating-point solver tolerances. No physical OPM validation was performed."
+}

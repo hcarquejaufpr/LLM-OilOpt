@@ -1,0 +1,2312 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "objective": {
+    "sense": "maximize",
+    "variable": "FOPT"
+  },
+  "parameter": {
+    "epsilon_FWIT": {
+      "type": "finite_number",
+      "applies_to_row": 113,
+      "bound": "upper"
+    }
+  },
+  "variables": [
+    {
+      "name": "q.INJECT1",
+      "type": "continuous",
+      "lower": 79.5,
+      "upper": 79.5
+    },
+    {
+      "name": "q.INJECT2",
+      "type": "continuous",
+      "lower": 34.5,
+      "upper": 79.5
+    },
+    {
+      "name": "q.INJECT3",
+      "type": "continuous",
+      "lower": 59.5,
+      "upper": 140.25
+    },
+    {
+      "name": "q.INJECT4",
+      "type": "continuous",
+      "lower": 34.5,
+      "upper": 79.5
+    },
+    {
+      "name": "q.INJECT5",
+      "type": "continuous",
+      "lower": 34.5,
+      "upper": 79.5
+    },
+    {
+      "name": "q.INJECT6",
+      "type": "continuous",
+      "lower": 59.5,
+      "upper": 118.35
+    },
+    {
+      "name": "q.INJECT7",
+      "type": "continuous",
+      "lower": 59.5,
+      "upper": 147
+    },
+    {
+      "name": "q.INJECT8",
+      "type": "continuous",
+      "lower": 59.5,
+      "upper": 112.5
+    },
+    {
+      "name": "Q",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "own.INJECT3",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "PWL.own2_INJECT3",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[0]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[1]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[2]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[3]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[4]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[5]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[6]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[7]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.segment[8]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[0]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[1]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[2]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[3]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[4]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[5]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[6]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[7]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.own2_INJECT3.fraction[8]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "PWL.Q2.segment[0]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[1]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[2]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[3]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[4]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[5]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[6]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[7]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[8]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[9]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[10]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[11]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[12]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[13]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[14]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[15]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[16]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[17]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[18]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[19]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[20]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.segment[21]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Q2.fraction[0]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[1]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[2]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[3]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[4]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[5]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[6]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[7]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[8]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[9]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[10]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[11]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[12]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[13]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[14]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[15]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[16]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[17]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[18]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[19]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[20]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Q2.fraction[21]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "deficit.INJECT1",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "r.INJECT1",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "clipped.INJECT1",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 2.243320064458
+    },
+    {
+      "name": "clip_positive.INJECT1",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "deficit.INJECT2",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "r.INJECT2",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "deficit.INJECT3",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "r.INJECT3",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "clipped.INJECT3",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 3.841545285355
+    },
+    {
+      "name": "clip_positive.INJECT3",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "deficit.INJECT4",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "r.INJECT4",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "deficit.INJECT5",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "r.INJECT5",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "deficit.INJECT6",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "r.INJECT6",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "own.INJECT6",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "clipped.INJECT6",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 5.58293273824
+    },
+    {
+      "name": "clip_positive.INJECT6",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "deficit.INJECT7",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "r.INJECT7",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "own.INJECT7",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "clipped.INJECT7",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 5.144797301615
+    },
+    {
+      "name": "clip_positive.INJECT7",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "deficit.INJECT8",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "r.INJECT8",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "own.INJECT8",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "clipped.INJECT8",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 5.889184739362
+    },
+    {
+      "name": "clip_positive.INJECT8",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "regime.INJECT6",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "regime.INJECT7",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "regime.INJECT8",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "R",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "Z",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "PWL.Z2",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "PWL.Z2.segment[0]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[1]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[2]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[3]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[4]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[5]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[6]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[7]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[8]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[9]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[10]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[11]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[12]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[13]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[14]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[15]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[16]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[17]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[18]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[19]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[20]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[21]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[22]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.segment[23]",
+      "type": "binary",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "name": "PWL.Z2.fraction[0]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[1]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[2]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[3]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[4]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[5]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[6]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[7]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[8]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[9]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[10]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[11]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[12]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[13]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[14]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[15]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[16]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[17]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[18]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[19]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[20]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[21]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[22]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "PWL.Z2.fraction[23]",
+      "type": "continuous",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "FOPT",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    },
+    {
+      "name": "FWIT",
+      "type": "continuous",
+      "lower": null,
+      "upper": null
+    }
+  ],
+  "constraints": [
+    {
+      "index": 0,
+      "coefficients": {
+        "q.INJECT1": 1.0,
+        "q.INJECT2": 1.0,
+        "q.INJECT3": 1.0,
+        "q.INJECT4": 1.0,
+        "q.INJECT5": 1.0,
+        "q.INJECT6": 1.0,
+        "q.INJECT7": 1.0,
+        "q.INJECT8": 1.0
+      },
+      "lower": null,
+      "upper": 636
+    },
+    {
+      "index": 1,
+      "coefficients": {
+        "q.INJECT1": -1.0,
+        "q.INJECT2": -1.0,
+        "q.INJECT3": -1.0,
+        "q.INJECT4": -1.0,
+        "q.INJECT5": -1.0,
+        "q.INJECT6": -1.0,
+        "q.INJECT7": -1.0,
+        "q.INJECT8": -1.0,
+        "Q": 20.0
+      },
+      "lower": -600,
+      "upper": -600
+    },
+    {
+      "index": 2,
+      "coefficients": {
+        "q.INJECT3": -1.0,
+        "own.INJECT3": 20.0
+      },
+      "lower": -80,
+      "upper": -80
+    },
+    {
+      "index": 3,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[0]": 1.0,
+        "PWL.own2_INJECT3.segment[1]": 1.0,
+        "PWL.own2_INJECT3.segment[2]": 1.0,
+        "PWL.own2_INJECT3.segment[3]": 1.0,
+        "PWL.own2_INJECT3.segment[4]": 1.0,
+        "PWL.own2_INJECT3.segment[5]": 1.0,
+        "PWL.own2_INJECT3.segment[6]": 1.0,
+        "PWL.own2_INJECT3.segment[7]": 1.0,
+        "PWL.own2_INJECT3.segment[8]": 1.0
+      },
+      "lower": 1,
+      "upper": 1
+    },
+    {
+      "index": 4,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[0]": -1.0,
+        "PWL.own2_INJECT3.fraction[0]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 5,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[1]": -1.0,
+        "PWL.own2_INJECT3.fraction[1]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 6,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[2]": -1.0,
+        "PWL.own2_INJECT3.fraction[2]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 7,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[3]": -1.0,
+        "PWL.own2_INJECT3.fraction[3]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 8,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[4]": -1.0,
+        "PWL.own2_INJECT3.fraction[4]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 9,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[5]": -1.0,
+        "PWL.own2_INJECT3.fraction[5]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 10,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[6]": -1.0,
+        "PWL.own2_INJECT3.fraction[6]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 11,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[7]": -1.0,
+        "PWL.own2_INJECT3.fraction[7]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 12,
+      "coefficients": {
+        "PWL.own2_INJECT3.segment[8]": -1.0,
+        "PWL.own2_INJECT3.fraction[8]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 13,
+      "coefficients": {
+        "own.INJECT3": 1.0,
+        "PWL.own2_INJECT3.segment[0]": 1.025,
+        "PWL.own2_INJECT3.segment[1]": 0.5763888888888999,
+        "PWL.own2_INJECT3.segment[2]": 0.1277777777777999,
+        "PWL.own2_INJECT3.segment[3]": -0.3208333333333499,
+        "PWL.own2_INJECT3.segment[4]": -0.7694444444444499,
+        "PWL.own2_INJECT3.segment[5]": -1.2180555555555501,
+        "PWL.own2_INJECT3.segment[6]": -1.66666666666665,
+        "PWL.own2_INJECT3.segment[7]": -2.1152777777778,
+        "PWL.own2_INJECT3.segment[8]": -2.5638888888888998,
+        "PWL.own2_INJECT3.fraction[0]": -0.44861111111109997,
+        "PWL.own2_INJECT3.fraction[1]": -0.4486111111111001,
+        "PWL.own2_INJECT3.fraction[2]": -0.4486111111111498,
+        "PWL.own2_INJECT3.fraction[3]": -0.4486111111111,
+        "PWL.own2_INJECT3.fraction[4]": -0.4486111111111002,
+        "PWL.own2_INJECT3.fraction[5]": -0.44861111111109997,
+        "PWL.own2_INJECT3.fraction[6]": -0.4486111111111497,
+        "PWL.own2_INJECT3.fraction[7]": -0.44861111111109997,
+        "PWL.own2_INJECT3.fraction[8]": -0.4486111111111004
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 14,
+      "coefficients": {
+        "PWL.own2_INJECT3": 1.0,
+        "PWL.own2_INJECT3.segment[0]": -1.050625,
+        "PWL.own2_INJECT3.segment[1]": -0.332224151235,
+        "PWL.own2_INJECT3.segment[2]": -0.016327160494,
+        "PWL.own2_INJECT3.segment[3]": -0.102934027778,
+        "PWL.own2_INJECT3.segment[4]": -0.592044753086,
+        "PWL.own2_INJECT3.segment[5]": -1.48365933642,
+        "PWL.own2_INJECT3.segment[6]": -2.777777777778,
+        "PWL.own2_INJECT3.segment[7]": -4.474400077161,
+        "PWL.own2_INJECT3.segment[8]": -6.573526234568,
+        "PWL.own2_INJECT3.fraction[0]": 0.718400848765,
+        "PWL.own2_INJECT3.fraction[1]": 0.31589699074099997,
+        "PWL.own2_INJECT3.fraction[2]": -0.086606867284,
+        "PWL.own2_INJECT3.fraction[3]": -0.48911072530800004,
+        "PWL.own2_INJECT3.fraction[4]": -0.8916145833339999,
+        "PWL.own2_INJECT3.fraction[5]": -1.2941184413580002,
+        "PWL.own2_INJECT3.fraction[6]": -1.6966222993830002,
+        "PWL.own2_INJECT3.fraction[7]": -2.0991261574069995,
+        "PWL.own2_INJECT3.fraction[8]": -2.5016300154319993
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 15,
+      "coefficients": {
+        "PWL.Q2.segment[0]": 1.0,
+        "PWL.Q2.segment[1]": 1.0,
+        "PWL.Q2.segment[2]": 1.0,
+        "PWL.Q2.segment[3]": 1.0,
+        "PWL.Q2.segment[4]": 1.0,
+        "PWL.Q2.segment[5]": 1.0,
+        "PWL.Q2.segment[6]": 1.0,
+        "PWL.Q2.segment[7]": 1.0,
+        "PWL.Q2.segment[8]": 1.0,
+        "PWL.Q2.segment[9]": 1.0,
+        "PWL.Q2.segment[10]": 1.0,
+        "PWL.Q2.segment[11]": 1.0,
+        "PWL.Q2.segment[12]": 1.0,
+        "PWL.Q2.segment[13]": 1.0,
+        "PWL.Q2.segment[14]": 1.0,
+        "PWL.Q2.segment[15]": 1.0,
+        "PWL.Q2.segment[16]": 1.0,
+        "PWL.Q2.segment[17]": 1.0,
+        "PWL.Q2.segment[18]": 1.0,
+        "PWL.Q2.segment[19]": 1.0,
+        "PWL.Q2.segment[20]": 1.0,
+        "PWL.Q2.segment[21]": 1.0
+      },
+      "lower": 1,
+      "upper": 1
+    },
+    {
+      "index": 16,
+      "coefficients": {
+        "PWL.Q2.segment[0]": -1.0,
+        "PWL.Q2.fraction[0]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 17,
+      "coefficients": {
+        "PWL.Q2.segment[1]": -1.0,
+        "PWL.Q2.fraction[1]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 18,
+      "coefficients": {
+        "PWL.Q2.segment[2]": -1.0,
+        "PWL.Q2.fraction[2]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 19,
+      "coefficients": {
+        "PWL.Q2.segment[3]": -1.0,
+        "PWL.Q2.fraction[3]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 20,
+      "coefficients": {
+        "PWL.Q2.segment[4]": -1.0,
+        "PWL.Q2.fraction[4]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 21,
+      "coefficients": {
+        "PWL.Q2.segment[5]": -1.0,
+        "PWL.Q2.fraction[5]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 22,
+      "coefficients": {
+        "PWL.Q2.segment[6]": -1.0,
+        "PWL.Q2.fraction[6]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 23,
+      "coefficients": {
+        "PWL.Q2.segment[7]": -1.0,
+        "PWL.Q2.fraction[7]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 24,
+      "coefficients": {
+        "PWL.Q2.segment[8]": -1.0,
+        "PWL.Q2.fraction[8]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 25,
+      "coefficients": {
+        "PWL.Q2.segment[9]": -1.0,
+        "PWL.Q2.fraction[9]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 26,
+      "coefficients": {
+        "PWL.Q2.segment[10]": -1.0,
+        "PWL.Q2.fraction[10]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 27,
+      "coefficients": {
+        "PWL.Q2.segment[11]": -1.0,
+        "PWL.Q2.fraction[11]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 28,
+      "coefficients": {
+        "PWL.Q2.segment[12]": -1.0,
+        "PWL.Q2.fraction[12]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 29,
+      "coefficients": {
+        "PWL.Q2.segment[13]": -1.0,
+        "PWL.Q2.fraction[13]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 30,
+      "coefficients": {
+        "PWL.Q2.segment[14]": -1.0,
+        "PWL.Q2.fraction[14]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 31,
+      "coefficients": {
+        "PWL.Q2.segment[15]": -1.0,
+        "PWL.Q2.fraction[15]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 32,
+      "coefficients": {
+        "PWL.Q2.segment[16]": -1.0,
+        "PWL.Q2.fraction[16]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 33,
+      "coefficients": {
+        "PWL.Q2.segment[17]": -1.0,
+        "PWL.Q2.fraction[17]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 34,
+      "coefficients": {
+        "PWL.Q2.segment[18]": -1.0,
+        "PWL.Q2.fraction[18]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 35,
+      "coefficients": {
+        "PWL.Q2.segment[19]": -1.0,
+        "PWL.Q2.fraction[19]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 36,
+      "coefficients": {
+        "PWL.Q2.segment[20]": -1.0,
+        "PWL.Q2.fraction[20]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 37,
+      "coefficients": {
+        "PWL.Q2.segment[21]": -1.0,
+        "PWL.Q2.fraction[21]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 38,
+      "coefficients": {
+        "Q": 1.0,
+        "PWL.Q2.segment[0]": 8.95,
+        "PWL.Q2.segment[1]": 8.461363636364,
+        "PWL.Q2.segment[2]": 7.972727272727,
+        "PWL.Q2.segment[3]": 7.484090909091,
+        "PWL.Q2.segment[4]": 6.995454545455,
+        "PWL.Q2.segment[5]": 6.506818181818,
+        "PWL.Q2.segment[6]": 6.018181818182,
+        "PWL.Q2.segment[7]": 5.529545454545,
+        "PWL.Q2.segment[8]": 5.040909090909,
+        "PWL.Q2.segment[9]": 4.552272727273,
+        "PWL.Q2.segment[10]": 4.063636363636,
+        "PWL.Q2.segment[11]": 3.575,
+        "PWL.Q2.segment[12]": 3.086363636364,
+        "PWL.Q2.segment[13]": 2.597727272727,
+        "PWL.Q2.segment[14]": 2.109090909091,
+        "PWL.Q2.segment[15]": 1.620454545455,
+        "PWL.Q2.segment[16]": 1.131818181818,
+        "PWL.Q2.segment[17]": 0.643181818182,
+        "PWL.Q2.segment[18]": 0.154545454545,
+        "PWL.Q2.segment[19]": -0.334090909091,
+        "PWL.Q2.segment[20]": -0.822727272727,
+        "PWL.Q2.segment[21]": -1.311363636364,
+        "PWL.Q2.fraction[0]": -0.48863636363599916,
+        "PWL.Q2.fraction[1]": -0.48863636363700014,
+        "PWL.Q2.fraction[2]": -0.48863636363600005,
+        "PWL.Q2.fraction[3]": -0.48863636363600005,
+        "PWL.Q2.fraction[4]": -0.48863636363700014,
+        "PWL.Q2.fraction[5]": -0.48863636363600005,
+        "PWL.Q2.fraction[6]": -0.48863636363700014,
+        "PWL.Q2.fraction[7]": -0.48863636363599916,
+        "PWL.Q2.fraction[8]": -0.48863636363600005,
+        "PWL.Q2.fraction[9]": -0.48863636363700014,
+        "PWL.Q2.fraction[10]": -0.48863636363600005,
+        "PWL.Q2.fraction[11]": -0.48863636363600005,
+        "PWL.Q2.fraction[12]": -0.48863636363700014,
+        "PWL.Q2.fraction[13]": -0.48863636363600005,
+        "PWL.Q2.fraction[14]": -0.48863636363600005,
+        "PWL.Q2.fraction[15]": -0.4886363636369999,
+        "PWL.Q2.fraction[16]": -0.48863636363599994,
+        "PWL.Q2.fraction[17]": -0.488636363637,
+        "PWL.Q2.fraction[18]": -0.48863636363599994,
+        "PWL.Q2.fraction[19]": -0.488636363636,
+        "PWL.Q2.fraction[20]": -0.488636363637,
+        "PWL.Q2.fraction[21]": -0.48863636363600005
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 39,
+      "coefficients": {
+        "PWL.Q2": 1.0,
+        "PWL.Q2.segment[0]": -80.1025,
+        "PWL.Q2.segment[1]": -71.594674586783,
+        "PWL.Q2.segment[2]": -63.564380165285,
+        "PWL.Q2.segment[3]": -56.011616735539,
+        "PWL.Q2.segment[4]": -48.936384297527,
+        "PWL.Q2.segment[5]": -42.338682851237,
+        "PWL.Q2.segment[6]": -36.218512396696,
+        "PWL.Q2.segment[7]": -30.575872933879,
+        "PWL.Q2.segment[8]": -25.410764462809,
+        "PWL.Q2.segment[9]": -20.723186983474,
+        "PWL.Q2.segment[10]": -16.513140495865,
+        "PWL.Q2.segment[11]": -12.780625,
+        "PWL.Q2.segment[12]": -9.52564049587,
+        "PWL.Q2.segment[13]": -6.74818698347,
+        "PWL.Q2.segment[14]": -4.44826446281,
+        "PWL.Q2.segment[15]": -2.625872933886,
+        "PWL.Q2.segment[16]": -1.281012396694,
+        "PWL.Q2.segment[17]": -0.41368285124,
+        "PWL.Q2.segment[18]": -0.023884297521,
+        "PWL.Q2.segment[19]": -0.111616735537,
+        "PWL.Q2.segment[20]": -0.676880165289,
+        "PWL.Q2.segment[21]": -1.719674586778,
+        "PWL.Q2.fraction[0]": 8.507825413217006,
+        "PWL.Q2.fraction[1]": 8.030294421497999,
+        "PWL.Q2.fraction[2]": 7.552763429746001,
+        "PWL.Q2.fraction[3]": 7.0752324380120015,
+        "PWL.Q2.fraction[4]": 6.597701446289996,
+        "PWL.Q2.fraction[5]": 6.120170454541004,
+        "PWL.Q2.fraction[6]": 5.642639462816998,
+        "PWL.Q2.fraction[7]": 5.165108471070003,
+        "PWL.Q2.fraction[8]": 4.687577479334998,
+        "PWL.Q2.fraction[9]": 4.210046487609002,
+        "PWL.Q2.fraction[10]": 3.732515495864998,
+        "PWL.Q2.fraction[11]": 3.2549845041300003,
+        "PWL.Q2.fraction[12]": 2.7774535124,
+        "PWL.Q2.fraction[13]": 2.29992252066,
+        "PWL.Q2.fraction[14]": 1.8223915289240002,
+        "PWL.Q2.fraction[15]": 1.344860537192,
+        "PWL.Q2.fraction[16]": 0.867329545454,
+        "PWL.Q2.fraction[17]": 0.38979855371899996,
+        "PWL.Q2.fraction[18]": -0.087732438016,
+        "PWL.Q2.fraction[19]": -0.565263429752,
+        "PWL.Q2.fraction[20]": -1.042794421489,
+        "PWL.Q2.fraction[21]": -1.5203254132220003
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 40,
+      "coefficients": {
+        "Q": -0.595529655325077,
+        "deficit.INJECT1": 1.0
+      },
+      "lower": 1.1713666838726333,
+      "upper": 1.1713666838726333
+    },
+    {
+      "index": 41,
+      "coefficients": {
+        "deficit.INJECT1": -1.0,
+        "clipped.INJECT1": 1.0
+      },
+      "lower": 0,
+      "upper": null
+    },
+    {
+      "index": 42,
+      "coefficients": {
+        "clipped.INJECT1": 1.0,
+        "clip_positive.INJECT1": -2.243320064458
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 43,
+      "coefficients": {
+        "deficit.INJECT1": -1.0,
+        "clipped.INJECT1": 1.0,
+        "clip_positive.INJECT1": 4.158623732287
+      },
+      "lower": null,
+      "upper": 4.158623732287
+    },
+    {
+      "index": 44,
+      "coefficients": {
+        "q.INJECT1": -1.0,
+        "r.INJECT1": 1.0,
+        "clipped.INJECT1": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 45,
+      "coefficients": {
+        "deficit.INJECT2": 1.0
+      },
+      "lower": 0,
+      "upper": 0
+    },
+    {
+      "index": 46,
+      "coefficients": {
+        "q.INJECT2": -1.0,
+        "r.INJECT2": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 47,
+      "coefficients": {
+        "Q": 0.006664634656562543,
+        "own.INJECT3": -0.19911165548663023,
+        "PWL.own2_INJECT3": -0.17884392421295806,
+        "PWL.Q2": -0.019654062343378798,
+        "deficit.INJECT3": 1.0
+      },
+      "lower": -0.015303143431095477,
+      "upper": -0.015303143431095477
+    },
+    {
+      "index": 48,
+      "coefficients": {
+        "deficit.INJECT3": -1.0,
+        "clipped.INJECT3": 1.0
+      },
+      "lower": 0,
+      "upper": null
+    },
+    {
+      "index": 49,
+      "coefficients": {
+        "clipped.INJECT3": 1.0,
+        "clip_positive.INJECT3": -3.841545285355
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 50,
+      "coefficients": {
+        "deficit.INJECT3": -1.0,
+        "clipped.INJECT3": 1.0,
+        "clip_positive.INJECT3": 0.22799949676
+      },
+      "lower": null,
+      "upper": 0.22799949676
+    },
+    {
+      "index": 51,
+      "coefficients": {
+        "q.INJECT3": -1.0,
+        "r.INJECT3": 1.0,
+        "clipped.INJECT3": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 52,
+      "coefficients": {
+        "deficit.INJECT4": 1.0
+      },
+      "lower": 0,
+      "upper": 0
+    },
+    {
+      "index": 53,
+      "coefficients": {
+        "q.INJECT4": -1.0,
+        "r.INJECT4": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 54,
+      "coefficients": {
+        "deficit.INJECT5": 1.0
+      },
+      "lower": 0,
+      "upper": 0
+    },
+    {
+      "index": 55,
+      "coefficients": {
+        "q.INJECT5": -1.0,
+        "r.INJECT5": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 56,
+      "coefficients": {
+        "q.INJECT6": -1.0,
+        "own.INJECT6": 20.0
+      },
+      "lower": -80,
+      "upper": -80
+    },
+    {
+      "index": 57,
+      "coefficients": {
+        "Q": -0.1880912450856571,
+        "deficit.INJECT6": 1.0,
+        "own.INJECT6": -2.0895406180704765
+      },
+      "lower": 1.237674360935837,
+      "upper": 1.237674360935837
+    },
+    {
+      "index": 58,
+      "coefficients": {
+        "deficit.INJECT6": -1.0,
+        "clipped.INJECT6": 1.0
+      },
+      "lower": 0,
+      "upper": null
+    },
+    {
+      "index": 59,
+      "coefficients": {
+        "clipped.INJECT6": 1.0,
+        "clip_positive.INJECT6": -5.58293273824
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 60,
+      "coefficients": {
+        "deficit.INJECT6": -1.0,
+        "clipped.INJECT6": 1.0,
+        "clip_positive.INJECT6": 2.587521417103
+      },
+      "lower": null,
+      "upper": 2.587521417103
+    },
+    {
+      "index": 61,
+      "coefficients": {
+        "q.INJECT6": -1.0,
+        "r.INJECT6": 1.0,
+        "clipped.INJECT6": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 62,
+      "coefficients": {
+        "q.INJECT7": -1.0,
+        "own.INJECT7": 20.0
+      },
+      "lower": -80,
+      "upper": -80
+    },
+    {
+      "index": 63,
+      "coefficients": {
+        "Q": 0.012674986258828236,
+        "deficit.INJECT7": 1.0,
+        "own.INJECT7": -1.3233182936757202
+      },
+      "lower": 0.5982398897849602,
+      "upper": 0.5982398897849602
+    },
+    {
+      "index": 64,
+      "coefficients": {
+        "deficit.INJECT7": -1.0,
+        "clipped.INJECT7": 1.0
+      },
+      "lower": 0,
+      "upper": null
+    },
+    {
+      "index": 65,
+      "coefficients": {
+        "clipped.INJECT7": 1.0,
+        "clip_positive.INJECT7": -5.144797301615
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 66,
+      "coefficients": {
+        "deficit.INJECT7": -1.0,
+        "clipped.INJECT7": 1.0,
+        "clip_positive.INJECT7": 0.780976337499
+      },
+      "lower": null,
+      "upper": 0.780976337499
+    },
+    {
+      "index": 67,
+      "coefficients": {
+        "q.INJECT7": -1.0,
+        "r.INJECT7": 1.0,
+        "clipped.INJECT7": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 68,
+      "coefficients": {
+        "q.INJECT8": -1.0,
+        "own.INJECT8": 20.0
+      },
+      "lower": -80,
+      "upper": -80
+    },
+    {
+      "index": 69,
+      "coefficients": {
+        "Q": -0.15031172964269102,
+        "deficit.INJECT8": 1.0,
+        "own.INJECT8": -2.450483665840999
+      },
+      "lower": 1.6365876680135958,
+      "upper": 1.6365876680135958
+    },
+    {
+      "index": 70,
+      "coefficients": {
+        "deficit.INJECT8": -1.0,
+        "clipped.INJECT8": 1.0
+      },
+      "lower": 0,
+      "upper": null
+    },
+    {
+      "index": 71,
+      "coefficients": {
+        "clipped.INJECT8": 1.0,
+        "clip_positive.INJECT8": -5.889184739362
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 72,
+      "coefficients": {
+        "deficit.INJECT8": -1.0,
+        "clipped.INJECT8": 1.0,
+        "clip_positive.INJECT8": 2.220448070776
+      },
+      "lower": null,
+      "upper": 2.220448070776
+    },
+    {
+      "index": 73,
+      "coefficients": {
+        "q.INJECT8": -1.0,
+        "r.INJECT8": 1.0,
+        "clipped.INJECT8": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 74,
+      "coefficients": {
+        "q.INJECT6": 1.0,
+        "regime.INJECT6": -28.349999999999994
+      },
+      "lower": null,
+      "upper": 90
+    },
+    {
+      "index": 75,
+      "coefficients": {
+        "q.INJECT6": 1.0,
+        "regime.INJECT6": -30.5
+      },
+      "lower": 59.5,
+      "upper": null
+    },
+    {
+      "index": 76,
+      "coefficients": {
+        "q.INJECT7": 1.0,
+        "regime.INJECT7": -57.0
+      },
+      "lower": null,
+      "upper": 90
+    },
+    {
+      "index": 77,
+      "coefficients": {
+        "q.INJECT7": 1.0,
+        "regime.INJECT7": -30.5
+      },
+      "lower": 59.5,
+      "upper": null
+    },
+    {
+      "index": 78,
+      "coefficients": {
+        "q.INJECT8": 1.0,
+        "regime.INJECT8": -22.5
+      },
+      "lower": null,
+      "upper": 90
+    },
+    {
+      "index": 79,
+      "coefficients": {
+        "q.INJECT8": 1.0,
+        "regime.INJECT8": -30.5
+      },
+      "lower": 59.5,
+      "upper": null
+    },
+    {
+      "index": 80,
+      "coefficients": {
+        "regime.INJECT6": 1.0,
+        "regime.INJECT7": 1.0,
+        "regime.INJECT8": 1.0
+      },
+      "lower": null,
+      "upper": 2
+    },
+    {
+      "index": 81,
+      "coefficients": {
+        "q.INJECT6": 1.0,
+        "q.INJECT7": 1.0,
+        "q.INJECT8": 1.0
+      },
+      "lower": null,
+      "upper": 300
+    },
+    {
+      "index": 82,
+      "coefficients": {
+        "r.INJECT1": -1.0,
+        "r.INJECT2": -1.0,
+        "r.INJECT3": -1.0,
+        "r.INJECT4": -1.0,
+        "r.INJECT5": -1.0,
+        "r.INJECT6": -1.0,
+        "r.INJECT7": -1.0,
+        "r.INJECT8": -1.0,
+        "R": 1.0
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 83,
+      "coefficients": {
+        "R": -1.0,
+        "Z": 20.0
+      },
+      "lower": -600,
+      "upper": -600
+    },
+    {
+      "index": 84,
+      "coefficients": {
+        "PWL.Z2.segment[0]": 1.0,
+        "PWL.Z2.segment[1]": 1.0,
+        "PWL.Z2.segment[2]": 1.0,
+        "PWL.Z2.segment[3]": 1.0,
+        "PWL.Z2.segment[4]": 1.0,
+        "PWL.Z2.segment[5]": 1.0,
+        "PWL.Z2.segment[6]": 1.0,
+        "PWL.Z2.segment[7]": 1.0,
+        "PWL.Z2.segment[8]": 1.0,
+        "PWL.Z2.segment[9]": 1.0,
+        "PWL.Z2.segment[10]": 1.0,
+        "PWL.Z2.segment[11]": 1.0,
+        "PWL.Z2.segment[12]": 1.0,
+        "PWL.Z2.segment[13]": 1.0,
+        "PWL.Z2.segment[14]": 1.0,
+        "PWL.Z2.segment[15]": 1.0,
+        "PWL.Z2.segment[16]": 1.0,
+        "PWL.Z2.segment[17]": 1.0,
+        "PWL.Z2.segment[18]": 1.0,
+        "PWL.Z2.segment[19]": 1.0,
+        "PWL.Z2.segment[20]": 1.0,
+        "PWL.Z2.segment[21]": 1.0,
+        "PWL.Z2.segment[22]": 1.0,
+        "PWL.Z2.segment[23]": 1.0
+      },
+      "lower": 1,
+      "upper": 1
+    },
+    {
+      "index": 85,
+      "coefficients": {
+        "PWL.Z2.segment[0]": -1.0,
+        "PWL.Z2.fraction[0]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 86,
+      "coefficients": {
+        "PWL.Z2.segment[1]": -1.0,
+        "PWL.Z2.fraction[1]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 87,
+      "coefficients": {
+        "PWL.Z2.segment[2]": -1.0,
+        "PWL.Z2.fraction[2]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 88,
+      "coefficients": {
+        "PWL.Z2.segment[3]": -1.0,
+        "PWL.Z2.fraction[3]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 89,
+      "coefficients": {
+        "PWL.Z2.segment[4]": -1.0,
+        "PWL.Z2.fraction[4]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 90,
+      "coefficients": {
+        "PWL.Z2.segment[5]": -1.0,
+        "PWL.Z2.fraction[5]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 91,
+      "coefficients": {
+        "PWL.Z2.segment[6]": -1.0,
+        "PWL.Z2.fraction[6]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 92,
+      "coefficients": {
+        "PWL.Z2.segment[7]": -1.0,
+        "PWL.Z2.fraction[7]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 93,
+      "coefficients": {
+        "PWL.Z2.segment[8]": -1.0,
+        "PWL.Z2.fraction[8]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 94,
+      "coefficients": {
+        "PWL.Z2.segment[9]": -1.0,
+        "PWL.Z2.fraction[9]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 95,
+      "coefficients": {
+        "PWL.Z2.segment[10]": -1.0,
+        "PWL.Z2.fraction[10]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 96,
+      "coefficients": {
+        "PWL.Z2.segment[11]": -1.0,
+        "PWL.Z2.fraction[11]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 97,
+      "coefficients": {
+        "PWL.Z2.segment[12]": -1.0,
+        "PWL.Z2.fraction[12]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 98,
+      "coefficients": {
+        "PWL.Z2.segment[13]": -1.0,
+        "PWL.Z2.fraction[13]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 99,
+      "coefficients": {
+        "PWL.Z2.segment[14]": -1.0,
+        "PWL.Z2.fraction[14]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 100,
+      "coefficients": {
+        "PWL.Z2.segment[15]": -1.0,
+        "PWL.Z2.fraction[15]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 101,
+      "coefficients": {
+        "PWL.Z2.segment[16]": -1.0,
+        "PWL.Z2.fraction[16]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 102,
+      "coefficients": {
+        "PWL.Z2.segment[17]": -1.0,
+        "PWL.Z2.fraction[17]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 103,
+      "coefficients": {
+        "PWL.Z2.segment[18]": -1.0,
+        "PWL.Z2.fraction[18]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 104,
+      "coefficients": {
+        "PWL.Z2.segment[19]": -1.0,
+        "PWL.Z2.fraction[19]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 105,
+      "coefficients": {
+        "PWL.Z2.segment[20]": -1.0,
+        "PWL.Z2.fraction[20]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 106,
+      "coefficients": {
+        "PWL.Z2.segment[21]": -1.0,
+        "PWL.Z2.fraction[21]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 107,
+      "coefficients": {
+        "PWL.Z2.segment[22]": -1.0,
+        "PWL.Z2.fraction[22]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 108,
+      "coefficients": {
+        "PWL.Z2.segment[23]": -1.0,
+        "PWL.Z2.fraction[23]": 1.0
+      },
+      "lower": null,
+      "upper": 0
+    },
+    {
+      "index": 109,
+      "coefficients": {
+        "Z": 1.0,
+        "PWL.Z2.segment[0]": 10.085089006201,
+        "PWL.Z2.segment[1]": 9.589876964276,
+        "PWL.Z2.segment[2]": 9.094664922351,
+        "PWL.Z2.segment[3]": 8.599452880426,
+        "PWL.Z2.segment[4]": 8.104240838501,
+        "PWL.Z2.segment[5]": 7.609028796576,
+        "PWL.Z2.segment[6]": 7.113816754651,
+        "PWL.Z2.segment[7]": 6.618604712726,
+        "PWL.Z2.segment[8]": 6.123392670801,
+        "PWL.Z2.segment[9]": 5.628180628876,
+        "PWL.Z2.segment[10]": 5.132968586951,
+        "PWL.Z2.segment[11]": 4.637756545026,
+        "PWL.Z2.segment[12]": 4.1425445031,
+        "PWL.Z2.segment[13]": 3.647332461175,
+        "PWL.Z2.segment[14]": 3.15212041925,
+        "PWL.Z2.segment[15]": 2.656908377325,
+        "PWL.Z2.segment[16]": 2.1616963354,
+        "PWL.Z2.segment[17]": 1.666484293475,
+        "PWL.Z2.segment[18]": 1.17127225155,
+        "PWL.Z2.segment[19]": 0.676060209625,
+        "PWL.Z2.segment[20]": 0.1808481677,
+        "PWL.Z2.segment[21]": -0.314363874225,
+        "PWL.Z2.segment[22]": -0.80957591615,
+        "PWL.Z2.segment[23]": -1.304787958075,
+        "PWL.Z2.fraction[0]": -0.4952120419250008,
+        "PWL.Z2.fraction[1]": -0.495212041924999,
+        "PWL.Z2.fraction[2]": -0.4952120419250008,
+        "PWL.Z2.fraction[3]": -0.4952120419250008,
+        "PWL.Z2.fraction[4]": -0.495212041924999,
+        "PWL.Z2.fraction[5]": -0.4952120419249999,
+        "PWL.Z2.fraction[6]": -0.4952120419249999,
+        "PWL.Z2.fraction[7]": -0.4952120419250008,
+        "PWL.Z2.fraction[8]": -0.4952120419249999,
+        "PWL.Z2.fraction[9]": -0.4952120419249999,
+        "PWL.Z2.fraction[10]": -0.4952120419249999,
+        "PWL.Z2.fraction[11]": -0.495212041926,
+        "PWL.Z2.fraction[12]": -0.4952120419249999,
+        "PWL.Z2.fraction[13]": -0.4952120419249999,
+        "PWL.Z2.fraction[14]": -0.4952120419249999,
+        "PWL.Z2.fraction[15]": -0.49521204192500035,
+        "PWL.Z2.fraction[16]": -0.4952120419249999,
+        "PWL.Z2.fraction[17]": -0.4952120419249999,
+        "PWL.Z2.fraction[18]": -0.495212041925,
+        "PWL.Z2.fraction[19]": -0.495212041925,
+        "PWL.Z2.fraction[20]": -0.495212041925,
+        "PWL.Z2.fraction[21]": -0.495212041925,
+        "PWL.Z2.fraction[22]": -0.4952120419249999,
+        "PWL.Z2.fraction[23]": -0.4952120419250001
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 110,
+      "coefficients": {
+        "PWL.Z2": 1.0,
+        "PWL.Z2.segment[0]": -101.709020262996,
+        "PWL.Z2.segment[1]": -91.965740189951,
+        "PWL.Z2.segment[2]": -82.712930049842,
+        "PWL.Z2.segment[3]": -73.950589842667,
+        "PWL.Z2.segment[4]": -65.678719568427,
+        "PWL.Z2.segment[5]": -57.897319227123,
+        "PWL.Z2.segment[6]": -50.606388818753,
+        "PWL.Z2.segment[7]": -43.805928343319,
+        "PWL.Z2.segment[8]": -37.495937800819,
+        "PWL.Z2.segment[9]": -31.676417191255,
+        "PWL.Z2.segment[10]": -26.347366514626,
+        "PWL.Z2.segment[11]": -21.508785770931,
+        "PWL.Z2.segment[12]": -17.160674960164,
+        "PWL.Z2.segment[13]": -13.303034082341,
+        "PWL.Z2.segment[14]": -9.935863137453,
+        "PWL.Z2.segment[15]": -7.0591621255,
+        "PWL.Z2.segment[16]": -4.672931046482,
+        "PWL.Z2.segment[17]": -2.777169900399,
+        "PWL.Z2.segment[18]": -1.371878687251,
+        "PWL.Z2.segment[19]": -0.457057407038,
+        "PWL.Z2.segment[20]": -0.03270605976,
+        "PWL.Z2.segment[21]": -0.098824645418,
+        "PWL.Z2.segment[22]": -0.65541316401,
+        "PWL.Z2.segment[23]": -1.702471615538,
+        "PWL.Z2.fraction[0]": 9.743280073045,
+        "PWL.Z2.fraction[1]": 9.252810140109005,
+        "PWL.Z2.fraction[2]": 8.762340207175,
+        "PWL.Z2.fraction[3]": 8.271870274240001,
+        "PWL.Z2.fraction[4]": 7.781400341304,
+        "PWL.Z2.fraction[5]": 7.290930408370002,
+        "PWL.Z2.fraction[6]": 6.800460475433994,
+        "PWL.Z2.fraction[7]": 6.309990542500003,
+        "PWL.Z2.fraction[8]": 5.819520609564002,
+        "PWL.Z2.fraction[9]": 5.329050676628999,
+        "PWL.Z2.fraction[10]": 4.838580743695001,
+        "PWL.Z2.fraction[11]": 4.348110810767,
+        "PWL.Z2.fraction[12]": 3.8576408778229982,
+        "PWL.Z2.fraction[13]": 3.3671709448880005,
+        "PWL.Z2.fraction[14]": 2.876701011952999,
+        "PWL.Z2.fraction[15]": 2.3862310790180006,
+        "PWL.Z2.fraction[16]": 1.8957611460829997,
+        "PWL.Z2.fraction[17]": 1.405291213148,
+        "PWL.Z2.fraction[18]": 0.914821280213,
+        "PWL.Z2.fraction[19]": 0.424351347278,
+        "PWL.Z2.fraction[20]": -0.066118585658,
+        "PWL.Z2.fraction[21]": -0.5565885185920001,
+        "PWL.Z2.fraction[22]": -1.047058451528,
+        "PWL.Z2.fraction[23]": -1.5375283844620002
+      },
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "index": 111,
+      "coefficients": {
+        "r.INJECT1": 735.9918808731109,
+        "r.INJECT2": -11.758535572215806,
+        "r.INJECT3": -79.98173547592387,
+        "r.INJECT4": -15.945429745791671,
+        "r.INJECT5": -28.50421351248597,
+        "r.INJECT6": -80.3236635120983,
+        "r.INJECT7": -85.15373339574822,
+        "r.INJECT8": -89.18283397830135,
+        "PWL.Z2": 167.73716538798362,
+        "FOPT": 1.0
+      },
+      "lower": 529166.9326884813,
+      "upper": 529166.9326884813
+    },
+    {
+      "index": 112,
+      "coefficients": {
+        "Z": -71980.73309472566,
+        "FWIT": 1.0
+      },
+      "lower": 2159936.0100392425,
+      "upper": 2159936.0100392425
+    },
+    {
+      "index": 113,
+      "coefficients": {
+        "FWIT": 1.0
+      },
+      "lower": null,
+      "upper": null,
+      "upper_parameter": "epsilon_FWIT"
+    }
+  ],
+  "counts": {
+    "variables": 159,
+    "binary": 63,
+    "constraints": 114
+  },
+  "representation": "Sparse linear rows; null bound means infinity. The final upper bound is the runtime epsilon_FWIT parameter."
+}

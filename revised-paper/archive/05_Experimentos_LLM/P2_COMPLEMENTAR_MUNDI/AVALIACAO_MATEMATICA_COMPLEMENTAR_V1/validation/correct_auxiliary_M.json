@@ -1,0 +1,334 @@
+{
+  "criteria": {
+    "domains": {
+      "status": "INSUFFICIENT",
+      "checks": [
+        {
+          "test": "INJECT1_upper",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 79.5
+        },
+        {
+          "test": "INJECT1_lower",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -79.5
+        },
+        {
+          "test": "INJECT2_upper",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 79.5
+        },
+        {
+          "test": "INJECT2_lower",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -34.5
+        },
+        {
+          "test": "INJECT3_upper",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 140.25
+        },
+        {
+          "test": "INJECT3_lower",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -59.5
+        },
+        {
+          "test": "INJECT4_upper",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 79.5
+        },
+        {
+          "test": "INJECT4_lower",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -34.5
+        },
+        {
+          "test": "INJECT5_upper",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 79.5
+        },
+        {
+          "test": "INJECT5_lower",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -34.5
+        },
+        {
+          "test": "INJECT6_upper",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "value": 108.36363636364243
+        },
+        {
+          "test": "INJECT6_lower",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -59.5
+        },
+        {
+          "test": "INJECT7_upper",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 147.0
+        },
+        {
+          "test": "INJECT7_lower",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -59.5
+        },
+        {
+          "test": "INJECT8_upper",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 112.5
+        },
+        {
+          "test": "INJECT8_lower",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -59.5
+        }
+      ],
+      "reason": "No violation found is not completeness proof; evaluate extra constraints, unavailable mappings, timeout bounds and formulation.md/model.json consistency."
+    },
+    "capacity": {
+      "status": "VERIFIED_ONE_WAY",
+      "checks": [
+        {
+          "test": "max_requested",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 635.9999999999999
+        }
+      ],
+      "reason": "All captured-model feasible points satisfy tested bound, within numerical tolerance; reverse inclusion remains unproved."
+    },
+    "clipping": {
+      "status": "INSUFFICIENT",
+      "checks": [
+        {
+          "test": "global_graph_r1_sign-1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -0.0
+        },
+        {
+          "test": "global_graph_r1_sign1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 0.0
+        },
+        {
+          "test": "global_graph_r2_sign-1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -0.0
+        },
+        {
+          "test": "global_graph_r2_sign1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 0.0
+        },
+        {
+          "test": "global_graph_r3_sign-1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "value": 2.2737367544323206e-13
+        },
+        {
+          "test": "global_graph_r3_sign1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+          "value": null
+        },
+        {
+          "test": "global_graph_r4_sign-1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -0.0
+        },
+        {
+          "test": "global_graph_r4_sign1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 0.0
+        },
+        {
+          "test": "global_graph_r5_sign-1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": -0.0
+        },
+        {
+          "test": "global_graph_r5_sign1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 0.0
+        },
+        {
+          "test": "global_graph_r6_sign-1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "value": 1.4210854715202004e-14
+        },
+        {
+          "test": "global_graph_r6_sign1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 0.0
+        },
+        {
+          "test": "global_graph_r7_sign-1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "value": 2.842170943040401e-14
+        },
+        {
+          "test": "global_graph_r7_sign1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "value": 2.842170943040401e-14
+        },
+        {
+          "test": "global_graph_r8_sign-1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "value": 1.4210854715202004e-14
+        },
+        {
+          "test": "global_graph_r8_sign1",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 0.0
+        }
+      ],
+      "reason": "No violation found is not completeness proof; evaluate extra constraints, unavailable mappings, timeout bounds and formulation.md/model.json consistency."
+    },
+    "big_m": {
+      "status": "INSUFFICIENT",
+      "checks": [],
+      "points_attempted": 12,
+      "points_admitted": 12,
+      "reason": "No violation found is not completeness proof; evaluate extra constraints, unavailable mappings, timeout bounds and formulation.md/model.json consistency."
+    },
+    "pwl_sos2": {
+      "status": "INSUFFICIENT",
+      "checks": [
+        {
+          "test": "global_interpolant_10_-1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+          "value": null
+        },
+        {
+          "test": "global_interpolant_10_1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "value": -5.551115123125783e-17
+        },
+        {
+          "test": "global_interpolant_23_-1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+          "value": null
+        },
+        {
+          "test": "global_interpolant_23_1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+          "value": null
+        },
+        {
+          "test": "global_interpolant_25_-1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+          "value": null
+        },
+        {
+          "test": "global_interpolant_25_1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+          "value": null
+        }
+      ],
+      "reason": "Mapped interpolation values tested globally on joined public graph; unavailable interpolant mappings, reverse inclusion and harmless auxiliary freedom require complementary review. No syntax requirement for SOS2."
+    },
+    "objective": {
+      "status": "INSUFFICIENT",
+      "checks": [
+        {
+          "test": "global_objective_difference_-1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+          "value": null
+        },
+        {
+          "test": "global_objective_difference_1",
+          "solver_status": 1,
+          "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "value": -5.317065188137349e-07,
+          "witness": {
+            "q": [
+              79.5,
+              34.5,
+              86.41666666666698,
+              59.05650369547365,
+              79.5,
+              64.91306090478795,
+              147.0,
+              85.11376873307465
+            ],
+            "candidate_score": -21960.27621696427,
+            "reference_score": -21960.27621696429
+          }
+        },
+        {
+          "test": "optimize_actual_captured_objective",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": null
+        }
+      ],
+      "positive_scale": 0.9999999999757867,
+      "reason": "No violation found is not completeness proof; evaluate extra constraints, unavailable mappings, timeout bounds and formulation.md/model.json consistency."
+    },
+    "fwit": {
+      "status": "VERIFIED_ONE_WAY",
+      "checks": [
+        {
+          "test": "max_FWIT",
+          "solver_status": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "value": 2277681.624184472
+        }
+      ],
+      "reason": "All captured-model feasible points satisfy tested bound, within numerical tolerance; reverse inclusion remains unproved."
+    },
+    "n2_regimes": {
+      "status": "NA",
+      "checks": []
+    },
+    "n2_cardinality": {
+      "status": "NA",
+      "checks": []
+    },
+    "n2_group": {
+      "status": "NA",
+      "checks": []
+    }
+  },
+  "global": "INSUFFICIENT",
+  "global_PASS_allowed": false
+}

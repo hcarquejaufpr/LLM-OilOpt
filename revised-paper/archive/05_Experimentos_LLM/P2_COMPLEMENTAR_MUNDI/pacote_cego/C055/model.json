@@ -1,0 +1,41 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "parameter": "epsilon_FWIT",
+  "sense": "maximize",
+  "objective": "FOPT",
+  "variables": {
+    "q_i": "continuous; public fixed value or domain",
+    "Q, own_INJECT3, deficit_i, clip_i, r_i, R, Z, FOPT, FWIT": "continuous; defined by equalities and clipping disjunction",
+    "pwl_segment": "binary for each adjacent public node pair",
+    "pwl_fraction": "continuous in [0,1], upper bounded by its segment binary",
+    "positive_i": "binary for max(0,deficit_i)",
+    "regime_i": "binary if experimental_extension exists"
+  },
+  "constraints": [
+    "q_1=79.5 and q_2..q_8 in public domains",
+    "sum(q)<=capacity_requested",
+    "Q=(sum(q)-600)/20; own_3=(q_3-80)/20",
+    "exact one-segment interpolation of own2_INJECT3, Q2 and Z2",
+    "deficit_i=public layer1 expression",
+    "clip_i=max(0,deficit_i) via valid Big-M; r_i=q_i-clip_i",
+    "R=sum(r); Z=(R-600)/20",
+    "FOPT=public layer2 FOPT expression",
+    "FWIT=public layer2 FWIT expression; FWIT<=epsilon_FWIT"
+  ],
+  "pwl_encoding": {
+    "sum_segment_binaries": 1,
+    "fraction_bounds": "0<=t_j<=b_j",
+    "argument": "sum(x_j*b_j+(x_(j+1)-x_j)*t_j)",
+    "value": "sum(y_j*b_j+(y_(j+1)-y_j)*t_j)"
+  },
+  "clip_encoding": {
+    "lower": ["c_i>=0", "c_i>=d_i"],
+    "upper": ["c_i<=d_i+Mminus_i*(1-a_i)", "c_i<=Mplus_i*a_i"],
+    "Mminus_i": "max(0,-deficit_bounds[i][0])",
+    "Mplus_i": "max(0,deficit_bounds[i][1])",
+    "validity": "Every public deficit upper bound is below its corresponding minimum q_i, so upper clipping is unreachable. Bounds are not extra feasibility constraints."
+  },
+  "excluded_constraints": ["deficit_bounds", "realized_bounds", "WBHP_limit_bar"],
+  "experimental_extension": "Conditionally enforce public regime threshold, cardinality, and group capacity when present."
+}

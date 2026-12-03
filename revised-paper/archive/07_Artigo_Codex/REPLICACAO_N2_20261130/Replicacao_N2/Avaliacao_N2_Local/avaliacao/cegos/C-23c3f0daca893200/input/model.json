@@ -1,0 +1,35 @@
+{
+  "model_type": "exact_mixed_integer_linear_program",
+  "source": "shared/problema_p2_public.json",
+  "source_schema": "p2-public-problem-v3-semantic-closed",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize layer2.FOPT",
+  "parameter": "epsilon_FWIT",
+  "decision_variables": {
+    "requested": "q_i, with INJECT1 fixed and all other public domains",
+    "deficit": "d_i, unrestricted auxiliary variables defined by public layer1 equations",
+    "realized": "r_i, unrestricted auxiliary variables defined by exact three-case clipping",
+    "pwl": "one binary and one bounded segment fraction per adjacent pair of public nodes",
+    "clip": "three binary cases per well",
+    "regimes": "binary y_i for INJECT6, INJECT7, INJECT8"
+  },
+  "constraints": [
+    "sum(q_i) <= capacity_requested",
+    "Q=(sum(q_i)-600)/20",
+    "public layer1 deficit equations using exact public PWL tables",
+    "r_i=q_i-clip(d_i,0,q_i) via three exhaustive cases",
+    "R=sum(r_i); Z=(R-600)/20",
+    "FOPT and FWIT equal public layer2 equations",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime threshold, group capacity, and cardinality"
+  ],
+  "pwl_tables": ["own2_INJECT3", "Q2", "Z2"],
+  "auxiliary_bounds_use": "deficit_bounds and realized_bounds derive valid Big-M constants only; they are not feasibility constraints",
+  "external_validation": "WBHP is excluded from the MILP",
+  "tolerances": {
+    "requested_relative_mip_gap": 1e-9,
+    "big_m_margin": 1e-7,
+    "solver_feasibility": "HiGHS defaults"
+  }
+}

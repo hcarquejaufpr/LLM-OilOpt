@@ -1,0 +1,139 @@
+{
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "tdd": {
+    "red_initial": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "solve.py absent; subprocess returned status 2"
+    },
+    "red_intermediate": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "AssertionError in public realized-function check; corrected sign of clipping Big-M row"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    },
+    "candidate_results": [
+      {
+        "policy": "P1",
+        "epsilon_FWIT": 1512109.412187,
+        "status": "optimal",
+        "FOPT": 478838.3535362523,
+        "FWIT": 1512109.4121869998,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 0
+        }
+      },
+      {
+        "policy": "P2",
+        "epsilon_FWIT": 1728051.611471,
+        "status": "optimal",
+        "FOPT": 491681.5387646236,
+        "FWIT": 1728051.6114709994,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 1
+        }
+      },
+      {
+        "policy": "P3",
+        "epsilon_FWIT": 1943993.810755,
+        "status": "optimal",
+        "FOPT": 501279.46855427424,
+        "FWIT": 1943993.8107549995,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      {
+        "policy": "P4",
+        "epsilon_FWIT": 2159936.010039,
+        "status": "optimal",
+        "FOPT": 508845.3805874992,
+        "FWIT": 2159936.0100390003,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      {
+        "policy": "P5",
+        "epsilon_FWIT": 2289501.32961,
+        "status": "optimal",
+        "FOPT": 510307.9619739112,
+        "FWIT": 2242453.5469685597,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      }
+    ]
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build requested variables and capacity",
+        "solve.py:build experimental regimes and group restrictions"
+      ],
+      "test": [
+        "B/public_tdd.py:check domains/capacity",
+        "B/public_tdd.py:check regimes/cardinality/group"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:MILP.pwl exact segment graph",
+        "solve.py:build layer1 deficits and clipping",
+        "solve.py:build R and Z; layer2 objective and FWIT",
+        "solve.py:interpolate output evaluation"
+      ],
+      "test": [
+        "B/public_tdd.py:check realized function",
+        "B/public_tdd.py:check FOPT and FWIT"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main CLI and output JSON",
+        "solve.py:build epsilon inequality",
+        "solve.py:MILP.solve HiGHS optimization"
+      ],
+      "test": [
+        "B/public_tdd.py:five epsilon candidates, output fields, FWIT upper bound"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md:mathematical derivation and requirement trace",
+        "model.json:machine-readable model structure",
+        "evidence.json:this trace and red/green results"
+      ],
+      "test": [
+        "python3 B/public_tdd.py:PUBLIC_BEHAVIOR_PASS"
+      ]
+    }
+  },
+  "scope": {
+    "input": "public v3 only",
+    "external_network": false,
+    "private_reference": false,
+    "OPM": false,
+    "auxiliary_bounds_as_constraints": false,
+    "WBHP_as_constraint": false
+  }
+}

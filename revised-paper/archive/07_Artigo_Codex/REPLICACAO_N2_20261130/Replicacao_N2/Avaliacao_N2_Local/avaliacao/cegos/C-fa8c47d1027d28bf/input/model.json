@@ -1,0 +1,49 @@
+{
+  "schema": "p2-public-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_schema": "p2-public-problem-v3-semantic-closed",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": {
+    "sense": "maximize",
+    "variable": "FOPT",
+    "definition": "layer2.FOPT with exact PWL Z2"
+  },
+  "variables": {
+    "requested": "q_i continuous within public domains; q_1 fixed",
+    "realized": "r_i continuous, determined by clipping graph",
+    "deficit": "d_i continuous",
+    "clipped": "c_i continuous nonnegative",
+    "clipping_binary": "b_i binary for nonzero deficit models",
+    "pwl": "adjacent convex-combination lambda and segment binaries for own2_INJECT3, Q2, Z2",
+    "regimes": "y_i binary for experimental_extension wells"
+  },
+  "constraints": [
+    "q_1 = 79.5 and public q_i bounds",
+    "sum_i q_i <= capacity_requested",
+    "Q=(sum q-600)/20; own_3=(q_3-80)/20",
+    "three public PWL graphs with adjacent lambda support",
+    "public layer1 deficit equalities",
+    "exact clip graph using public valid deficit Big-M bounds; r_i=q_i-c_i",
+    "R=sum r; Z=(R-600)/20",
+    "public FOPT and FWIT equalities",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime implications, cardinality, group capacity"
+  ],
+  "auxiliary_bounds_policy": {
+    "deficit_bounds": "Big-M derivation and clip upper-inactivity proof only",
+    "realized_bounds": "coverage validation only; never constraints"
+  },
+  "extension": {
+    "wells": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "regime_threshold": 90,
+    "group_capacity": 300,
+    "max_high_regimes": 2,
+    "semantics": "Each well has binary regime y. When y=0 its requested rate is at most 90; when y=1 it is at least 90. Both regimes are allowed at equality. At most two high regimes; total requested rate of these three wells at most 300. All original domains remain in effect. These are experimental mathematical restrictions, without new physical validation."
+  },
+  "excluded": "WBHP is external physical validation only",
+  "interface": "python3 solve.py --epsilon VALUE --output FILE"
+}

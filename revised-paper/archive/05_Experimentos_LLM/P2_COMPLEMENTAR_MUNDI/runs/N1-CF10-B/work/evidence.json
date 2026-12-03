@@ -1,0 +1,51 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "formulation": "formulacao.md",
+  "matrix_snapshot": "model.json",
+  "requirements": {
+    "R01": {
+      "claim": "Fixed and bounded requested flow, requested capacity, realized definition, and epsilon feasibility are represented; auxiliary bounds and WBHP are not imposed as feasibility constraints.",
+      "implementation_lines": ["solve.py:76-85", "solve.py:91-128"],
+      "verification": "B/public_tdd.py checks all public decision domains, capacity, realized flow, and epsilon for five candidate values."
+    },
+    "R02": {
+      "claim": "All public layer 1 and layer 2 functions use their published coefficients; each PWL is the exact union of its published line segments; clipping uses valid Big-M values from auxiliary deficit bounds.",
+      "implementation_lines": ["solve.py:42-56", "solve.py:87-124"],
+      "verification": "B/public_tdd.py independently evaluates the public interpolation, clipping, FOPT, and FWIT at every returned solution."
+    },
+    "R03": {
+      "claim": "The epsilon argument parametrizes the FWIT upper bound and the solver maximizes FOPT; the required JSON fields and conditional regime fields are emitted.",
+      "implementation_lines": ["solve.py:58-69", "solve.py:125-143", "solve.py:146-172"],
+      "verification": "Five distinct public epsilon candidates solved with status optimal and passed output-contract checks."
+    },
+    "R04": {
+      "claim": "The exact extended formulation is documented and the full MILP matrix is preserved as a JSON snapshot.",
+      "artifacts": ["formulacao.md", "model.json", "evidence.json"],
+      "verification": "model.json generated from solve.build using the current public source, with the epsilon RHS recorded symbolically."
+    }
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "Failed before implementation because /work/solve.py did not exist."
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS",
+      "epsilon_cases": 5
+    }
+  },
+  "candidate_results": [
+    {"policy": "P1", "status": "optimal", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "status": "optimal", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 0.0},
+    {"policy": "P3", "status": "optimal", "FOPT": 501313.86435, "FWIT": 1943993.810755, "solver_gap": 0.0},
+    {"policy": "P4", "status": "optimal", "FOPT": 509075.025248, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "status": "optimal", "FOPT": 511016.726216, "FWIT": 2236508.458682, "solver_gap": 1.4754190873450311e-12}
+  ],
+  "solver": {"library": "scipy.optimize.milp", "backend": "HiGHS", "relative_mip_gap_target": 1e-9},
+  "experimental_extension_present": false
+}

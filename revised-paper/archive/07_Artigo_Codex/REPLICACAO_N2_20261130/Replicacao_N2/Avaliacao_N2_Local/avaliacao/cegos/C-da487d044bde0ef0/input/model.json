@@ -1,0 +1,39 @@
+{
+  "name": "p2-public-v3-exact-milp",
+  "source": "shared/problema_p2_public.json",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "requested": "q_i: public fixed value or continuous public domain",
+    "deficit": "d_i: unrestricted continuous affine/PWL expression",
+    "clipped_deficit": "t_i: nonnegative continuous",
+    "realized": "r_i: unrestricted continuous, r_i=q_i-t_i",
+    "totals": "Q, R, Z, FOPT, FWIT: continuous",
+    "pwl": "one binary segment selector and one continuous segment fraction per consecutive pair of nodes",
+    "clipping": "one binary positive-deficit selector for each nonempty deficit model",
+    "experimental_regimes": "one binary y_i for each well listed in experimental_extension.wells"
+  },
+  "constraints": [
+    "q_1 fixed; q_2..q_8 within public domains",
+    "sum(q_i) <= capacity_requested",
+    "Q=(sum(q_i)-600)/20",
+    "each PWL graph has exactly one selected segment, fraction bounded by its selector, and exact linear x/y interpolation",
+    "d_i equals the public layer1 deficit expression",
+    "t_i=max(d_i,0) using valid deficit_bounds as Big-M constants only",
+    "r_i=q_i-t_i; R=sum(r_i); Z=(R-600)/20",
+    "FOPT and FWIT equal the public layer2 expressions",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime implications, at most max_high_regimes, and group requested capacity"
+  ],
+  "excluded_as_constraints": [
+    "deficit_bounds",
+    "realized_bounds",
+    "WBHP_limit_bar"
+  ],
+  "instance_size": {
+    "variables": 160,
+    "binary_variables": 63,
+    "linear_rows": 115
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "schema": "p2-exact-milp-implementation-v1",
+  "objective": "maximize layer2.FOPT with positive scaling 1/100000",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "parameters": ["epsilon_FWIT"],
+  "core_feasible_set": [
+    "q1 fixed and q2..q8 in public domains",
+    "sum(q) <= capacity_requested",
+    "deficit_i = public layer1 expression",
+    "r_i = q_i - clip(deficit_i,0,q_i)",
+    "FWIT <= epsilon_FWIT"
+  ],
+  "piecewise_graph": "one binary per segment, convex weights on adjacent public nodes only; exact linear interpolation",
+  "clipping": "public deficit upper bounds prove deficit_i < min q_i; exact two-branch max(deficit_i,0) Big-M formulation",
+  "bounds_role": "deficit_bounds used only for valid Big-M and clipping proof; realized_bounds unused",
+  "experimental_extension": {
+    "enabled": true,
+    "regime_wells": ["INJECT6", "INJECT7", "INJECT8"],
+    "threshold": 90,
+    "group_capacity": 300,
+    "max_high_regimes": 2,
+    "equality_at_threshold": "both binary values feasible"
+  },
+  "excluded": ["WBHP constraint", "OPM", "quadratic replacement", "extrapolation"],
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

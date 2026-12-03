@@ -1,0 +1,22 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize layer2.FOPT at realized rates",
+  "parameter": "epsilon_FWIT",
+  "constraints": [
+    "fixed and bounded requested rates",
+    "sum(requested) <= capacity_requested",
+    "layer1 deficit definitions with exact public PWL graphs",
+    "realized = requested - clip(deficit, 0, requested)",
+    "FWIT <= epsilon_FWIT",
+    "experimental high-regime implications, cardinality and group capacity"
+  ],
+  "pwl_encoding": "one binary per segment and a bounded local interpolation fraction",
+  "clip_encoding": "two binary max/min disjunctions per well; deficit_bounds used only for valid Big-M",
+  "non_constraints": ["deficit_bounds", "realized_bounds", "WBHP"],
+  "model_size_for_public_v3": {"variables": 178, "binary_variables": 74, "linear_rows": 152},
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

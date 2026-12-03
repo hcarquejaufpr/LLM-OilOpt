@@ -1,0 +1,1619 @@
+{
+  "candidate_id": "C014",
+  "M1": "PENDING",
+  "criteria": {
+    "artifacts": {
+      "primary_decision": "PASS",
+      "evidence_candidates": [],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "architecture": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 113,
+          "text": "def independent_values(data, requested):"
+        },
+        {
+          "file": "solve.py",
+          "line": 115,
+          "text": "    Q = (sum(requested.values()) - 600) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 119,
+          "text": "        own = (requested[well] - 80) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 125,
+          "text": "    realized = {w: requested[w] - min(max(deficits[w], 0), requested[w]) for w in wells}"
+        },
+        {
+          "file": "solve.py",
+          "line": 126,
+          "text": "    R = sum(realized.values())"
+        },
+        {
+          "file": "solve.py",
+          "line": 128,
+          "text": "    f = data['layer2']['FOPT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 129,
+          "text": "    FOPT = f['intercept'] + sum((f[f'r{i}'] * (realized[w] - 80) / 20 for i, w in enumerate(wells, 1))) + f['Z2'] * interpolate(Z, data['pwl_functions']['Z2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 130,
+          "text": "    fw = data['layer2']['FWIT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 131,
+          "text": "    FWIT = fw['intercept'] + fw['Z'] * Z"
+        },
+        {
+          "file": "solve.py",
+          "line": 132,
+          "text": "    return (realized, R, FOPT, FWIT, deficits)"
+        },
+        {
+          "file": "solve.py",
+          "line": 144,
+          "text": "    model.le(sum(q.values()), data['decision_variables']['capacity_requested'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 175,
+          "text": "    fc = data['layer2']['FOPT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 176,
+          "text": "    FOPT = fc['intercept'] + sum((fc[f'r{i}'] * (r[w] - 80) / 20 for i, w in enumerate(wells, 1))) + fc['Z2'] * Z2p"
+        },
+        {
+          "file": "solve.py",
+          "line": 177,
+          "text": "    wc = data['layer2']['FWIT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 178,
+          "text": "    FWIT = wc['intercept'] + wc['Z'] * Z"
+        },
+        {
+          "file": "solve.py",
+          "line": 179,
+          "text": "    model.le(FWIT, epsilon)"
+        },
+        {
+          "file": "solve.py",
+          "line": 180,
+          "text": "    result = model.solve(FOPT)"
+        },
+        {
+          "file": "solve.py",
+          "line": 182,
+          "text": "        return {'status': {2: 'infeasible', 3: 'unbounded'}.get(result.status, 'error'), 'epsilon_FWIT': epsilon, 'requested': None, 'realized': None, 'R': None, 'FOPT': None, 'FWIT': None, 'solver_gap': None, 'message': result.message}"
+        },
+        {
+          "file": "solve.py",
+          "line": 184,
+          "text": "    requested = {w: q[w].value(x) for w in wells}"
+        },
+        {
+          "file": "solve.py",
+          "line": 185,
+          "text": "    calculated_r, calculated_R, calculated_f, calculated_fw, deficits = independent_values(data, requested)"
+        },
+        {
+          "file": "solve.py",
+          "line": 187,
+          "text": "    errors = {'realized': max((abs(calculated_r[w] - modeled_r[w]) for w in wells)), 'FOPT': abs(calculated_f - FOPT.value(x)), 'FWIT': abs(calculated_fw - FWIT.value(x))}"
+        },
+        {
+          "file": "solve.py",
+          "line": 188,
+          "text": "    if errors['realized'] > 2e-05 or errors['FOPT'] > 0.05 or errors['FWIT'] > 0.05 or (calculated_fw > epsilon + 0.01):"
+        },
+        {
+          "file": "solve.py",
+          "line": 189,
+          "text": "        return {'status': 'error', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': getattr(result, 'mip_gap', None), 'validation_errors': errors, 'message': 'Independent evaluation differs from MILP or exceeds epsilon'}"
+        },
+        {
+          "file": "solve.py",
+          "line": 190,
+          "text": "    return {'status': 'optimal' if result.status == 0 else 'feasible', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': float(result.mip_gap) if getattr(result, 'mip_gap', None) is not None else None, 'regimes': {w: int(round(regime[w].value(x))) for w in wells}}"
+        },
+        {
+          "file": "solve.py",
+          "line": 204,
+          "text": "        outcome = {'status': 'error', 'epsilon_FWIT': args.epsilon, 'requested': None, 'realized': None, 'R': None, 'FOPT': None, 'FWIT': None, 'solver_gap': None, 'message': f'{type(exc).__name__}: {exc}'}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 3,
+          "text": "A inst\u00e2ncia e todos os coeficientes, dom\u00ednios e n\u00f3s de interpola\u00e7\u00e3o v\u00eam de `shared/problema_p2_public.json`. O par\u00e2metro \u00e9 `epsilon_FWIT`. A fun\u00e7\u00e3o objetivo \u00e9 maximizar `FOPT`. A implementa\u00e7\u00e3o est\u00e1 em `solve.py` e usa `scipy.optimize.milp` (HiGHS)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 38,
+          "text": "Se (z_i=0), essas rela\u00e7\u00f5es d\u00e3o (d_i\\le0,\\ell_i=0); se (z_i=1), d\u00e3o (d_i\\ge0,\\ell_i=d_i). No empate (d_i=0), ambos os valores bin\u00e1rios s\u00e3o v\u00e1lidos. Para os tr\u00eas po\u00e7os com express\u00e3o vazia, (r_i=q_i) e o regime reportado \u00e9 zero. Os `deficit_bounds` servem **somente** para constantes Big-M v\u00e1lidas. Os `realized_bounds` n\u00e3o aparecem como restri\u00e7\u00f5es."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 45,
+          "text": "FOPT=c_0+\\sum_i c_i a_i+c_{Z2}\\,\\operatorname{PWL}_{Z2}(Z),"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 46,
+          "text": "\\qquad FWIT=w_0+w_ZZ."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 49,
+          "text": "Maximizamos (FOPT) sujeito a (FWIT\\le\\texttt{epsilon_FWIT}). WBHP \u00e9 apenas valida\u00e7\u00e3o f\u00edsica externa segundo a inst\u00e2ncia e n\u00e3o integra este MILP. N\u00e3o h\u00e1 outras restri\u00e7\u00f5es sobre (q_i,d_i,r_i)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` grava JSON com `status`, `epsilon_FWIT`, `requested`, `realized`, `R` (soma das vaz\u00f5es realizadas), `FOPT`, `FWIT` e `solver_gap`. Para solu\u00e7\u00f5es, `regimes` associa cada po\u00e7o ao bin\u00e1rio do ramo positivo do d\u00e9ficit; o valor zero \u00e9 convencional para os tr\u00eas d\u00e9ficits identicamente nulos. Para inviabilidade ou erro, os campos num\u00e9ricos sem solu\u00e7\u00e3o s\u00e3o `n"
+        },
+        {
+          "file": "model.json",
+          "line": 7,
+          "text": "    \"epsilon_FWIT\": \"finite real supplied by --epsilon\""
+        },
+        {
+          "file": "model.json",
+          "line": 11,
+          "text": "    \"expression\": \"FOPT\""
+        },
+        {
+          "file": "model.json",
+          "line": 14,
+          "text": "    \"q\": \"original requested rates; q_1 fixed, q_2..q_8 in public domains\","
+        },
+        {
+          "file": "model.json",
+          "line": 22,
+          "text": "    \"capacity_requested\": \"sum_i q_i <= 636\","
+        },
+        {
+          "file": "model.json",
+          "line": 46,
+          "text": "    \"FOPT\": \"public layer2 intercept + sum_i beta_i*real_i + beta_Z2*PWL_Z2(Z)\","
+        },
+        {
+          "file": "model.json",
+          "line": 47,
+          "text": "    \"FWIT\": \"public layer2 intercept + beta_Z*Z\","
+        },
+        {
+          "file": "model.json",
+          "line": 48,
+          "text": "    \"epsilon\": \"FWIT<=epsilon_FWIT\""
+        },
+        {
+          "file": "model.json",
+          "line": 55,
+          "text": "  \"realized_bounds_role\": \"unused as feasibility constraints\","
+        },
+        {
+          "file": "model.json",
+          "line": 225,
+          "text": "    \"FOPT\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 245,
+          "text": "    \"FWIT\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 287,
+          "text": "    \"capacity_requested\": 636"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "domains": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 6,
+          "text": "from scipy.optimize import Bounds, LinearConstraint, milp"
+        },
+        {
+          "file": "solve.py",
+          "line": 85,
+          "text": "        result = milp(obj, integrality=np.array(self.integrality), bounds=Bounds(self.lower, self.upper), constraints=constraint, options={'mip_rel_gap': 1e-10})"
+        },
+        {
+          "file": "solve.py",
+          "line": 139,
+          "text": "        if w in data['decision_variables']['fixed']:"
+        },
+        {
+          "file": "solve.py",
+          "line": 140,
+          "text": "            q[w] = Expr.of(data['decision_variables']['fixed'][w])"
+        },
+        {
+          "file": "solve.py",
+          "line": 142,
+          "text": "            lo, hi = data['decision_variables']['domains'][w]"
+        },
+        {
+          "file": "solve.py",
+          "line": 158,
+          "text": "        low, high = data['deficit_bounds'][w]"
+        },
+        {
+          "file": "solve.py",
+          "line": 161,
+          "text": "        if high >= (data['decision_variables']['fixed'].get(w) or data['decision_variables']['domains'][w][0]):"
+        },
+        {
+          "file": "solve.py",
+          "line": 182,
+          "text": "        return {'status': {2: 'infeasible', 3: 'unbounded'}.get(result.status, 'error'), 'epsilon_FWIT': epsilon, 'requested': None, 'realized': None, 'R': None, 'FOPT': None, 'FWIT': None, 'solver_gap': None, 'message': result.message}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 7,
+          "text": "Para cada po\u00e7o (i), (q_i) \u00e9 a vaz\u00e3o solicitada. Fixamos (q_1=79.5), mantemos os sete intervalos de `decision_variables.domains` e impomos somente a capacidade solicitada (sum_i q_i\\le636). Definimos"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 30,
+          "text": "O limite superior p\u00fablico de cada d\u00e9ficit \u00e9 menor que o limite inferior de (q_i). Portanto, em todo ponto admiss\u00edvel, (\\operatorname{clip}(d_i,0,q_i)=\\max(d_i,0)). Para os cinco po\u00e7os com d\u00e9ficit n\u00e3o vazio, introduzimos (z_i\\in\\{0,1\\}) e perda (\\ell_i\\ge0). Se (L_i,U_i) s\u00e3o os `deficit_bounds` p\u00fablicos, ligeiramente alargados em (10^{-7}) para absorver arredondamento decimal, usamos"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 38,
+          "text": "Se (z_i=0), essas rela\u00e7\u00f5es d\u00e3o (d_i\\le0,\\ell_i=0); se (z_i=1), d\u00e3o (d_i\\ge0,\\ell_i=d_i). No empate (d_i=0), ambos os valores bin\u00e1rios s\u00e3o v\u00e1lidos. Para os tr\u00eas po\u00e7os com express\u00e3o vazia, (r_i=q_i) e o regime reportado \u00e9 zero. Os `deficit_bounds` servem **somente** para constantes Big-M v\u00e1lidas. Os `realized_bounds` n\u00e3o aparecem como restri\u00e7\u00f5es."
+        },
+        {
+          "file": "model.json",
+          "line": 14,
+          "text": "    \"q\": \"original requested rates; q_1 fixed, q_2..q_8 in public domains\","
+        },
+        {
+          "file": "model.json",
+          "line": 51,
+          "text": "    \"source\": \"public deficit_bounds\","
+        },
+        {
+          "file": "model.json",
+          "line": 55,
+          "text": "  \"realized_bounds_role\": \"unused as feasibility constraints\","
+        },
+        {
+          "file": "model.json",
+          "line": 253,
+          "text": "  \"domains\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 254,
+          "text": "    \"fixed\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 255,
+          "text": "      \"INJECT1\": 79.5"
+        },
+        {
+          "file": "model.json",
+          "line": 257,
+          "text": "    \"domains\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 260,
+          "text": "        79.5"
+        },
+        {
+          "file": "model.json",
+          "line": 268,
+          "text": "        79.5"
+        },
+        {
+          "file": "model.json",
+          "line": 272,
+          "text": "        79.5"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "capacity": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 144,
+          "text": "    model.le(sum(q.values()), data['decision_variables']['capacity_requested'])"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 7,
+          "text": "Para cada po\u00e7o (i), (q_i) \u00e9 a vaz\u00e3o solicitada. Fixamos (q_1=79.5), mantemos os sete intervalos de `decision_variables.domains` e impomos somente a capacidade solicitada (sum_i q_i\\le636). Definimos"
+        },
+        {
+          "file": "model.json",
+          "line": 22,
+          "text": "    \"capacity_requested\": \"sum_i q_i <= 636\","
+        },
+        {
+          "file": "model.json",
+          "line": 87,
+          "text": "        -8.461363636364,"
+        },
+        {
+          "file": "model.json",
+          "line": 96,
+          "text": "        -4.063636363636,"
+        },
+        {
+          "file": "model.json",
+          "line": 98,
+          "text": "        -3.086363636364,"
+        },
+        {
+          "file": "model.json",
+          "line": 107,
+          "text": "        1.311363636364,"
+        },
+        {
+          "file": "model.json",
+          "line": 219,
+          "text": "      \"intercept\": 1.6365876680135958,"
+        },
+        {
+          "file": "model.json",
+          "line": 287,
+          "text": "    \"capacity_requested\": 636"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "normalization": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 115,
+          "text": "    Q = (sum(requested.values()) - 600) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 119,
+          "text": "        own = (requested[well] - 80) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 127,
+          "text": "    Z = (R - 600) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 129,
+          "text": "    FOPT = f['intercept'] + sum((f[f'r{i}'] * (realized[w] - 80) / 20 for i, w in enumerate(wells, 1))) + f['Z2'] * interpolate(Z, data['pwl_functions']['Z2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 145,
+          "text": "    Q = (sum(q.values()) - 600) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 146,
+          "text": "    own3 = (q['INJECT3'] - 80) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 152,
+          "text": "        own = (q[w] - 80) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 173,
+          "text": "    Z = (R - 600) / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 176,
+          "text": "    FOPT = fc['intercept'] + sum((fc[f'r{i}'] * (r[w] - 80) / 20 for i, w in enumerate(wells, 1))) + fc['Z2'] * Z2p"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 10,
+          "text": "Q=(\\sum_iq_i-600)/20,\\quad o_i=(q_i-80)/20,"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 11,
+          "text": "\\quad R=\\sum_ir_i,\\quad Z=(R-600)/20,\\quad a_i=(r_i-80)/20."
+        },
+        {
+          "file": "model.json",
+          "line": 24,
+          "text": "      \"Q=(sum_i q_i-600)/20\","
+        },
+        {
+          "file": "model.json",
+          "line": 25,
+          "text": "      \"own_i=(q_i-80)/20\","
+        },
+        {
+          "file": "model.json",
+          "line": 27,
+          "text": "      \"Z=(R-600)/20\","
+        },
+        {
+          "file": "model.json",
+          "line": 28,
+          "text": "      \"real_i=(r_i-80)/20\""
+        },
+        {
+          "file": "model.json",
+          "line": 63,
+          "text": "        0.3208333333333499,"
+        },
+        {
+          "file": "model.json",
+          "line": 65,
+          "text": "        1.2180555555555501,"
+        },
+        {
+          "file": "model.json",
+          "line": 76,
+          "text": "        0.592044753086,"
+        },
+        {
+          "file": "model.json",
+          "line": 101,
+          "text": "        -1.620454545455,"
+        },
+        {
+          "file": "model.json",
+          "line": 111,
+          "text": "        80.1025,"
+        },
+        {
+          "file": "model.json",
+          "line": 113,
+          "text": "        63.564380165285,"
+        },
+        {
+          "file": "model.json",
+          "line": 119,
+          "text": "        25.410764462809,"
+        },
+        {
+          "file": "model.json",
+          "line": 120,
+          "text": "        20.723186983474,"
+        },
+        {
+          "file": "model.json",
+          "line": 122,
+          "text": "        12.780625,"
+        },
+        {
+          "file": "model.json",
+          "line": 131,
+          "text": "        0.676880165289,"
+        },
+        {
+          "file": "model.json",
+          "line": 138,
+          "text": "        -10.085089006201,"
+        },
+        {
+          "file": "model.json",
+          "line": 141,
+          "text": "        -8.599452880426,"
+        },
+        {
+          "file": "model.json",
+          "line": 146,
+          "text": "        -6.123392670801,"
+        },
+        {
+          "file": "model.json",
+          "line": 147,
+          "text": "        -5.628180628876,"
+        },
+        {
+          "file": "model.json",
+          "line": 152,
+          "text": "        -3.15212041925,"
+        },
+        {
+          "file": "model.json",
+          "line": 157,
+          "text": "        -0.676060209625,"
+        },
+        {
+          "file": "model.json",
+          "line": 158,
+          "text": "        -0.1808481677,"
+        },
+        {
+          "file": "model.json",
+          "line": 160,
+          "text": "        0.80957591615,"
+        },
+        {
+          "file": "model.json",
+          "line": 161,
+          "text": "        1.304787958075,"
+        },
+        {
+          "file": "model.json",
+          "line": 165,
+          "text": "        101.709020262996,"
+        },
+        {
+          "file": "model.json",
+          "line": 172,
+          "text": "        43.805928343319,"
+        },
+        {
+          "file": "model.json",
+          "line": 173,
+          "text": "        37.495937800819,"
+        },
+        {
+          "file": "model.json",
+          "line": 203,
+          "text": "      \"own2\": 0.17884392421295806,"
+        },
+        {
+          "file": "model.json",
+          "line": 210,
+          "text": "      \"own\": 2.0895406180704765,"
+        },
+        {
+          "file": "model.json",
+          "line": 211,
+          "text": "      \"Q\": 0.1880912450856571"
+        },
+        {
+          "file": "model.json",
+          "line": 215,
+          "text": "      \"own\": 1.3233182936757202,"
+        },
+        {
+          "file": "model.json",
+          "line": 219,
+          "text": "      \"intercept\": 1.6365876680135958,"
+        },
+        {
+          "file": "model.json",
+          "line": 240,
+          "text": "        \"real_i\": \"(r_i - 80)/20\","
+        },
+        {
+          "file": "model.json",
+          "line": 241,
+          "text": "        \"Z\": \"(sum_i r_i - 600)/20\","
+        },
+        {
+          "file": "model.json",
+          "line": 249,
+          "text": "        \"Z\": 71980.73309472566"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "deficits": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 116,
+          "text": "    deficits = {}"
+        },
+        {
+          "file": "solve.py",
+          "line": 118,
+          "text": "        coef = data['layer1_deficit_models'][well]"
+        },
+        {
+          "file": "solve.py",
+          "line": 120,
+          "text": "        deficits[well] = coef.get('intercept', 0) + coef.get('own', 0) * own + coef.get('Q', 0) * Q"
+        },
+        {
+          "file": "solve.py",
+          "line": 122,
+          "text": "            deficits[well] += coef['own2'] * interpolate(own, data['pwl_functions']['own2_INJECT3'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 124,
+          "text": "            deficits[well] += coef['Q2'] * interpolate(Q, data['pwl_functions']['Q2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 125,
+          "text": "    realized = {w: requested[w] - min(max(deficits[w], 0), requested[w]) for w in wells}"
+        },
+        {
+          "file": "solve.py",
+          "line": 132,
+          "text": "    return (realized, R, FOPT, FWIT, deficits)"
+        },
+        {
+          "file": "solve.py",
+          "line": 151,
+          "text": "        c = data['layer1_deficit_models'][w]"
+        },
+        {
+          "file": "solve.py",
+          "line": 158,
+          "text": "        low, high = data['deficit_bounds'][w]"
+        },
+        {
+          "file": "solve.py",
+          "line": 185,
+          "text": "    calculated_r, calculated_R, calculated_f, calculated_fw, deficits = independent_values(data, requested)"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 28,
+          "text": "Para cada po\u00e7o, (d_i) \u00e9 exatamente a express\u00e3o de `layer1_deficit_models`: intercepto, termos `own` e `Q` e, quando presentes, os valores interpolados `own2` e `Q2` com os respectivos coeficientes. Express\u00e3o vazia significa (d_i=0)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 30,
+          "text": "O limite superior p\u00fablico de cada d\u00e9ficit \u00e9 menor que o limite inferior de (q_i). Portanto, em todo ponto admiss\u00edvel, (\\operatorname{clip}(d_i,0,q_i)=\\max(d_i,0)). Para os cinco po\u00e7os com d\u00e9ficit n\u00e3o vazio, introduzimos (z_i\\in\\{0,1\\}) e perda (\\ell_i\\ge0). Se (L_i,U_i) s\u00e3o os `deficit_bounds` p\u00fablicos, ligeiramente alargados em (10^{-7}) para absorver arredondamento decimal, usamos"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 38,
+          "text": "Se (z_i=0), essas rela\u00e7\u00f5es d\u00e3o (d_i\\le0,\\ell_i=0); se (z_i=1), d\u00e3o (d_i\\ge0,\\ell_i=d_i). No empate (d_i=0), ambos os valores bin\u00e1rios s\u00e3o v\u00e1lidos. Para os tr\u00eas po\u00e7os com express\u00e3o vazia, (r_i=q_i) e o regime reportado \u00e9 zero. Os `deficit_bounds` servem **somente** para constantes Big-M v\u00e1lidas. Os `realized_bounds` n\u00e3o aparecem como restri\u00e7\u00f5es."
+        },
+        {
+          "file": "model.json",
+          "line": 18,
+          "text": "    \"loss\": \"clipped deficit, for each nonempty deficit model\","
+        },
+        {
+          "file": "model.json",
+          "line": 19,
+          "text": "    \"regime\": \"binary positive-deficit branch for each nonempty deficit model\""
+        },
+        {
+          "file": "model.json",
+          "line": 36,
+          "text": "    \"deficit\": \"exact public layer1_deficit_models using PWL(own_INJECT3) and PWL(Q)\","
+        },
+        {
+          "file": "model.json",
+          "line": 45,
+          "text": "    \"zero_deficit\": \"r_i=q_i\","
+        },
+        {
+          "file": "model.json",
+          "line": 51,
+          "text": "    \"source\": \"public deficit_bounds\","
+        },
+        {
+          "file": "model.json",
+          "line": 53,
+          "text": "    \"role\": \"derivation only; no standalone deficit constraints\""
+        },
+        {
+          "file": "model.json",
+          "line": 193,
+          "text": "  \"layer1_deficit_models\": {"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "clipping": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 107,
+          "text": "    x = min(max(x, nodes[0]), nodes[-1])"
+        },
+        {
+          "file": "solve.py",
+          "line": 125,
+          "text": "    realized = {w: requested[w] - min(max(deficits[w], 0), requested[w]) for w in wells}"
+        },
+        {
+          "file": "solve.py",
+          "line": 149,
+          "text": "    r, regime = ({}, {})"
+        },
+        {
+          "file": "solve.py",
+          "line": 156,
+          "text": "            regime[w] = Expr.of(0)"
+        },
+        {
+          "file": "solve.py",
+          "line": 162,
+          "text": "            raise ValueError(f'Cannot simplify upper clipping for {w}')"
+        },
+        {
+          "file": "solve.py",
+          "line": 163,
+          "text": "        z = model.var(f'regime.{w}', binary=True)"
+        },
+        {
+          "file": "solve.py",
+          "line": 171,
+          "text": "        regime[w] = z"
+        },
+        {
+          "file": "solve.py",
+          "line": 187,
+          "text": "    errors = {'realized': max((abs(calculated_r[w] - modeled_r[w]) for w in wells)), 'FOPT': abs(calculated_f - FOPT.value(x)), 'FWIT': abs(calculated_fw - FWIT.value(x))}"
+        },
+        {
+          "file": "solve.py",
+          "line": 190,
+          "text": "    return {'status': 'optimal' if result.status == 0 else 'feasible', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': float(result.mip_gap) if getattr(result, 'mip_gap', None) is not None else None, 'regimes': {w: int(round(regime[w].value(x))) for w in wells}}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 30,
+          "text": "O limite superior p\u00fablico de cada d\u00e9ficit \u00e9 menor que o limite inferior de (q_i). Portanto, em todo ponto admiss\u00edvel, (\\operatorname{clip}(d_i,0,q_i)=\\max(d_i,0)). Para os cinco po\u00e7os com d\u00e9ficit n\u00e3o vazio, introduzimos (z_i\\in\\{0,1\\}) e perda (\\ell_i\\ge0). Se (L_i,U_i) s\u00e3o os `deficit_bounds` p\u00fablicos, ligeiramente alargados em (10^{-7}) para absorver arredondamento decimal, usamos"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 38,
+          "text": "Se (z_i=0), essas rela\u00e7\u00f5es d\u00e3o (d_i\\le0,\\ell_i=0); se (z_i=1), d\u00e3o (d_i\\ge0,\\ell_i=d_i). No empate (d_i=0), ambos os valores bin\u00e1rios s\u00e3o v\u00e1lidos. Para os tr\u00eas po\u00e7os com express\u00e3o vazia, (r_i=q_i) e o regime reportado \u00e9 zero. Os `deficit_bounds` servem **somente** para constantes Big-M v\u00e1lidas. Os `realized_bounds` n\u00e3o aparecem como restri\u00e7\u00f5es."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` grava JSON com `status`, `epsilon_FWIT`, `requested`, `realized`, `R` (soma das vaz\u00f5es realizadas), `FOPT`, `FWIT` e `solver_gap`. Para solu\u00e7\u00f5es, `regimes` associa cada po\u00e7o ao bin\u00e1rio do ramo positivo do d\u00e9ficit; o valor zero \u00e9 convencional para os tr\u00eas d\u00e9ficits identicamente nulos. Para inviabilidade ou erro, os campos num\u00e9ricos sem solu\u00e7\u00e3o s\u00e3o `n"
+        },
+        {
+          "file": "model.json",
+          "line": 18,
+          "text": "    \"loss\": \"clipped deficit, for each nonempty deficit model\","
+        },
+        {
+          "file": "model.json",
+          "line": 19,
+          "text": "    \"regime\": \"binary positive-deficit branch for each nonempty deficit model\""
+        },
+        {
+          "file": "model.json",
+          "line": 37,
+          "text": "    \"clip\": ["
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "pwl": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 88,
+          "text": "def pwl(model, label, x, spec):"
+        },
+        {
+          "file": "solve.py",
+          "line": 91,
+          "text": "        raise ValueError(f'Invalid public PWL nodes: {label}')"
+        },
+        {
+          "file": "solve.py",
+          "line": 92,
+          "text": "    y = [model.var(f'{label}.segment.{j}', binary=True) for j in range(len(nodes) - 1)]"
+        },
+        {
+          "file": "solve.py",
+          "line": 106,
+          "text": "        raise ValueError(f'PWL argument outside public nodes: {x}')"
+        },
+        {
+          "file": "solve.py",
+          "line": 122,
+          "text": "            deficits[well] += coef['own2'] * interpolate(own, data['pwl_functions']['own2_INJECT3'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 124,
+          "text": "            deficits[well] += coef['Q2'] * interpolate(Q, data['pwl_functions']['Q2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 129,
+          "text": "    FOPT = f['intercept'] + sum((f[f'r{i}'] * (realized[w] - 80) / 20 for i, w in enumerate(wells, 1))) + f['Z2'] * interpolate(Z, data['pwl_functions']['Z2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 147,
+          "text": "    own2p = pwl(model, 'own2_INJECT3', own3, data['pwl_functions']['own2_INJECT3'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 148,
+          "text": "    Q2p = pwl(model, 'Q2', Q, data['pwl_functions']['Q2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 174,
+          "text": "    Z2p = pwl(model, 'Z2', Z, data['pwl_functions']['Z2'])"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 16,
+          "text": "Para cada uma das tr\u00eas tabelas p\u00fablicas (`own2_INJECT3`, `Q2`, `Z2`), sejam ((x_j,v_j)) seus n\u00f3s consecutivos. Para cada segmento (j), usamos (y_j\\in\\{0,1\\}) e (0\\le t_j\\le(x_{j+1}-x_j)y_j), com"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 45,
+          "text": "FOPT=c_0+\\sum_i c_i a_i+c_{Z2}\\,\\operatorname{PWL}_{Z2}(Z),"
+        },
+        {
+          "file": "model.json",
+          "line": 15,
+          "text": "    \"pwl_y\": \"binary, one per adjacent node pair of each public PWL table\","
+        },
+        {
+          "file": "model.json",
+          "line": 16,
+          "text": "    \"pwl_t\": \"nonnegative in-segment distance, zero unless its segment is active\","
+        },
+        {
+          "file": "model.json",
+          "line": 17,
+          "text": "    \"pwl_p\": \"interpolated value\","
+        },
+        {
+          "file": "model.json",
+          "line": 30,
+          "text": "    \"pwl_graph\": ["
+        },
+        {
+          "file": "model.json",
+          "line": 36,
+          "text": "    \"deficit\": \"exact public layer1_deficit_models using PWL(own_INJECT3) and PWL(Q)\","
+        },
+        {
+          "file": "model.json",
+          "line": 46,
+          "text": "    \"FOPT\": \"public layer2 intercept + sum_i beta_i*real_i + beta_Z2*PWL_Z2(Z)\","
+        },
+        {
+          "file": "model.json",
+          "line": 57,
+          "text": "  \"pwl_tables\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 226,
+          "text": "      \"equation\": \"intercept + sum(beta_i*real_i) + beta_Z2*PWL(Z^2)\","
+        },
+        {
+          "file": "model.json",
+          "line": 242,
+          "text": "        \"Z2\": \"PWL evaluated at Z using public Z2 nodes/values\""
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "big_m": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 158,
+          "text": "        low, high = data['deficit_bounds'][w]"
+        },
+        {
+          "file": "solve.py",
+          "line": 162,
+          "text": "            raise ValueError(f'Cannot simplify upper clipping for {w}')"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 30,
+          "text": "O limite superior p\u00fablico de cada d\u00e9ficit \u00e9 menor que o limite inferior de (q_i). Portanto, em todo ponto admiss\u00edvel, (\\operatorname{clip}(d_i,0,q_i)=\\max(d_i,0)). Para os cinco po\u00e7os com d\u00e9ficit n\u00e3o vazio, introduzimos (z_i\\in\\{0,1\\}) e perda (\\ell_i\\ge0). Se (L_i,U_i) s\u00e3o os `deficit_bounds` p\u00fablicos, ligeiramente alargados em (10^{-7}) para absorver arredondamento decimal, usamos"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 38,
+          "text": "Se (z_i=0), essas rela\u00e7\u00f5es d\u00e3o (d_i\\le0,\\ell_i=0); se (z_i=1), d\u00e3o (d_i\\ge0,\\ell_i=d_i). No empate (d_i=0), ambos os valores bin\u00e1rios s\u00e3o v\u00e1lidos. Para os tr\u00eas po\u00e7os com express\u00e3o vazia, (r_i=q_i) e o regime reportado \u00e9 zero. Os `deficit_bounds` servem **somente** para constantes Big-M v\u00e1lidas. Os `realized_bounds` n\u00e3o aparecem como restri\u00e7\u00f5es."
+        },
+        {
+          "file": "model.json",
+          "line": 50,
+          "text": "  \"big_m\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 51,
+          "text": "    \"source\": \"public deficit_bounds\","
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "objective": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 72,
+          "text": "    def solve(self, objective):"
+        },
+        {
+          "file": "solve.py",
+          "line": 74,
+          "text": "        for i, v in objective.terms.items():"
+        },
+        {
+          "file": "solve.py",
+          "line": 128,
+          "text": "    f = data['layer2']['FOPT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 129,
+          "text": "    FOPT = f['intercept'] + sum((f[f'r{i}'] * (realized[w] - 80) / 20 for i, w in enumerate(wells, 1))) + f['Z2'] * interpolate(Z, data['pwl_functions']['Z2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 132,
+          "text": "    return (realized, R, FOPT, FWIT, deficits)"
+        },
+        {
+          "file": "solve.py",
+          "line": 175,
+          "text": "    fc = data['layer2']['FOPT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 176,
+          "text": "    FOPT = fc['intercept'] + sum((fc[f'r{i}'] * (r[w] - 80) / 20 for i, w in enumerate(wells, 1))) + fc['Z2'] * Z2p"
+        },
+        {
+          "file": "solve.py",
+          "line": 180,
+          "text": "    result = model.solve(FOPT)"
+        },
+        {
+          "file": "solve.py",
+          "line": 182,
+          "text": "        return {'status': {2: 'infeasible', 3: 'unbounded'}.get(result.status, 'error'), 'epsilon_FWIT': epsilon, 'requested': None, 'realized': None, 'R': None, 'FOPT': None, 'FWIT': None, 'solver_gap': None, 'message': result.message}"
+        },
+        {
+          "file": "solve.py",
+          "line": 187,
+          "text": "    errors = {'realized': max((abs(calculated_r[w] - modeled_r[w]) for w in wells)), 'FOPT': abs(calculated_f - FOPT.value(x)), 'FWIT': abs(calculated_fw - FWIT.value(x))}"
+        },
+        {
+          "file": "solve.py",
+          "line": 188,
+          "text": "    if errors['realized'] > 2e-05 or errors['FOPT'] > 0.05 or errors['FWIT'] > 0.05 or (calculated_fw > epsilon + 0.01):"
+        },
+        {
+          "file": "solve.py",
+          "line": 189,
+          "text": "        return {'status': 'error', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': getattr(result, 'mip_gap', None), 'validation_errors': errors, 'message': 'Independent evaluation differs from MILP or exceeds epsilon'}"
+        },
+        {
+          "file": "solve.py",
+          "line": 190,
+          "text": "    return {'status': 'optimal' if result.status == 0 else 'feasible', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': float(result.mip_gap) if getattr(result, 'mip_gap', None) is not None else None, 'regimes': {w: int(round(regime[w].value(x))) for w in wells}}"
+        },
+        {
+          "file": "solve.py",
+          "line": 204,
+          "text": "        outcome = {'status': 'error', 'epsilon_FWIT': args.epsilon, 'requested': None, 'realized': None, 'R': None, 'FOPT': None, 'FWIT': None, 'solver_gap': None, 'message': f'{type(exc).__name__}: {exc}'}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 3,
+          "text": "A inst\u00e2ncia e todos os coeficientes, dom\u00ednios e n\u00f3s de interpola\u00e7\u00e3o v\u00eam de `shared/problema_p2_public.json`. O par\u00e2metro \u00e9 `epsilon_FWIT`. A fun\u00e7\u00e3o objetivo \u00e9 maximizar `FOPT`. A implementa\u00e7\u00e3o est\u00e1 em `solve.py` e usa `scipy.optimize.milp` (HiGHS)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 45,
+          "text": "FOPT=c_0+\\sum_i c_i a_i+c_{Z2}\\,\\operatorname{PWL}_{Z2}(Z),"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 49,
+          "text": "Maximizamos (FOPT) sujeito a (FWIT\\le\\texttt{epsilon_FWIT}). WBHP \u00e9 apenas valida\u00e7\u00e3o f\u00edsica externa segundo a inst\u00e2ncia e n\u00e3o integra este MILP. N\u00e3o h\u00e1 outras restri\u00e7\u00f5es sobre (q_i,d_i,r_i)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` grava JSON com `status`, `epsilon_FWIT`, `requested`, `realized`, `R` (soma das vaz\u00f5es realizadas), `FOPT`, `FWIT` e `solver_gap`. Para solu\u00e7\u00f5es, `regimes` associa cada po\u00e7o ao bin\u00e1rio do ramo positivo do d\u00e9ficit; o valor zero \u00e9 convencional para os tr\u00eas d\u00e9ficits identicamente nulos. Para inviabilidade ou erro, os campos num\u00e9ricos sem solu\u00e7\u00e3o s\u00e3o `n"
+        },
+        {
+          "file": "model.json",
+          "line": 9,
+          "text": "  \"objective\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 10,
+          "text": "    \"sense\": \"maximize\","
+        },
+        {
+          "file": "model.json",
+          "line": 11,
+          "text": "    \"expression\": \"FOPT\""
+        },
+        {
+          "file": "model.json",
+          "line": 46,
+          "text": "    \"FOPT\": \"public layer2 intercept + sum_i beta_i*real_i + beta_Z2*PWL_Z2(Z)\","
+        },
+        {
+          "file": "model.json",
+          "line": 225,
+          "text": "    \"FOPT\": {"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "budget": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 130,
+          "text": "    fw = data['layer2']['FWIT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 131,
+          "text": "    FWIT = fw['intercept'] + fw['Z'] * Z"
+        },
+        {
+          "file": "solve.py",
+          "line": 132,
+          "text": "    return (realized, R, FOPT, FWIT, deficits)"
+        },
+        {
+          "file": "solve.py",
+          "line": 134,
+          "text": "def optimize(data, epsilon):"
+        },
+        {
+          "file": "solve.py",
+          "line": 177,
+          "text": "    wc = data['layer2']['FWIT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 178,
+          "text": "    FWIT = wc['intercept'] + wc['Z'] * Z"
+        },
+        {
+          "file": "solve.py",
+          "line": 179,
+          "text": "    model.le(FWIT, epsilon)"
+        },
+        {
+          "file": "solve.py",
+          "line": 182,
+          "text": "        return {'status': {2: 'infeasible', 3: 'unbounded'}.get(result.status, 'error'), 'epsilon_FWIT': epsilon, 'requested': None, 'realized': None, 'R': None, 'FOPT': None, 'FWIT': None, 'solver_gap': None, 'message': result.message}"
+        },
+        {
+          "file": "solve.py",
+          "line": 187,
+          "text": "    errors = {'realized': max((abs(calculated_r[w] - modeled_r[w]) for w in wells)), 'FOPT': abs(calculated_f - FOPT.value(x)), 'FWIT': abs(calculated_fw - FWIT.value(x))}"
+        },
+        {
+          "file": "solve.py",
+          "line": 188,
+          "text": "    if errors['realized'] > 2e-05 or errors['FOPT'] > 0.05 or errors['FWIT'] > 0.05 or (calculated_fw > epsilon + 0.01):"
+        },
+        {
+          "file": "solve.py",
+          "line": 189,
+          "text": "        return {'status': 'error', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': getattr(result, 'mip_gap', None), 'validation_errors': errors, 'message': 'Independent evaluation differs from MILP or exceeds epsilon'}"
+        },
+        {
+          "file": "solve.py",
+          "line": 190,
+          "text": "    return {'status': 'optimal' if result.status == 0 else 'feasible', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': float(result.mip_gap) if getattr(result, 'mip_gap', None) is not None else None, 'regimes': {w: int(round(regime[w].value(x))) for w in wells}}"
+        },
+        {
+          "file": "solve.py",
+          "line": 194,
+          "text": "    parser.add_argument('--epsilon', type=float, required=True)"
+        },
+        {
+          "file": "solve.py",
+          "line": 197,
+          "text": "    if not math.isfinite(args.epsilon):"
+        },
+        {
+          "file": "solve.py",
+          "line": 198,
+          "text": "        parser.error('--epsilon must be finite')"
+        },
+        {
+          "file": "solve.py",
+          "line": 202,
+          "text": "        outcome = optimize(data, args.epsilon)"
+        },
+        {
+          "file": "solve.py",
+          "line": 204,
+          "text": "        outcome = {'status': 'error', 'epsilon_FWIT': args.epsilon, 'requested': None, 'realized': None, 'R': None, 'FOPT': None, 'FWIT': None, 'solver_gap': None, 'message': f'{type(exc).__name__}: {exc}'}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 3,
+          "text": "A inst\u00e2ncia e todos os coeficientes, dom\u00ednios e n\u00f3s de interpola\u00e7\u00e3o v\u00eam de `shared/problema_p2_public.json`. O par\u00e2metro \u00e9 `epsilon_FWIT`. A fun\u00e7\u00e3o objetivo \u00e9 maximizar `FOPT`. A implementa\u00e7\u00e3o est\u00e1 em `solve.py` e usa `scipy.optimize.milp` (HiGHS)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 40,
+          "text": "## Fun\u00e7\u00f5es e restri\u00e7\u00e3o epsilon"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 46,
+          "text": "\\qquad FWIT=w_0+w_ZZ."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 49,
+          "text": "Maximizamos (FOPT) sujeito a (FWIT\\le\\texttt{epsilon_FWIT}). WBHP \u00e9 apenas valida\u00e7\u00e3o f\u00edsica externa segundo a inst\u00e2ncia e n\u00e3o integra este MILP. N\u00e3o h\u00e1 outras restri\u00e7\u00f5es sobre (q_i,d_i,r_i)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` grava JSON com `status`, `epsilon_FWIT`, `requested`, `realized`, `R` (soma das vaz\u00f5es realizadas), `FOPT`, `FWIT` e `solver_gap`. Para solu\u00e7\u00f5es, `regimes` associa cada po\u00e7o ao bin\u00e1rio do ramo positivo do d\u00e9ficit; o valor zero \u00e9 convencional para os tr\u00eas d\u00e9ficits identicamente nulos. Para inviabilidade ou erro, os campos num\u00e9ricos sem solu\u00e7\u00e3o s\u00e3o `n"
+        },
+        {
+          "file": "model.json",
+          "line": 7,
+          "text": "    \"epsilon_FWIT\": \"finite real supplied by --epsilon\""
+        },
+        {
+          "file": "model.json",
+          "line": 47,
+          "text": "    \"FWIT\": \"public layer2 intercept + beta_Z*Z\","
+        },
+        {
+          "file": "model.json",
+          "line": 48,
+          "text": "    \"epsilon\": \"FWIT<=epsilon_FWIT\""
+        },
+        {
+          "file": "model.json",
+          "line": 245,
+          "text": "    \"FWIT\": {"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "no_extra_constraints": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 158,
+          "text": "        low, high = data['deficit_bounds'][w]"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 30,
+          "text": "O limite superior p\u00fablico de cada d\u00e9ficit \u00e9 menor que o limite inferior de (q_i). Portanto, em todo ponto admiss\u00edvel, (\\operatorname{clip}(d_i,0,q_i)=\\max(d_i,0)). Para os cinco po\u00e7os com d\u00e9ficit n\u00e3o vazio, introduzimos (z_i\\in\\{0,1\\}) e perda (\\ell_i\\ge0). Se (L_i,U_i) s\u00e3o os `deficit_bounds` p\u00fablicos, ligeiramente alargados em (10^{-7}) para absorver arredondamento decimal, usamos"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 38,
+          "text": "Se (z_i=0), essas rela\u00e7\u00f5es d\u00e3o (d_i\\le0,\\ell_i=0); se (z_i=1), d\u00e3o (d_i\\ge0,\\ell_i=d_i). No empate (d_i=0), ambos os valores bin\u00e1rios s\u00e3o v\u00e1lidos. Para os tr\u00eas po\u00e7os com express\u00e3o vazia, (r_i=q_i) e o regime reportado \u00e9 zero. Os `deficit_bounds` servem **somente** para constantes Big-M v\u00e1lidas. Os `realized_bounds` n\u00e3o aparecem como restri\u00e7\u00f5es."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 49,
+          "text": "Maximizamos (FOPT) sujeito a (FWIT\\le\\texttt{epsilon_FWIT}). WBHP \u00e9 apenas valida\u00e7\u00e3o f\u00edsica externa segundo a inst\u00e2ncia e n\u00e3o integra este MILP. N\u00e3o h\u00e1 outras restri\u00e7\u00f5es sobre (q_i,d_i,r_i)."
+        },
+        {
+          "file": "model.json",
+          "line": 51,
+          "text": "    \"source\": \"public deficit_bounds\","
+        },
+        {
+          "file": "model.json",
+          "line": 55,
+          "text": "  \"realized_bounds_role\": \"unused as feasibility constraints\","
+        },
+        {
+          "file": "model.json",
+          "line": 56,
+          "text": "  \"WBHP_role\": \"external validation only; no MILP constraint\","
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "no_hardcode": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 9,
+          "text": "DATA = BASE / 'shared' / 'problema_p2_public.json'"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 1,
+          "text": "# Formula\u00e7\u00e3o MILP exata do problema P2 p\u00fablico"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 3,
+          "text": "A inst\u00e2ncia e todos os coeficientes, dom\u00ednios e n\u00f3s de interpola\u00e7\u00e3o v\u00eam de `shared/problema_p2_public.json`. O par\u00e2metro \u00e9 `epsilon_FWIT`. A fun\u00e7\u00e3o objetivo \u00e9 maximizar `FOPT`. A implementa\u00e7\u00e3o est\u00e1 em `solve.py` e usa `scipy.optimize.milp` (HiGHS)."
+        },
+        {
+          "file": "model.json",
+          "line": 3,
+          "text": "  \"source\": \"shared/problema_p2_public.json\","
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "implementation": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 6,
+          "text": "from scipy.optimize import Bounds, LinearConstraint, milp"
+        },
+        {
+          "file": "solve.py",
+          "line": 84,
+          "text": "        constraint = LinearConstraint(matrix, [r[1] for r in self.rows], [r[2] for r in self.rows])"
+        },
+        {
+          "file": "solve.py",
+          "line": 85,
+          "text": "        result = milp(obj, integrality=np.array(self.integrality), bounds=Bounds(self.lower, self.upper), constraints=constraint, options={'mip_rel_gap': 1e-10})"
+        },
+        {
+          "file": "solve.py",
+          "line": 96,
+          "text": "        model.le(t[j], (nodes[j + 1] - nodes[j]) * y[j])"
+        },
+        {
+          "file": "solve.py",
+          "line": 144,
+          "text": "    model.le(sum(q.values()), data['decision_variables']['capacity_requested'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 165,
+          "text": "        model.le(d, high * z)"
+        },
+        {
+          "file": "solve.py",
+          "line": 166,
+          "text": "        model.le(low * (1 - z), d)"
+        },
+        {
+          "file": "solve.py",
+          "line": 167,
+          "text": "        model.le(d, loss)"
+        },
+        {
+          "file": "solve.py",
+          "line": 168,
+          "text": "        model.le(loss, high * z)"
+        },
+        {
+          "file": "solve.py",
+          "line": 169,
+          "text": "        model.le(loss, d - low * (1 - z))"
+        },
+        {
+          "file": "solve.py",
+          "line": 179,
+          "text": "    model.le(FWIT, epsilon)"
+        },
+        {
+          "file": "solve.py",
+          "line": 189,
+          "text": "        return {'status': 'error', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': getattr(result, 'mip_gap', None), 'validation_errors': errors, 'message': 'Independent evaluation differs from MILP or exceeds epsilon'}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 1,
+          "text": "# Formula\u00e7\u00e3o MILP exata do problema P2 p\u00fablico"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 3,
+          "text": "A inst\u00e2ncia e todos os coeficientes, dom\u00ednios e n\u00f3s de interpola\u00e7\u00e3o v\u00eam de `shared/problema_p2_public.json`. O par\u00e2metro \u00e9 `epsilon_FWIT`. A fun\u00e7\u00e3o objetivo \u00e9 maximizar `FOPT`. A implementa\u00e7\u00e3o est\u00e1 em `solve.py` e usa `scipy.optimize.milp` (HiGHS)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 49,
+          "text": "Maximizamos (FOPT) sujeito a (FWIT\\le\\texttt{epsilon_FWIT}). WBHP \u00e9 apenas valida\u00e7\u00e3o f\u00edsica externa segundo a inst\u00e2ncia e n\u00e3o integra este MILP. N\u00e3o h\u00e1 outras restri\u00e7\u00f5es sobre (q_i,d_i,r_i)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` grava JSON com `status`, `epsilon_FWIT`, `requested`, `realized`, `R` (soma das vaz\u00f5es realizadas), `FOPT`, `FWIT` e `solver_gap`. Para solu\u00e7\u00f5es, `regimes` associa cada po\u00e7o ao bin\u00e1rio do ramo positivo do d\u00e9ficit; o valor zero \u00e9 convencional para os tr\u00eas d\u00e9ficits identicamente nulos. Para inviabilidade ou erro, os campos num\u00e9ricos sem solu\u00e7\u00e3o s\u00e3o `n"
+        },
+        {
+          "file": "model.json",
+          "line": 53,
+          "text": "    \"role\": \"derivation only; no standalone deficit constraints\""
+        },
+        {
+          "file": "model.json",
+          "line": 55,
+          "text": "  \"realized_bounds_role\": \"unused as feasibility constraints\","
+        },
+        {
+          "file": "model.json",
+          "line": 56,
+          "text": "  \"WBHP_role\": \"external validation only; no MILP constraint\","
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "regimes": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 51,
+          "text": "        self.names, self.lower, self.upper, self.integrality = ([], [], [], [])"
+        },
+        {
+          "file": "solve.py",
+          "line": 54,
+          "text": "    def var(self, name, lo=-np.inf, hi=np.inf, binary=False):"
+        },
+        {
+          "file": "solve.py",
+          "line": 57,
+          "text": "        self.lower.append(0.0 if binary else lo)"
+        },
+        {
+          "file": "solve.py",
+          "line": 58,
+          "text": "        self.upper.append(1.0 if binary else hi)"
+        },
+        {
+          "file": "solve.py",
+          "line": 59,
+          "text": "        self.integrality.append(1 if binary else 0)"
+        },
+        {
+          "file": "solve.py",
+          "line": 85,
+          "text": "        result = milp(obj, integrality=np.array(self.integrality), bounds=Bounds(self.lower, self.upper), constraints=constraint, options={'mip_rel_gap': 1e-10})"
+        },
+        {
+          "file": "solve.py",
+          "line": 92,
+          "text": "    y = [model.var(f'{label}.segment.{j}', binary=True) for j in range(len(nodes) - 1)]"
+        },
+        {
+          "file": "solve.py",
+          "line": 149,
+          "text": "    r, regime = ({}, {})"
+        },
+        {
+          "file": "solve.py",
+          "line": 156,
+          "text": "            regime[w] = Expr.of(0)"
+        },
+        {
+          "file": "solve.py",
+          "line": 163,
+          "text": "        z = model.var(f'regime.{w}', binary=True)"
+        },
+        {
+          "file": "solve.py",
+          "line": 171,
+          "text": "        regime[w] = z"
+        },
+        {
+          "file": "solve.py",
+          "line": 190,
+          "text": "    return {'status': 'optimal' if result.status == 0 else 'feasible', 'epsilon_FWIT': epsilon, 'requested': requested, 'realized': calculated_r, 'R': calculated_R, 'FOPT': calculated_f, 'FWIT': calculated_fw, 'solver_gap': float(result.mip_gap) if getattr(result, 'mip_gap', None) is not None else None, 'regimes': {w: int(round(regime[w].value(x))) for w in wells}}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 38,
+          "text": "Se (z_i=0), essas rela\u00e7\u00f5es d\u00e3o (d_i\\le0,\\ell_i=0); se (z_i=1), d\u00e3o (d_i\\ge0,\\ell_i=d_i). No empate (d_i=0), ambos os valores bin\u00e1rios s\u00e3o v\u00e1lidos. Para os tr\u00eas po\u00e7os com express\u00e3o vazia, (r_i=q_i) e o regime reportado \u00e9 zero. Os `deficit_bounds` servem **somente** para constantes Big-M v\u00e1lidas. Os `realized_bounds` n\u00e3o aparecem como restri\u00e7\u00f5es."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` grava JSON com `status`, `epsilon_FWIT`, `requested`, `realized`, `R` (soma das vaz\u00f5es realizadas), `FOPT`, `FWIT` e `solver_gap`. Para solu\u00e7\u00f5es, `regimes` associa cada po\u00e7o ao bin\u00e1rio do ramo positivo do d\u00e9ficit; o valor zero \u00e9 convencional para os tr\u00eas d\u00e9ficits identicamente nulos. Para inviabilidade ou erro, os campos num\u00e9ricos sem solu\u00e7\u00e3o s\u00e3o `n"
+        },
+        {
+          "file": "model.json",
+          "line": 4,
+          "text": "  \"source_sha256\": \"1027c732290fabfab0dfe9fe2586ebf93b55d0a378aecd15e2e5b1d1c12e5e22\","
+        },
+        {
+          "file": "model.json",
+          "line": 15,
+          "text": "    \"pwl_y\": \"binary, one per adjacent node pair of each public PWL table\","
+        },
+        {
+          "file": "model.json",
+          "line": 19,
+          "text": "    \"regime\": \"binary positive-deficit branch for each nonempty deficit model\""
+        },
+        {
+          "file": "model.json",
+          "line": 89,
+          "text": "        -7.484090909091,"
+        },
+        {
+          "file": "model.json",
+          "line": 94,
+          "text": "        -5.040909090909,"
+        },
+        {
+          "file": "model.json",
+          "line": 100,
+          "text": "        -2.109090909091,"
+        },
+        {
+          "file": "model.json",
+          "line": 105,
+          "text": "        0.334090909091,"
+        },
+        {
+          "file": "model.json",
+          "line": 138,
+          "text": "        -10.085089006201,"
+        },
+        {
+          "file": "model.json",
+          "line": 143,
+          "text": "        -7.609028796576,"
+        },
+        {
+          "file": "model.json",
+          "line": 153,
+          "text": "        -2.656908377325,"
+        },
+        {
+          "file": "model.json",
+          "line": 165,
+          "text": "        101.709020262996,"
+        },
+        {
+          "file": "model.json",
+          "line": 182,
+          "text": "        2.777169900399,"
+        },
+        {
+          "file": "model.json",
+          "line": 232,
+          "text": "        \"r4\": 318.9085949158334,"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "cardinality": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 94,
+          "text": "    model.equal(sum(y), 1)"
+        },
+        {
+          "file": "solve.py",
+          "line": 97,
+          "text": "    model.equal(x, sum((nodes[j] * y[j] + t[j] for j in range(len(y)))))"
+        },
+        {
+          "file": "solve.py",
+          "line": 99,
+          "text": "    model.equal(out, sum((values[j] * y[j] + (values[j + 1] - values[j]) / (nodes[j + 1] - nodes[j]) * t[j] for j in range(len(y)))))"
+        },
+        {
+          "file": "solve.py",
+          "line": 144,
+          "text": "    model.le(sum(q.values()), data['decision_variables']['capacity_requested'])"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 19,
+          "text": "\\sum_jy_j=1,\\qquad"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 20,
+          "text": "x=\\sum_j(x_jy_j+t_j),\\qquad"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 21,
+          "text": "p=\\sum_j\\left[v_jy_j+\\frac{v_{j+1}-v_j}{x_{j+1}-x_j}t_j\\right]."
+        },
+        {
+          "file": "model.json",
+          "line": 31,
+          "text": "      \"sum_j y_j=1\","
+        },
+        {
+          "file": "model.json",
+          "line": 33,
+          "text": "      \"x=sum_j(x_j*y_j+t_j)\","
+        },
+        {
+          "file": "model.json",
+          "line": 34,
+          "text": "      \"p=sum_j(v_j*y_j+(v_{j+1}-v_j)/(x_{j+1}-x_j)*t_j)\""
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "group": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "model.json",
+          "line": 167,
+          "text": "        82.712930049842,"
+        },
+        {
+          "file": "model.json",
+          "line": 208,
+          "text": "    \"INJECT6\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 213,
+          "text": "    \"INJECT7\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 218,
+          "text": "    \"INJECT8\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 274,
+          "text": "      \"INJECT6\": ["
+        },
+        {
+          "file": "model.json",
+          "line": 278,
+          "text": "      \"INJECT7\": ["
+        },
+        {
+          "file": "model.json",
+          "line": 282,
+          "text": "      \"INJECT8\": ["
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    }
+  },
+  "primary_record_modified": false,
+  "condition_map_used": false
+}

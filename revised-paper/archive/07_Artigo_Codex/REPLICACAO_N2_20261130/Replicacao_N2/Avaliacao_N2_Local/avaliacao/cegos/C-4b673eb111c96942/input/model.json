@@ -1,0 +1,33 @@
+{
+  "schema": "p2-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "decision_domains": "public q fixed and interval domains",
+  "constraints": ["sum(q) <= 636", "FWIT <= epsilon_FWIT", "exact deficit clipping", "experimental regime implications", "sum(regimes) <= 2", "q6+q7+q8 <= 300"],
+  "pwl_graphs": {
+    "own2_INJECT3": "one active segment; local interpolation fraction",
+    "Q2": "one active segment; local interpolation fraction",
+    "Z2": "one active segment; local interpolation fraction"
+  },
+  "clipping": "c=max(deficit,0); t=min(c,q); r=q-t",
+  "big_m": 1000,
+  "big_m_validation": {
+    "method": "interval arithmetic on public q domains and Q in [-8.95,1.8], plus extrema of public PWL values",
+    "absolute_deficit_upper_by_well": {
+      "INJECT1": 6.501358,
+      "INJECT2": 0,
+      "INJECT3": 3.872152,
+      "INJECT4": 0,
+      "INJECT5": 0,
+      "INJECT6": 6.927786,
+      "INJECT7": 5.144798,
+      "INJECT8": 6.963914
+    },
+    "max_requested_rate": 147,
+    "auxiliary_bounds_imposed_as_constraints": false
+  },
+  "external_physical_validation_constraint": false,
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

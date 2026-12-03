@@ -1,0 +1,39 @@
+{
+  "schema": "p2-public-v3-exact-milp-implementation",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "requested": "q_i continuous in public domains",
+    "deficit": "d_i continuous, no auxiliary deficit bounds imposed",
+    "clipped_deficit": "c_i continuous nonnegative",
+    "realized": "r_i continuous, no auxiliary realized bounds imposed",
+    "pwl": "one binary segment selector and one continuous local fraction per public segment",
+    "clip": "one binary positive-deficit selector for each nonempty deficit model",
+    "regimes": "one binary regime selector per experimental well"
+  },
+  "constraints": {
+    "requested_capacity": "sum(q_i) <= 636",
+    "normalization": "Q=(sum q-600)/20; Z=(sum r-600)/20; own3=(q3-80)/20",
+    "layer1": "public affine deficit expressions plus public PWL own2 and Q2",
+    "clipping": "c>=0; c>=d; c<=d-L(1-a); c<=Ua; r=q-c; L,U are Big-M constants only",
+    "pwl": "sum b=1; 0<=t_j<=b_j; x=sum(x_j b_j+delta_x_j t_j); v=sum(v_j b_j+delta_v_j t_j)",
+    "layer2": "public FOPT and FWIT equations, with PWL Z2",
+    "epsilon": "FWIT <= epsilon_FWIT",
+    "experimental": "q_i<=90+(qmax_i-90)y_i; q_i>=qmin_i+(90-qmin_i)y_i; sum y<=2; sum q_i<=300 for INJECT6-8"
+  },
+  "public_pwl_segment_counts": {
+    "own2_INJECT3": 9,
+    "Q2": 22,
+    "Z2": 24
+  },
+  "implementation_counts": {
+    "variables": 158,
+    "linear_constraints": 113,
+    "binary_variables": 63
+  },
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "relative_gap_target": 1e-09,
+  "external_physical_validation": "not modeled"
+}

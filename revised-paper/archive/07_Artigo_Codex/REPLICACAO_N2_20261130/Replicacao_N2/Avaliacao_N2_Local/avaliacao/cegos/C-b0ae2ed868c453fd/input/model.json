@@ -1,0 +1,23 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "kind": "exact_disjunctive_MILP",
+  "objective": "maximize layer2.FOPT, with variable coefficients divided by 1000 in solver",
+  "parameter": "epsilon_FWIT",
+  "pwl_graphs": {
+    "own2_INJECT3": "adjacent-node lambda plus one binary per segment",
+    "Q2": "adjacent-node lambda plus one binary per segment",
+    "Z2": "adjacent-node lambda plus one binary per segment"
+  },
+  "clip": "max(0,deficit), exactly equivalent to clip(deficit,0,q) because all supplied deficit upper bounds are below the corresponding q lower bounds",
+  "big_m": "supplied deficit_bounds only; no deficit_bounds or realized_bounds feasibility constraints",
+  "constraints": [
+    "public q domains and fixed INJECT1",
+    "sum requested <= capacity_requested",
+    "FWIT <= epsilon_FWIT",
+    "exact layer1 and layer2 equations",
+    "experimental_extension binary regimes, max_high_regimes and group_capacity"
+  ],
+  "external_physical_validation": "WBHP external only",
+  "solver": "SciPy scipy.optimize.milp using HiGHS",
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

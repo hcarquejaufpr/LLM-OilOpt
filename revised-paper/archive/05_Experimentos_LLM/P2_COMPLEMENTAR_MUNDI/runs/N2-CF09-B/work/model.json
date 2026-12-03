@@ -1,0 +1,49 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize",
+  "objective": "FOPT",
+  "parameter": "epsilon_FWIT",
+  "public_data_paths": {
+    "wells": "wells",
+    "fixed_requested": "decision_variables.fixed",
+    "requested_domains": "decision_variables.domains",
+    "requested_capacity": "decision_variables.capacity_requested",
+    "deficit_models": "layer1_deficit_models",
+    "big_m_certificates": "deficit_bounds",
+    "interpolation_tables": "pwl_functions",
+    "second_layer": "layer2",
+    "experimental_regimes": "experimental_extension"
+  },
+  "variables": {
+    "continuous": ["q_i", "r_i", "Q", "own_i", "R", "Z", "real_i", "d_i", "loss_i", "FOPT", "FWIT", "P_own3", "P_Q", "P_Z", "t_function_segment"],
+    "binary": ["b_function_segment", "positive_deficit_i", "regime_i"]
+  },
+  "constraints": [
+    "q_1 = 79.5; remaining q_i in their public domains",
+    "sum_i q_i <= capacity_requested",
+    "Q = (sum_i q_i - 600)/20; own_i = (q_i - 80)/20",
+    "For each interpolation table: sum_j b_j = 1; 0 <= t_j <= (x_(j+1)-x_j)b_j; x = sum_j (x_j b_j + t_j); P = sum_j (y_j b_j + slope_j t_j)",
+    "d_i equals the corresponding public layer1 affine expression, with P_own3 and P_Q in d_3",
+    "For a nonzero deficit model: r_i = q_i - loss_i; loss_i >= 0; loss_i >= d_i; loss_i <= U_i positive_deficit_i; loss_i <= d_i - L_i(1-positive_deficit_i)",
+    "For an empty deficit model: r_i = q_i",
+    "R = sum_i r_i; Z = (R - 600)/20; real_i = (r_i - 80)/20",
+    "FOPT and FWIT equal their public layer2 expressions; FWIT <= epsilon_FWIT",
+    "When experimental_extension exists: q_i <= T+(upper_i-T)regime_i; q_i >= lower_i+(T-lower_i)regime_i; sum regime_i <= max_high_regimes; sum experimental q_i <= group_capacity"
+  ],
+  "pwl_segment_counts": {
+    "own2_INJECT3": 9,
+    "Q2": 22,
+    "Z2": 24
+  },
+  "big_m_usage": {
+    "L_i": "deficit_bounds[i][0]",
+    "U_i": "deficit_bounds[i][1]",
+    "validity": "U_i is smaller than the minimum requested rate of every well with a nonzero deficit model; therefore upper clipping is inactive throughout the original feasible set",
+    "bounds_as_feasibility_constraints": false
+  },
+  "excluded_external_validation": "external_physical_validation.WBHP_limit_bar"
+}

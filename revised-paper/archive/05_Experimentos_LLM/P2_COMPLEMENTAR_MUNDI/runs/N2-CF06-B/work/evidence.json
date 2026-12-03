@@ -1,0 +1,60 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "requirements": {
+    "R01": {
+      "description": "Public domains and all feasibility constraints",
+      "implementation": ["solve.py:111-133", "solve.py:177-178"],
+      "tests": ["B/public_tdd.py:8-21", "B/public_tdd.py:40-47"]
+    },
+    "R02": {
+      "description": "Exact public deficit, clipping, PWL, FOPT and FWIT functions",
+      "implementation": ["solve.py:77-92", "solve.py:135-177"],
+      "tests": ["B/public_tdd.py:22-39"]
+    },
+    "R03": {
+      "description": "Parameterized FOPT optimization and output contract",
+      "implementation": ["solve.py:94-108", "solve.py:186-214"],
+      "tests": ["B/public_tdd.py:5-8", "B/public_tdd.py:49-53"]
+    },
+    "R04": {
+      "description": "Mathematical formulation, traceability and preserved test outcomes",
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "tests": ["red_green_cycle", "candidate_runs", "infeasible_run"]
+    }
+  },
+  "red_green_cycle": {
+    "command": "python3 B/public_tdd.py",
+    "red": {
+      "exit_code": 1,
+      "observed": "Python could not open /work/solve.py because it did not yet exist; public_tdd raised CalledProcessError on P1."
+    },
+    "green": {
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS",
+      "scope": "All five public epsilon candidates, including pointwise public function checks and experimental regime checks."
+    }
+  },
+  "candidate_runs": [
+    {"policy": "P1", "epsilon_FWIT": 1512109.412187, "exit_code": 0, "status": "optimal", "FOPT": 478838.35353625234, "FWIT": 1512109.4121870003, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 0}},
+    {"policy": "P2", "epsilon_FWIT": 1728051.611471, "exit_code": 0, "status": "optimal", "FOPT": 491681.5387646236, "FWIT": 1728051.6114709997, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 1}},
+    {"policy": "P3", "epsilon_FWIT": 1943993.810755, "exit_code": 0, "status": "optimal", "FOPT": 501279.4685542743, "FWIT": 1943993.8107549998, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P4", "epsilon_FWIT": 2159936.010039, "exit_code": 0, "status": "optimal", "FOPT": 508845.38058749924, "FWIT": 2159936.010039001, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P5", "epsilon_FWIT": 2289501.32961, "exit_code": 0, "status": "optimal", "FOPT": 510307.9619746652, "FWIT": 2242453.54696496, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}}
+  ],
+  "infeasible_run": {
+    "command": "python3 solve.py --epsilon 0 --output FILE",
+    "exit_code": 2,
+    "status": "infeasible",
+    "observation": "The JSON file records epsilon_FWIT and the HiGHS infeasibility message."
+  },
+  "additional_check": {
+    "command": "python3 -m py_compile solve.py",
+    "exit_code": 0
+  },
+  "scope_notes": [
+    "deficit_bounds appear only as Big-M constants; realized_bounds are not imposed.",
+    "The three public PWL node tables are used directly; no quadratic substitution is made.",
+    "WBHP remains an external physical validation and is absent from the MILP."
+  ]
+}

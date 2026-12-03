@@ -1,0 +1,20 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "backend": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize public layer2 FOPT",
+  "parameter": "epsilon_FWIT",
+  "original_constraints": ["fixed requested rate", "requested domains", "requested total capacity", "FWIT <= epsilon_FWIT"],
+  "experimental_constraints": ["binary high regimes for INJECT6/7/8 at threshold 90 with equality in either regime", "at most two high regimes", "requested group capacity 300"],
+  "function_encodings": {
+    "own2_INJECT3": "one binary segment, continuous local fraction, exact linear interpolation",
+    "Q2": "one binary segment, continuous local fraction, exact linear interpolation",
+    "Z2": "one binary segment, continuous local fraction, exact linear interpolation",
+    "clipping": "three-case binary disjunction: zero, deficit, or requested rate"
+  },
+  "auxiliary_bounds": "deficit_bounds used only for valid Big-M; realized_bounds not imposed",
+  "excluded": ["WBHP MILP constraint", "quadratic replacement of PWL", "additional feasibility constraints"],
+  "variables": 163,
+  "binary_variables": 82,
+  "linear_rows": 170
+}

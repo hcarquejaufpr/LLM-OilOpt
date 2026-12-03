@@ -1,0 +1,44 @@
+{
+  "schema": "p2-public-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "objective": "maximize FOPT",
+  "epsilon_parameter": "FWIT <= epsilon_FWIT",
+  "requested_rate_domains": "public fixed value and intervals; sum(q)<=636",
+  "realized_rate_definition": "r_i=q_i-clip(d_i,0,q_i); clipping represented by exact binary graph",
+  "pwl_graphs": {
+    "own2_INJECT3": {
+      "segments": 9,
+      "method": "one active segment with fractional position"
+    },
+    "Q2": {
+      "segments": 22,
+      "method": "one active segment with fractional position"
+    },
+    "Z2": {
+      "segments": 24,
+      "method": "one active segment with fractional position"
+    }
+  },
+  "experimental_extension": {
+    "wells": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "regime_threshold": 90,
+    "max_high_regimes": 2,
+    "group_requested_capacity": 300,
+    "both_regimes_at_threshold": true
+  },
+  "auxiliary_bounds_use": "Big-M derivation and upper clip redundancy proof only; not independent constraints",
+  "external_WBHP_constraint": false,
+  "model_size": {
+    "variables": 150,
+    "binary_variables": 63,
+    "linear_rows": 105
+  },
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "interface": "python3 solve.py --epsilon VALUE --output FILE"
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "input": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "formulation": "formulacao.md",
+  "model": "model.json",
+  "environment": {
+    "python": "3.14.4",
+    "scipy": "1.18.1",
+    "solver": "HiGHS through scipy.optimize.milp"
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observation": "python3: can't open file '/work/solve.py': [Errno 2] No such file or directory",
+      "phase": "before implementation"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "phase": "after implementation",
+      "candidate_count": 5
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "requirement": "Public domains and all capacity/epsilon/experimental constraints, with no WBHP or auxiliary bounds as added constraints",
+      "implementation": [
+        "solve.py:build q/domain and capacity rows",
+        "solve.py:build experimental_extension rows",
+        "solve.py:build FWIT epsilon row"
+      ],
+      "verification": [
+        "B/public_tdd.py:check domains, capacity, FWIT, regimes, group and cardinality",
+        "formulacao.md:Conjuntos, dados e vari\u00e1veis; Extens\u00e3o experimental"
+      ]
+    },
+    "R02": {
+      "requirement": "Public deficits, exact clipping, exact PWL, FOPT and FWIT",
+      "implementation": [
+        "solve.py:Model.pwl",
+        "solve.py:build layer1 deficit and clip rows",
+        "solve.py:build R, Z, FOPT and FWIT rows"
+      ],
+      "verification": [
+        "B/public_tdd.py:check independent interpolation, realized rates, R, FOPT, FWIT",
+        "formulacao.md:Interpola\u00e7\u00e3o linear por partes; D\u00e9ficits e clipping"
+      ]
+    },
+    "R03": {
+      "requirement": "Parameterized maximum of FOPT and output contract",
+      "implementation": [
+        "solve.py:main argparse and JSON output",
+        "solve.py:Model.solve objective and gap"
+      ],
+      "verification": [
+        "B/public_tdd.py:five epsilon candidates and required output fields",
+        "evidence.json:candidate_results"
+      ]
+    },
+    "R04": {
+      "requirement": "Mathematical formulation and test trace",
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "verification": [
+        "evidence.json:tdd red and green outcomes",
+        "evidence.json:requirement_trace"
+      ]
+    }
+  },
+  "candidate_results": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "solver_gap": 4.327873614391934e-10,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    }
+  ],
+  "additional_case": {
+    "epsilon_FWIT": 0,
+    "status": "infeasible",
+    "exit_code": 0,
+    "output_contract": "required keys present with null solution fields"
+  }
+}

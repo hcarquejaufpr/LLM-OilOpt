@@ -1,0 +1,43 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observation": "Test subprocess could not open solve.py: [Errno 2] No such file or directory."
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "observation": "PUBLIC_BEHAVIOR_PASS",
+      "policies_checked": ["P1", "P2", "P3", "P4", "P5"]
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build requested q bounds and capacity row", "solve.py:build experimental regime and group rows", "solve.py:build FWIT epsilon row"],
+      "test": "B/public_tdd.py checks requested domains, capacity, FWIT cap, regime implications, cardinality and group capacity for all five candidates"
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl adjacent-segment disjunction", "solve.py:build layer1 deficit equalities and exact clipping branches", "solve.py:build R, Z, FOPT and FWIT equalities"],
+      "test": "B/public_tdd.py recomputes all public PWL functions, deficits, clipping, R, FOPT and FWIT at each reported point"
+    },
+    "R03": {
+      "implementation": ["solve.py:main --epsilon and --output arguments", "solve.py:build parameterized FWIT cap", "solve.py:main required JSON fields and regimes"],
+      "test": "B/public_tdd.py invokes the CLI for each of five epsilon candidates and checks the output contract"
+    },
+    "R04": {
+      "implementation": ["formulacao.md formulation and equivalence proof", "model.json machine-readable implementation summary", "evidence.json requirement trace and red/green outcomes"],
+      "test": "The red and green command outcomes are recorded above"
+    }
+  },
+  "policy_results": [
+    {"policy": "P1", "status": "optimal", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "status": "optimal", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 1.1838488192930183e-16},
+    {"policy": "P3", "status": "optimal", "FOPT": 501279.468554, "FWIT": 1943993.810755, "solver_gap": 2.3223636540049193e-16},
+    {"policy": "P4", "status": "optimal", "FOPT": 508845.380587, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "status": "optimal", "FOPT": 510307.961974, "FWIT": 2242453.546969, "solver_gap": 0.0}
+  ],
+  "scope": "Public mathematical MILP only; no network, private data, OPM or WBHP constraint used."
+}

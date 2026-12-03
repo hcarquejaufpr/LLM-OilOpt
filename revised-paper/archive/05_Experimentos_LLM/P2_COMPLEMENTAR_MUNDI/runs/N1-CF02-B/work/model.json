@@ -1,0 +1,95 @@
+{
+  "schema": "p2-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "parameter": "epsilon_FWIT",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": {
+    "sense": "maximize",
+    "expression": "layer2.FOPT evaluated with r_i and PWL_Z2(Z)"
+  },
+  "variables": {
+    "q": "requested flow",
+    "r": "realized flow",
+    "Q": "(sum(q)-600)/20",
+    "R": "sum(r)",
+    "Z": "(R-600)/20",
+    "d": "layer1 deficit for nonzero models",
+    "c": "clip(d,0,q)",
+    "h": "positive-deficit binary",
+    "b": "PWL segment binary",
+    "t": "PWL segment fraction",
+    "p": "PWL ordinate"
+  },
+  "constraints": [
+    "q_1=79.5 and q_i in public domains",
+    "sum(q)<=636",
+    "Q=(sum(q)-600)/20",
+    "own_3=(q_3-80)/20",
+    "each PWL uses one chosen segment, 0<=t_j<=b_j, and exact x/y interpolation equations",
+    "d_i equals public layer1 affine and PWL expression",
+    "c_i=max(d_i,0) via exact Big-M disjunction; r_i=q_i-c_i",
+    "R=sum(r); Z=(R-600)/20",
+    "FWIT<=epsilon_FWIT"
+  ],
+  "pwl": {
+    "own2_INJECT3": {
+      "segment_count": 9,
+      "source_key": "pwl_functions.own2_INJECT3",
+      "encoding": "binary segment plus bounded fraction"
+    },
+    "Q2": {
+      "segment_count": 22,
+      "source_key": "pwl_functions.Q2",
+      "encoding": "binary segment plus bounded fraction"
+    },
+    "Z2": {
+      "segment_count": 24,
+      "source_key": "pwl_functions.Z2",
+      "encoding": "binary segment plus bounded fraction"
+    }
+  },
+  "clip": {
+    "INJECT1": {
+      "deficit_lower_auxiliary": -4.158623732287,
+      "deficit_upper_auxiliary": 2.243320064458,
+      "M_negative": 4.158623832287001,
+      "M_positive": 2.243320164458,
+      "minimum_q": 79.5
+    },
+    "INJECT3": {
+      "deficit_lower_auxiliary": -0.22799949676,
+      "deficit_upper_auxiliary": 3.841545285355,
+      "M_negative": 0.22799959676,
+      "M_positive": 3.841545385355,
+      "minimum_q": 59.5
+    },
+    "INJECT6": {
+      "deficit_lower_auxiliary": -2.587521417103,
+      "deficit_upper_auxiliary": 5.58293273824,
+      "M_negative": 2.5875215171029997,
+      "M_positive": 5.5829328382400005,
+      "minimum_q": 59.5
+    },
+    "INJECT7": {
+      "deficit_lower_auxiliary": -0.780976337499,
+      "deficit_upper_auxiliary": 5.144797301615,
+      "M_negative": 0.7809764374989999,
+      "M_positive": 5.144797401615,
+      "minimum_q": 59.5
+    },
+    "INJECT8": {
+      "deficit_lower_auxiliary": -2.220448070776,
+      "deficit_upper_auxiliary": 5.889184739362,
+      "M_negative": 2.2204481707759998,
+      "M_positive": 5.8891848393620005,
+      "minimum_q": 59.5
+    }
+  },
+  "auxiliary_bounds_policy": "deficit_bounds only derive Big-M; realized_bounds only validate coverage; neither is imposed as a variable bound",
+  "excluded": "WBHP is external validation only",
+  "inventory": {
+    "variables": 148,
+    "binary_variables": 60,
+    "linear_rows": 98
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "p2-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_schema": "p2-public-problem-v3-semantic-closed",
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "variables": {
+    "q_i": "continuous, fixed or original public domain",
+    "r_i": "continuous, defined by realized-rate equations",
+    "Q_Z_R_FOPT_FWIT": "continuous, defined by public affine equations and PWL outputs",
+    "deficit_i": "continuous, public layer-1 equations; no explicit deficit_bounds constraints",
+    "clip_i": "continuous nonnegative for wells with nonempty deficit model",
+    "positive_deficit_i": "binary for exact clipping",
+    "segment_k": "binary, exactly one per PWL table",
+    "fraction_k": "continuous between zero and its segment binary",
+    "regime_i": "binary for INJECT6, INJECT7, INJECT8"
+  },
+  "constraints": [
+    "q_1=79.5 and q_2..q_8 in their public domains",
+    "sum(q_i)<=636",
+    "Q=(sum(q_i)-600)/20",
+    "deficit_i=public layer1 expression with exact PWL tables",
+    "clip_i=max(0,deficit_i)=clip(deficit_i,0,q_i), proven by valid U_i<min(q_i)",
+    "r_i=q_i-clip_i",
+    "R=sum(r_i); Z=(R-600)/20",
+    "FOPT and FWIT equal the public layer2 expressions",
+    "FWIT<=epsilon_FWIT",
+    "for i in {6,7,8}: q_i<=90+(u_i-90)y_i and q_i>=l_i+(90-l_i)y_i",
+    "q_6+q_7+q_8<=300; y_6+y_7+y_8<=2"
+  ],
+  "pwl_graph": "sum(s_k)=1; 0<=t_k<=s_k; x=sum(x_k*s_k+(x_{k+1}-x_k)*t_k); v=sum(v_k*s_k+(v_{k+1}-v_k)*t_k)",
+  "clip_graph": "c>=0; c>=d; c<=d-L*(1-b); c<=U*b, with b binary and valid public L,U used only for Big-M",
+  "excluded": ["WBHP constraint", "quadratic substitution", "extra deficit or realized bounds", "private references", "OPM"]
+}

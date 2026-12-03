@@ -1,0 +1,4194 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "epsilon_parameter": {
+    "name": "epsilon_FWIT",
+    "constraint_index": 110,
+    "field": "upper_bound"
+  },
+  "sense": "minimize",
+  "variables": [
+    {
+      "index": 0,
+      "name": "q.INJECT1",
+      "lower_bound": 79.5,
+      "upper_bound": 79.5,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 1,
+      "name": "q.INJECT2",
+      "lower_bound": 34.5,
+      "upper_bound": 79.5,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 2,
+      "name": "q.INJECT3",
+      "lower_bound": 59.5,
+      "upper_bound": 140.25,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 3,
+      "name": "q.INJECT4",
+      "lower_bound": 34.5,
+      "upper_bound": 79.5,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 4,
+      "name": "q.INJECT5",
+      "lower_bound": 34.5,
+      "upper_bound": 79.5,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 5,
+      "name": "q.INJECT6",
+      "lower_bound": 59.5,
+      "upper_bound": 118.35,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 6,
+      "name": "q.INJECT7",
+      "lower_bound": 59.5,
+      "upper_bound": 147,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 7,
+      "name": "q.INJECT8",
+      "lower_bound": 59.5,
+      "upper_bound": 112.5,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 8,
+      "name": "Q",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 9,
+      "name": "own.INJECT3",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 10,
+      "name": "own2_INJECT3.lambda.0",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 11,
+      "name": "own2_INJECT3.lambda.1",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 12,
+      "name": "own2_INJECT3.lambda.2",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 13,
+      "name": "own2_INJECT3.lambda.3",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 14,
+      "name": "own2_INJECT3.lambda.4",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 15,
+      "name": "own2_INJECT3.lambda.5",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 16,
+      "name": "own2_INJECT3.lambda.6",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 17,
+      "name": "own2_INJECT3.lambda.7",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 18,
+      "name": "own2_INJECT3.lambda.8",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 19,
+      "name": "own2_INJECT3.lambda.9",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 20,
+      "name": "own2_INJECT3.segment.0",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 21,
+      "name": "own2_INJECT3.segment.1",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 22,
+      "name": "own2_INJECT3.segment.2",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 23,
+      "name": "own2_INJECT3.segment.3",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 24,
+      "name": "own2_INJECT3.segment.4",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 25,
+      "name": "own2_INJECT3.segment.5",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 26,
+      "name": "own2_INJECT3.segment.6",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 27,
+      "name": "own2_INJECT3.segment.7",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 28,
+      "name": "own2_INJECT3.segment.8",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 29,
+      "name": "own2_INJECT3.value",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 30,
+      "name": "Q2.lambda.0",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 31,
+      "name": "Q2.lambda.1",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 32,
+      "name": "Q2.lambda.2",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 33,
+      "name": "Q2.lambda.3",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 34,
+      "name": "Q2.lambda.4",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 35,
+      "name": "Q2.lambda.5",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 36,
+      "name": "Q2.lambda.6",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 37,
+      "name": "Q2.lambda.7",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 38,
+      "name": "Q2.lambda.8",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 39,
+      "name": "Q2.lambda.9",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 40,
+      "name": "Q2.lambda.10",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 41,
+      "name": "Q2.lambda.11",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 42,
+      "name": "Q2.lambda.12",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 43,
+      "name": "Q2.lambda.13",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 44,
+      "name": "Q2.lambda.14",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 45,
+      "name": "Q2.lambda.15",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 46,
+      "name": "Q2.lambda.16",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 47,
+      "name": "Q2.lambda.17",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 48,
+      "name": "Q2.lambda.18",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 49,
+      "name": "Q2.lambda.19",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 50,
+      "name": "Q2.lambda.20",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 51,
+      "name": "Q2.lambda.21",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 52,
+      "name": "Q2.lambda.22",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 53,
+      "name": "Q2.segment.0",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 54,
+      "name": "Q2.segment.1",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 55,
+      "name": "Q2.segment.2",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 56,
+      "name": "Q2.segment.3",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 57,
+      "name": "Q2.segment.4",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 58,
+      "name": "Q2.segment.5",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 59,
+      "name": "Q2.segment.6",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 60,
+      "name": "Q2.segment.7",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 61,
+      "name": "Q2.segment.8",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 62,
+      "name": "Q2.segment.9",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 63,
+      "name": "Q2.segment.10",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 64,
+      "name": "Q2.segment.11",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 65,
+      "name": "Q2.segment.12",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 66,
+      "name": "Q2.segment.13",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 67,
+      "name": "Q2.segment.14",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 68,
+      "name": "Q2.segment.15",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 69,
+      "name": "Q2.segment.16",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 70,
+      "name": "Q2.segment.17",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 71,
+      "name": "Q2.segment.18",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 72,
+      "name": "Q2.segment.19",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 73,
+      "name": "Q2.segment.20",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 74,
+      "name": "Q2.segment.21",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 75,
+      "name": "Q2.value",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 76,
+      "name": "deficit.INJECT1",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 77,
+      "name": "r.INJECT1",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 78,
+      "name": "clip.INJECT1",
+      "lower_bound": 0,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 79,
+      "name": "positive_deficit.INJECT1",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 80,
+      "name": "deficit.INJECT2",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 81,
+      "name": "r.INJECT2",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 82,
+      "name": "deficit.INJECT3",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 83,
+      "name": "r.INJECT3",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 84,
+      "name": "clip.INJECT3",
+      "lower_bound": 0,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 85,
+      "name": "positive_deficit.INJECT3",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 86,
+      "name": "deficit.INJECT4",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 87,
+      "name": "r.INJECT4",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 88,
+      "name": "deficit.INJECT5",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 89,
+      "name": "r.INJECT5",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 90,
+      "name": "deficit.INJECT6",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 91,
+      "name": "own.INJECT6",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 92,
+      "name": "r.INJECT6",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 93,
+      "name": "clip.INJECT6",
+      "lower_bound": 0,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 94,
+      "name": "positive_deficit.INJECT6",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 95,
+      "name": "deficit.INJECT7",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 96,
+      "name": "own.INJECT7",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 97,
+      "name": "r.INJECT7",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 98,
+      "name": "clip.INJECT7",
+      "lower_bound": 0,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 99,
+      "name": "positive_deficit.INJECT7",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 100,
+      "name": "deficit.INJECT8",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 101,
+      "name": "own.INJECT8",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 102,
+      "name": "r.INJECT8",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 103,
+      "name": "clip.INJECT8",
+      "lower_bound": 0,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 104,
+      "name": "positive_deficit.INJECT8",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 105,
+      "name": "Z",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 106,
+      "name": "Z2.lambda.0",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 107,
+      "name": "Z2.lambda.1",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 108,
+      "name": "Z2.lambda.2",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 109,
+      "name": "Z2.lambda.3",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 110,
+      "name": "Z2.lambda.4",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 111,
+      "name": "Z2.lambda.5",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 112,
+      "name": "Z2.lambda.6",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 113,
+      "name": "Z2.lambda.7",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 114,
+      "name": "Z2.lambda.8",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 115,
+      "name": "Z2.lambda.9",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 116,
+      "name": "Z2.lambda.10",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 117,
+      "name": "Z2.lambda.11",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 118,
+      "name": "Z2.lambda.12",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 119,
+      "name": "Z2.lambda.13",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 120,
+      "name": "Z2.lambda.14",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 121,
+      "name": "Z2.lambda.15",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 122,
+      "name": "Z2.lambda.16",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 123,
+      "name": "Z2.lambda.17",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 124,
+      "name": "Z2.lambda.18",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 125,
+      "name": "Z2.lambda.19",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 126,
+      "name": "Z2.lambda.20",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 127,
+      "name": "Z2.lambda.21",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 128,
+      "name": "Z2.lambda.22",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 129,
+      "name": "Z2.lambda.23",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 130,
+      "name": "Z2.lambda.24",
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 131,
+      "name": "Z2.segment.0",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 132,
+      "name": "Z2.segment.1",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 133,
+      "name": "Z2.segment.2",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 134,
+      "name": "Z2.segment.3",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 135,
+      "name": "Z2.segment.4",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 136,
+      "name": "Z2.segment.5",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 137,
+      "name": "Z2.segment.6",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 138,
+      "name": "Z2.segment.7",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 139,
+      "name": "Z2.segment.8",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 140,
+      "name": "Z2.segment.9",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 141,
+      "name": "Z2.segment.10",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 142,
+      "name": "Z2.segment.11",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 143,
+      "name": "Z2.segment.12",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 144,
+      "name": "Z2.segment.13",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 145,
+      "name": "Z2.segment.14",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 146,
+      "name": "Z2.segment.15",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 147,
+      "name": "Z2.segment.16",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 148,
+      "name": "Z2.segment.17",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 149,
+      "name": "Z2.segment.18",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 150,
+      "name": "Z2.segment.19",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 151,
+      "name": "Z2.segment.20",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 152,
+      "name": "Z2.segment.21",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 153,
+      "name": "Z2.segment.22",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 154,
+      "name": "Z2.segment.23",
+      "lower_bound": 0.0,
+      "upper_bound": 1.0,
+      "type": "binary",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 155,
+      "name": "Z2.value",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    },
+    {
+      "index": 156,
+      "name": "FOPT",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": -1.0
+    },
+    {
+      "index": 157,
+      "name": "FWIT",
+      "lower_bound": null,
+      "upper_bound": null,
+      "type": "continuous",
+      "objective_coefficient": 0.0
+    }
+  ],
+  "constraints": [
+    {
+      "index": 0,
+      "terms": [
+        [
+          0,
+          1.0
+        ],
+        [
+          1,
+          1.0
+        ],
+        [
+          2,
+          1.0
+        ],
+        [
+          3,
+          1.0
+        ],
+        [
+          4,
+          1.0
+        ],
+        [
+          5,
+          1.0
+        ],
+        [
+          6,
+          1.0
+        ],
+        [
+          7,
+          1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 636
+    },
+    {
+      "index": 1,
+      "terms": [
+        [
+          0,
+          -1.0
+        ],
+        [
+          1,
+          -1.0
+        ],
+        [
+          2,
+          -1.0
+        ],
+        [
+          3,
+          -1.0
+        ],
+        [
+          4,
+          -1.0
+        ],
+        [
+          5,
+          -1.0
+        ],
+        [
+          6,
+          -1.0
+        ],
+        [
+          7,
+          -1.0
+        ],
+        [
+          8,
+          20.0
+        ]
+      ],
+      "lower_bound": -600,
+      "upper_bound": -600
+    },
+    {
+      "index": 2,
+      "terms": [
+        [
+          2,
+          -1.0
+        ],
+        [
+          9,
+          20.0
+        ]
+      ],
+      "lower_bound": -80,
+      "upper_bound": -80
+    },
+    {
+      "index": 3,
+      "terms": [
+        [
+          10,
+          1.0
+        ],
+        [
+          11,
+          1.0
+        ],
+        [
+          12,
+          1.0
+        ],
+        [
+          13,
+          1.0
+        ],
+        [
+          14,
+          1.0
+        ],
+        [
+          15,
+          1.0
+        ],
+        [
+          16,
+          1.0
+        ],
+        [
+          17,
+          1.0
+        ],
+        [
+          18,
+          1.0
+        ],
+        [
+          19,
+          1.0
+        ]
+      ],
+      "lower_bound": 1,
+      "upper_bound": 1
+    },
+    {
+      "index": 4,
+      "terms": [
+        [
+          20,
+          1.0
+        ],
+        [
+          21,
+          1.0
+        ],
+        [
+          22,
+          1.0
+        ],
+        [
+          23,
+          1.0
+        ],
+        [
+          24,
+          1.0
+        ],
+        [
+          25,
+          1.0
+        ],
+        [
+          26,
+          1.0
+        ],
+        [
+          27,
+          1.0
+        ],
+        [
+          28,
+          1.0
+        ]
+      ],
+      "lower_bound": 1,
+      "upper_bound": 1
+    },
+    {
+      "index": 5,
+      "terms": [
+        [
+          9,
+          1.0
+        ],
+        [
+          10,
+          1.025
+        ],
+        [
+          11,
+          0.5763888888888999
+        ],
+        [
+          12,
+          0.1277777777777999
+        ],
+        [
+          13,
+          -0.3208333333333499
+        ],
+        [
+          14,
+          -0.7694444444444499
+        ],
+        [
+          15,
+          -1.2180555555555501
+        ],
+        [
+          16,
+          -1.66666666666665
+        ],
+        [
+          17,
+          -2.1152777777778
+        ],
+        [
+          18,
+          -2.5638888888888998
+        ],
+        [
+          19,
+          -3.0125
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 6,
+      "terms": [
+        [
+          10,
+          -1.050625
+        ],
+        [
+          11,
+          -0.332224151235
+        ],
+        [
+          12,
+          -0.016327160494
+        ],
+        [
+          13,
+          -0.102934027778
+        ],
+        [
+          14,
+          -0.592044753086
+        ],
+        [
+          15,
+          -1.48365933642
+        ],
+        [
+          16,
+          -2.777777777778
+        ],
+        [
+          17,
+          -4.474400077161
+        ],
+        [
+          18,
+          -6.573526234568
+        ],
+        [
+          19,
+          -9.07515625
+        ],
+        [
+          29,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 7,
+      "terms": [
+        [
+          10,
+          1.0
+        ],
+        [
+          20,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 8,
+      "terms": [
+        [
+          11,
+          1.0
+        ],
+        [
+          20,
+          -1.0
+        ],
+        [
+          21,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 9,
+      "terms": [
+        [
+          12,
+          1.0
+        ],
+        [
+          21,
+          -1.0
+        ],
+        [
+          22,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 10,
+      "terms": [
+        [
+          13,
+          1.0
+        ],
+        [
+          22,
+          -1.0
+        ],
+        [
+          23,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 11,
+      "terms": [
+        [
+          14,
+          1.0
+        ],
+        [
+          23,
+          -1.0
+        ],
+        [
+          24,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 12,
+      "terms": [
+        [
+          15,
+          1.0
+        ],
+        [
+          24,
+          -1.0
+        ],
+        [
+          25,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 13,
+      "terms": [
+        [
+          16,
+          1.0
+        ],
+        [
+          25,
+          -1.0
+        ],
+        [
+          26,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 14,
+      "terms": [
+        [
+          17,
+          1.0
+        ],
+        [
+          26,
+          -1.0
+        ],
+        [
+          27,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 15,
+      "terms": [
+        [
+          18,
+          1.0
+        ],
+        [
+          27,
+          -1.0
+        ],
+        [
+          28,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 16,
+      "terms": [
+        [
+          19,
+          1.0
+        ],
+        [
+          28,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 17,
+      "terms": [
+        [
+          30,
+          1.0
+        ],
+        [
+          31,
+          1.0
+        ],
+        [
+          32,
+          1.0
+        ],
+        [
+          33,
+          1.0
+        ],
+        [
+          34,
+          1.0
+        ],
+        [
+          35,
+          1.0
+        ],
+        [
+          36,
+          1.0
+        ],
+        [
+          37,
+          1.0
+        ],
+        [
+          38,
+          1.0
+        ],
+        [
+          39,
+          1.0
+        ],
+        [
+          40,
+          1.0
+        ],
+        [
+          41,
+          1.0
+        ],
+        [
+          42,
+          1.0
+        ],
+        [
+          43,
+          1.0
+        ],
+        [
+          44,
+          1.0
+        ],
+        [
+          45,
+          1.0
+        ],
+        [
+          46,
+          1.0
+        ],
+        [
+          47,
+          1.0
+        ],
+        [
+          48,
+          1.0
+        ],
+        [
+          49,
+          1.0
+        ],
+        [
+          50,
+          1.0
+        ],
+        [
+          51,
+          1.0
+        ],
+        [
+          52,
+          1.0
+        ]
+      ],
+      "lower_bound": 1,
+      "upper_bound": 1
+    },
+    {
+      "index": 18,
+      "terms": [
+        [
+          53,
+          1.0
+        ],
+        [
+          54,
+          1.0
+        ],
+        [
+          55,
+          1.0
+        ],
+        [
+          56,
+          1.0
+        ],
+        [
+          57,
+          1.0
+        ],
+        [
+          58,
+          1.0
+        ],
+        [
+          59,
+          1.0
+        ],
+        [
+          60,
+          1.0
+        ],
+        [
+          61,
+          1.0
+        ],
+        [
+          62,
+          1.0
+        ],
+        [
+          63,
+          1.0
+        ],
+        [
+          64,
+          1.0
+        ],
+        [
+          65,
+          1.0
+        ],
+        [
+          66,
+          1.0
+        ],
+        [
+          67,
+          1.0
+        ],
+        [
+          68,
+          1.0
+        ],
+        [
+          69,
+          1.0
+        ],
+        [
+          70,
+          1.0
+        ],
+        [
+          71,
+          1.0
+        ],
+        [
+          72,
+          1.0
+        ],
+        [
+          73,
+          1.0
+        ],
+        [
+          74,
+          1.0
+        ]
+      ],
+      "lower_bound": 1,
+      "upper_bound": 1
+    },
+    {
+      "index": 19,
+      "terms": [
+        [
+          8,
+          1.0
+        ],
+        [
+          30,
+          8.95
+        ],
+        [
+          31,
+          8.461363636364
+        ],
+        [
+          32,
+          7.972727272727
+        ],
+        [
+          33,
+          7.484090909091
+        ],
+        [
+          34,
+          6.995454545455
+        ],
+        [
+          35,
+          6.506818181818
+        ],
+        [
+          36,
+          6.018181818182
+        ],
+        [
+          37,
+          5.529545454545
+        ],
+        [
+          38,
+          5.040909090909
+        ],
+        [
+          39,
+          4.552272727273
+        ],
+        [
+          40,
+          4.063636363636
+        ],
+        [
+          41,
+          3.575
+        ],
+        [
+          42,
+          3.086363636364
+        ],
+        [
+          43,
+          2.597727272727
+        ],
+        [
+          44,
+          2.109090909091
+        ],
+        [
+          45,
+          1.620454545455
+        ],
+        [
+          46,
+          1.131818181818
+        ],
+        [
+          47,
+          0.643181818182
+        ],
+        [
+          48,
+          0.154545454545
+        ],
+        [
+          49,
+          -0.334090909091
+        ],
+        [
+          50,
+          -0.822727272727
+        ],
+        [
+          51,
+          -1.311363636364
+        ],
+        [
+          52,
+          -1.8
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 20,
+      "terms": [
+        [
+          30,
+          -80.1025
+        ],
+        [
+          31,
+          -71.594674586783
+        ],
+        [
+          32,
+          -63.564380165285
+        ],
+        [
+          33,
+          -56.011616735539
+        ],
+        [
+          34,
+          -48.936384297527
+        ],
+        [
+          35,
+          -42.338682851237
+        ],
+        [
+          36,
+          -36.218512396696
+        ],
+        [
+          37,
+          -30.575872933879
+        ],
+        [
+          38,
+          -25.410764462809
+        ],
+        [
+          39,
+          -20.723186983474
+        ],
+        [
+          40,
+          -16.513140495865
+        ],
+        [
+          41,
+          -12.780625
+        ],
+        [
+          42,
+          -9.52564049587
+        ],
+        [
+          43,
+          -6.74818698347
+        ],
+        [
+          44,
+          -4.44826446281
+        ],
+        [
+          45,
+          -2.625872933886
+        ],
+        [
+          46,
+          -1.281012396694
+        ],
+        [
+          47,
+          -0.41368285124
+        ],
+        [
+          48,
+          -0.023884297521
+        ],
+        [
+          49,
+          -0.111616735537
+        ],
+        [
+          50,
+          -0.676880165289
+        ],
+        [
+          51,
+          -1.719674586778
+        ],
+        [
+          52,
+          -3.24
+        ],
+        [
+          75,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 21,
+      "terms": [
+        [
+          30,
+          1.0
+        ],
+        [
+          53,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 22,
+      "terms": [
+        [
+          31,
+          1.0
+        ],
+        [
+          53,
+          -1.0
+        ],
+        [
+          54,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 23,
+      "terms": [
+        [
+          32,
+          1.0
+        ],
+        [
+          54,
+          -1.0
+        ],
+        [
+          55,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 24,
+      "terms": [
+        [
+          33,
+          1.0
+        ],
+        [
+          55,
+          -1.0
+        ],
+        [
+          56,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 25,
+      "terms": [
+        [
+          34,
+          1.0
+        ],
+        [
+          56,
+          -1.0
+        ],
+        [
+          57,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 26,
+      "terms": [
+        [
+          35,
+          1.0
+        ],
+        [
+          57,
+          -1.0
+        ],
+        [
+          58,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 27,
+      "terms": [
+        [
+          36,
+          1.0
+        ],
+        [
+          58,
+          -1.0
+        ],
+        [
+          59,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 28,
+      "terms": [
+        [
+          37,
+          1.0
+        ],
+        [
+          59,
+          -1.0
+        ],
+        [
+          60,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 29,
+      "terms": [
+        [
+          38,
+          1.0
+        ],
+        [
+          60,
+          -1.0
+        ],
+        [
+          61,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 30,
+      "terms": [
+        [
+          39,
+          1.0
+        ],
+        [
+          61,
+          -1.0
+        ],
+        [
+          62,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 31,
+      "terms": [
+        [
+          40,
+          1.0
+        ],
+        [
+          62,
+          -1.0
+        ],
+        [
+          63,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 32,
+      "terms": [
+        [
+          41,
+          1.0
+        ],
+        [
+          63,
+          -1.0
+        ],
+        [
+          64,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 33,
+      "terms": [
+        [
+          42,
+          1.0
+        ],
+        [
+          64,
+          -1.0
+        ],
+        [
+          65,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 34,
+      "terms": [
+        [
+          43,
+          1.0
+        ],
+        [
+          65,
+          -1.0
+        ],
+        [
+          66,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 35,
+      "terms": [
+        [
+          44,
+          1.0
+        ],
+        [
+          66,
+          -1.0
+        ],
+        [
+          67,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 36,
+      "terms": [
+        [
+          45,
+          1.0
+        ],
+        [
+          67,
+          -1.0
+        ],
+        [
+          68,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 37,
+      "terms": [
+        [
+          46,
+          1.0
+        ],
+        [
+          68,
+          -1.0
+        ],
+        [
+          69,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 38,
+      "terms": [
+        [
+          47,
+          1.0
+        ],
+        [
+          69,
+          -1.0
+        ],
+        [
+          70,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 39,
+      "terms": [
+        [
+          48,
+          1.0
+        ],
+        [
+          70,
+          -1.0
+        ],
+        [
+          71,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 40,
+      "terms": [
+        [
+          49,
+          1.0
+        ],
+        [
+          71,
+          -1.0
+        ],
+        [
+          72,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 41,
+      "terms": [
+        [
+          50,
+          1.0
+        ],
+        [
+          72,
+          -1.0
+        ],
+        [
+          73,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 42,
+      "terms": [
+        [
+          51,
+          1.0
+        ],
+        [
+          73,
+          -1.0
+        ],
+        [
+          74,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 43,
+      "terms": [
+        [
+          52,
+          1.0
+        ],
+        [
+          74,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 44,
+      "terms": [
+        [
+          8,
+          -0.595529655325077
+        ],
+        [
+          76,
+          1.0
+        ]
+      ],
+      "lower_bound": 1.1713666838726333,
+      "upper_bound": 1.1713666838726333
+    },
+    {
+      "index": 45,
+      "terms": [
+        [
+          0,
+          -1.0
+        ],
+        [
+          77,
+          1.0
+        ],
+        [
+          78,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 46,
+      "terms": [
+        [
+          76,
+          -1.0
+        ],
+        [
+          78,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": null
+    },
+    {
+      "index": 47,
+      "terms": [
+        [
+          78,
+          1.0
+        ],
+        [
+          79,
+          -2.243320164458
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 48,
+      "terms": [
+        [
+          76,
+          -1.0
+        ],
+        [
+          78,
+          1.0
+        ],
+        [
+          79,
+          4.158623832287001
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 4.158623832287001
+    },
+    {
+      "index": 49,
+      "terms": [
+        [
+          80,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 50,
+      "terms": [
+        [
+          1,
+          -1.0
+        ],
+        [
+          81,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 51,
+      "terms": [
+        [
+          8,
+          0.006664634656562543
+        ],
+        [
+          9,
+          -0.19911165548663023
+        ],
+        [
+          29,
+          -0.17884392421295806
+        ],
+        [
+          75,
+          -0.019654062343378798
+        ],
+        [
+          82,
+          1.0
+        ]
+      ],
+      "lower_bound": -0.015303143431095477,
+      "upper_bound": -0.015303143431095477
+    },
+    {
+      "index": 52,
+      "terms": [
+        [
+          2,
+          -1.0
+        ],
+        [
+          83,
+          1.0
+        ],
+        [
+          84,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 53,
+      "terms": [
+        [
+          82,
+          -1.0
+        ],
+        [
+          84,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": null
+    },
+    {
+      "index": 54,
+      "terms": [
+        [
+          84,
+          1.0
+        ],
+        [
+          85,
+          -3.841545385355
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 55,
+      "terms": [
+        [
+          82,
+          -1.0
+        ],
+        [
+          84,
+          1.0
+        ],
+        [
+          85,
+          0.22799959676
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0.22799959676
+    },
+    {
+      "index": 56,
+      "terms": [
+        [
+          86,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 57,
+      "terms": [
+        [
+          3,
+          -1.0
+        ],
+        [
+          87,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 58,
+      "terms": [
+        [
+          88,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 59,
+      "terms": [
+        [
+          4,
+          -1.0
+        ],
+        [
+          89,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 60,
+      "terms": [
+        [
+          5,
+          -1.0
+        ],
+        [
+          91,
+          20.0
+        ]
+      ],
+      "lower_bound": -80,
+      "upper_bound": -80
+    },
+    {
+      "index": 61,
+      "terms": [
+        [
+          8,
+          -0.1880912450856571
+        ],
+        [
+          90,
+          1.0
+        ],
+        [
+          91,
+          -2.0895406180704765
+        ]
+      ],
+      "lower_bound": 1.237674360935837,
+      "upper_bound": 1.237674360935837
+    },
+    {
+      "index": 62,
+      "terms": [
+        [
+          5,
+          -1.0
+        ],
+        [
+          92,
+          1.0
+        ],
+        [
+          93,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 63,
+      "terms": [
+        [
+          90,
+          -1.0
+        ],
+        [
+          93,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": null
+    },
+    {
+      "index": 64,
+      "terms": [
+        [
+          93,
+          1.0
+        ],
+        [
+          94,
+          -5.5829328382400005
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 65,
+      "terms": [
+        [
+          90,
+          -1.0
+        ],
+        [
+          93,
+          1.0
+        ],
+        [
+          94,
+          2.5875215171029997
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 2.5875215171029997
+    },
+    {
+      "index": 66,
+      "terms": [
+        [
+          6,
+          -1.0
+        ],
+        [
+          96,
+          20.0
+        ]
+      ],
+      "lower_bound": -80,
+      "upper_bound": -80
+    },
+    {
+      "index": 67,
+      "terms": [
+        [
+          8,
+          0.012674986258828236
+        ],
+        [
+          95,
+          1.0
+        ],
+        [
+          96,
+          -1.3233182936757202
+        ]
+      ],
+      "lower_bound": 0.5982398897849602,
+      "upper_bound": 0.5982398897849602
+    },
+    {
+      "index": 68,
+      "terms": [
+        [
+          6,
+          -1.0
+        ],
+        [
+          97,
+          1.0
+        ],
+        [
+          98,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 69,
+      "terms": [
+        [
+          95,
+          -1.0
+        ],
+        [
+          98,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": null
+    },
+    {
+      "index": 70,
+      "terms": [
+        [
+          98,
+          1.0
+        ],
+        [
+          99,
+          -5.144797401615
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 71,
+      "terms": [
+        [
+          95,
+          -1.0
+        ],
+        [
+          98,
+          1.0
+        ],
+        [
+          99,
+          0.7809764374989999
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0.7809764374989999
+    },
+    {
+      "index": 72,
+      "terms": [
+        [
+          7,
+          -1.0
+        ],
+        [
+          101,
+          20.0
+        ]
+      ],
+      "lower_bound": -80,
+      "upper_bound": -80
+    },
+    {
+      "index": 73,
+      "terms": [
+        [
+          8,
+          -0.15031172964269102
+        ],
+        [
+          100,
+          1.0
+        ],
+        [
+          101,
+          -2.450483665840999
+        ]
+      ],
+      "lower_bound": 1.6365876680135958,
+      "upper_bound": 1.6365876680135958
+    },
+    {
+      "index": 74,
+      "terms": [
+        [
+          7,
+          -1.0
+        ],
+        [
+          102,
+          1.0
+        ],
+        [
+          103,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 75,
+      "terms": [
+        [
+          100,
+          -1.0
+        ],
+        [
+          103,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": null
+    },
+    {
+      "index": 76,
+      "terms": [
+        [
+          103,
+          1.0
+        ],
+        [
+          104,
+          -5.8891848393620005
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 77,
+      "terms": [
+        [
+          100,
+          -1.0
+        ],
+        [
+          103,
+          1.0
+        ],
+        [
+          104,
+          2.2204481707759998
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 2.2204481707759998
+    },
+    {
+      "index": 78,
+      "terms": [
+        [
+          77,
+          -1.0
+        ],
+        [
+          81,
+          -1.0
+        ],
+        [
+          83,
+          -1.0
+        ],
+        [
+          87,
+          -1.0
+        ],
+        [
+          89,
+          -1.0
+        ],
+        [
+          92,
+          -1.0
+        ],
+        [
+          97,
+          -1.0
+        ],
+        [
+          102,
+          -1.0
+        ],
+        [
+          105,
+          20.0
+        ]
+      ],
+      "lower_bound": -600,
+      "upper_bound": -600
+    },
+    {
+      "index": 79,
+      "terms": [
+        [
+          106,
+          1.0
+        ],
+        [
+          107,
+          1.0
+        ],
+        [
+          108,
+          1.0
+        ],
+        [
+          109,
+          1.0
+        ],
+        [
+          110,
+          1.0
+        ],
+        [
+          111,
+          1.0
+        ],
+        [
+          112,
+          1.0
+        ],
+        [
+          113,
+          1.0
+        ],
+        [
+          114,
+          1.0
+        ],
+        [
+          115,
+          1.0
+        ],
+        [
+          116,
+          1.0
+        ],
+        [
+          117,
+          1.0
+        ],
+        [
+          118,
+          1.0
+        ],
+        [
+          119,
+          1.0
+        ],
+        [
+          120,
+          1.0
+        ],
+        [
+          121,
+          1.0
+        ],
+        [
+          122,
+          1.0
+        ],
+        [
+          123,
+          1.0
+        ],
+        [
+          124,
+          1.0
+        ],
+        [
+          125,
+          1.0
+        ],
+        [
+          126,
+          1.0
+        ],
+        [
+          127,
+          1.0
+        ],
+        [
+          128,
+          1.0
+        ],
+        [
+          129,
+          1.0
+        ],
+        [
+          130,
+          1.0
+        ]
+      ],
+      "lower_bound": 1,
+      "upper_bound": 1
+    },
+    {
+      "index": 80,
+      "terms": [
+        [
+          131,
+          1.0
+        ],
+        [
+          132,
+          1.0
+        ],
+        [
+          133,
+          1.0
+        ],
+        [
+          134,
+          1.0
+        ],
+        [
+          135,
+          1.0
+        ],
+        [
+          136,
+          1.0
+        ],
+        [
+          137,
+          1.0
+        ],
+        [
+          138,
+          1.0
+        ],
+        [
+          139,
+          1.0
+        ],
+        [
+          140,
+          1.0
+        ],
+        [
+          141,
+          1.0
+        ],
+        [
+          142,
+          1.0
+        ],
+        [
+          143,
+          1.0
+        ],
+        [
+          144,
+          1.0
+        ],
+        [
+          145,
+          1.0
+        ],
+        [
+          146,
+          1.0
+        ],
+        [
+          147,
+          1.0
+        ],
+        [
+          148,
+          1.0
+        ],
+        [
+          149,
+          1.0
+        ],
+        [
+          150,
+          1.0
+        ],
+        [
+          151,
+          1.0
+        ],
+        [
+          152,
+          1.0
+        ],
+        [
+          153,
+          1.0
+        ],
+        [
+          154,
+          1.0
+        ]
+      ],
+      "lower_bound": 1,
+      "upper_bound": 1
+    },
+    {
+      "index": 81,
+      "terms": [
+        [
+          105,
+          1.0
+        ],
+        [
+          106,
+          10.085089006201
+        ],
+        [
+          107,
+          9.589876964276
+        ],
+        [
+          108,
+          9.094664922351
+        ],
+        [
+          109,
+          8.599452880426
+        ],
+        [
+          110,
+          8.104240838501
+        ],
+        [
+          111,
+          7.609028796576
+        ],
+        [
+          112,
+          7.113816754651
+        ],
+        [
+          113,
+          6.618604712726
+        ],
+        [
+          114,
+          6.123392670801
+        ],
+        [
+          115,
+          5.628180628876
+        ],
+        [
+          116,
+          5.132968586951
+        ],
+        [
+          117,
+          4.637756545026
+        ],
+        [
+          118,
+          4.1425445031
+        ],
+        [
+          119,
+          3.647332461175
+        ],
+        [
+          120,
+          3.15212041925
+        ],
+        [
+          121,
+          2.656908377325
+        ],
+        [
+          122,
+          2.1616963354
+        ],
+        [
+          123,
+          1.666484293475
+        ],
+        [
+          124,
+          1.17127225155
+        ],
+        [
+          125,
+          0.676060209625
+        ],
+        [
+          126,
+          0.1808481677
+        ],
+        [
+          127,
+          -0.314363874225
+        ],
+        [
+          128,
+          -0.80957591615
+        ],
+        [
+          129,
+          -1.304787958075
+        ],
+        [
+          130,
+          -1.8
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 82,
+      "terms": [
+        [
+          106,
+          -101.709020262996
+        ],
+        [
+          107,
+          -91.965740189951
+        ],
+        [
+          108,
+          -82.712930049842
+        ],
+        [
+          109,
+          -73.950589842667
+        ],
+        [
+          110,
+          -65.678719568427
+        ],
+        [
+          111,
+          -57.897319227123
+        ],
+        [
+          112,
+          -50.606388818753
+        ],
+        [
+          113,
+          -43.805928343319
+        ],
+        [
+          114,
+          -37.495937800819
+        ],
+        [
+          115,
+          -31.676417191255
+        ],
+        [
+          116,
+          -26.347366514626
+        ],
+        [
+          117,
+          -21.508785770931
+        ],
+        [
+          118,
+          -17.160674960164
+        ],
+        [
+          119,
+          -13.303034082341
+        ],
+        [
+          120,
+          -9.935863137453
+        ],
+        [
+          121,
+          -7.0591621255
+        ],
+        [
+          122,
+          -4.672931046482
+        ],
+        [
+          123,
+          -2.777169900399
+        ],
+        [
+          124,
+          -1.371878687251
+        ],
+        [
+          125,
+          -0.457057407038
+        ],
+        [
+          126,
+          -0.03270605976
+        ],
+        [
+          127,
+          -0.098824645418
+        ],
+        [
+          128,
+          -0.65541316401
+        ],
+        [
+          129,
+          -1.702471615538
+        ],
+        [
+          130,
+          -3.24
+        ],
+        [
+          155,
+          1.0
+        ]
+      ],
+      "lower_bound": 0,
+      "upper_bound": 0
+    },
+    {
+      "index": 83,
+      "terms": [
+        [
+          106,
+          1.0
+        ],
+        [
+          131,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 84,
+      "terms": [
+        [
+          107,
+          1.0
+        ],
+        [
+          131,
+          -1.0
+        ],
+        [
+          132,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 85,
+      "terms": [
+        [
+          108,
+          1.0
+        ],
+        [
+          132,
+          -1.0
+        ],
+        [
+          133,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 86,
+      "terms": [
+        [
+          109,
+          1.0
+        ],
+        [
+          133,
+          -1.0
+        ],
+        [
+          134,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 87,
+      "terms": [
+        [
+          110,
+          1.0
+        ],
+        [
+          134,
+          -1.0
+        ],
+        [
+          135,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 88,
+      "terms": [
+        [
+          111,
+          1.0
+        ],
+        [
+          135,
+          -1.0
+        ],
+        [
+          136,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 89,
+      "terms": [
+        [
+          112,
+          1.0
+        ],
+        [
+          136,
+          -1.0
+        ],
+        [
+          137,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 90,
+      "terms": [
+        [
+          113,
+          1.0
+        ],
+        [
+          137,
+          -1.0
+        ],
+        [
+          138,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 91,
+      "terms": [
+        [
+          114,
+          1.0
+        ],
+        [
+          138,
+          -1.0
+        ],
+        [
+          139,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 92,
+      "terms": [
+        [
+          115,
+          1.0
+        ],
+        [
+          139,
+          -1.0
+        ],
+        [
+          140,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 93,
+      "terms": [
+        [
+          116,
+          1.0
+        ],
+        [
+          140,
+          -1.0
+        ],
+        [
+          141,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 94,
+      "terms": [
+        [
+          117,
+          1.0
+        ],
+        [
+          141,
+          -1.0
+        ],
+        [
+          142,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 95,
+      "terms": [
+        [
+          118,
+          1.0
+        ],
+        [
+          142,
+          -1.0
+        ],
+        [
+          143,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 96,
+      "terms": [
+        [
+          119,
+          1.0
+        ],
+        [
+          143,
+          -1.0
+        ],
+        [
+          144,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 97,
+      "terms": [
+        [
+          120,
+          1.0
+        ],
+        [
+          144,
+          -1.0
+        ],
+        [
+          145,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 98,
+      "terms": [
+        [
+          121,
+          1.0
+        ],
+        [
+          145,
+          -1.0
+        ],
+        [
+          146,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 99,
+      "terms": [
+        [
+          122,
+          1.0
+        ],
+        [
+          146,
+          -1.0
+        ],
+        [
+          147,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 100,
+      "terms": [
+        [
+          123,
+          1.0
+        ],
+        [
+          147,
+          -1.0
+        ],
+        [
+          148,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 101,
+      "terms": [
+        [
+          124,
+          1.0
+        ],
+        [
+          148,
+          -1.0
+        ],
+        [
+          149,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 102,
+      "terms": [
+        [
+          125,
+          1.0
+        ],
+        [
+          149,
+          -1.0
+        ],
+        [
+          150,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 103,
+      "terms": [
+        [
+          126,
+          1.0
+        ],
+        [
+          150,
+          -1.0
+        ],
+        [
+          151,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 104,
+      "terms": [
+        [
+          127,
+          1.0
+        ],
+        [
+          151,
+          -1.0
+        ],
+        [
+          152,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 105,
+      "terms": [
+        [
+          128,
+          1.0
+        ],
+        [
+          152,
+          -1.0
+        ],
+        [
+          153,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 106,
+      "terms": [
+        [
+          129,
+          1.0
+        ],
+        [
+          153,
+          -1.0
+        ],
+        [
+          154,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 107,
+      "terms": [
+        [
+          130,
+          1.0
+        ],
+        [
+          154,
+          -1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": 0
+    },
+    {
+      "index": 108,
+      "terms": [
+        [
+          77,
+          735.9918808731109
+        ],
+        [
+          81,
+          -11.758535572215806
+        ],
+        [
+          83,
+          -79.98173547592387
+        ],
+        [
+          87,
+          -15.945429745791671
+        ],
+        [
+          89,
+          -28.50421351248597
+        ],
+        [
+          92,
+          -80.3236635120983
+        ],
+        [
+          97,
+          -85.15373339574822
+        ],
+        [
+          102,
+          -89.18283397830135
+        ],
+        [
+          155,
+          167.73716538798362
+        ],
+        [
+          156,
+          1.0
+        ]
+      ],
+      "lower_bound": 529166.9326884813,
+      "upper_bound": 529166.9326884813
+    },
+    {
+      "index": 109,
+      "terms": [
+        [
+          105,
+          -71980.73309472566
+        ],
+        [
+          157,
+          1.0
+        ]
+      ],
+      "lower_bound": 2159936.0100392425,
+      "upper_bound": 2159936.0100392425
+    },
+    {
+      "index": 110,
+      "terms": [
+        [
+          157,
+          1.0
+        ]
+      ],
+      "lower_bound": null,
+      "upper_bound": "epsilon_FWIT"
+    }
+  ],
+  "output_indices": {
+    "requested": {
+      "INJECT1": 0,
+      "INJECT2": 1,
+      "INJECT3": 2,
+      "INJECT4": 3,
+      "INJECT5": 4,
+      "INJECT6": 5,
+      "INJECT7": 6,
+      "INJECT8": 7
+    },
+    "realized": {
+      "INJECT1": 77,
+      "INJECT2": 81,
+      "INJECT3": 83,
+      "INJECT4": 87,
+      "INJECT5": 89,
+      "INJECT6": 92,
+      "INJECT7": 97,
+      "INJECT8": 102
+    },
+    "R": "sum(realized)",
+    "FOPT": 156,
+    "FWIT": 157,
+    "regimes": {
+      "INJECT1": 79,
+      "INJECT3": 85,
+      "INJECT6": 94,
+      "INJECT7": 99,
+      "INJECT8": 104
+    }
+  },
+  "interpretation": {
+    "null_bound": "unbounded",
+    "pwl": "one active segment per function; adjacent convex weights",
+    "positive_deficit_binary": "1 selects positive-deficit clipping branch",
+    "deficit_bounds": "used only to size Big-M, never as variable bounds or standalone constraints",
+    "realized_bounds": "unused as constraints"
+  }
+}

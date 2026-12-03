@@ -1,0 +1,59 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "solver": {
+    "package": "scipy.optimize.milp",
+    "scipy_version": "1.16.3",
+    "backend": "HiGHS",
+    "relative_gap_target": 1e-09
+  },
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "count": 150,
+    "binary_count": 63,
+    "continuous_count": 87
+  },
+  "constraints": {
+    "linear_row_count": 110,
+    "requested_capacity": 636,
+    "epsilon": "FWIT <= epsilon_FWIT"
+  },
+  "functions": {
+    "deficit": "public layer1_deficit_models",
+    "clip": "r_i=q_i-max(d_i,0), justified by valid U_i<min q_i",
+    "pwl": {
+      "own2_INJECT3": {
+        "segments": 9,
+        "encoding": "one segment binary and one local fraction per segment"
+      },
+      "Q2": {
+        "segments": 22,
+        "encoding": "one segment binary and one local fraction per segment"
+      },
+      "Z2": {
+        "segments": 24,
+        "encoding": "one segment binary and one local fraction per segment"
+      }
+    },
+    "FOPT": "public affine layer2 plus exact PWL Z2",
+    "FWIT": "public affine layer2"
+  },
+  "experimental_extension": {
+    "wells": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "threshold": 90,
+    "max_high_regimes": 2,
+    "group_capacity": 300
+  },
+  "nonconstraints": [
+    "deficit_bounds",
+    "realized_bounds",
+    "WBHP"
+  ]
+}

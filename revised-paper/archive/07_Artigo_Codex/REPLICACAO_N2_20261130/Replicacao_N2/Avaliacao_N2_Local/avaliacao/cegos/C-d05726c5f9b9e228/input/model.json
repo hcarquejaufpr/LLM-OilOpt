@@ -1,0 +1,35 @@
+{
+  "schema": "p2-public-exact-milp-1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q_i": "requested continuous; INJECT1 fixed, other intervals from decision_variables.domains",
+    "d_i": "continuous layer1 deficit",
+    "h_i": "continuous max(d_i,0), equivalent to clip(d_i,0,q_i) by certified public bounds",
+    "r_i": "continuous q_i-h_i",
+    "Q_own_i_Z_R": "continuous affine features and aggregate",
+    "PWL_outputs": "continuous exact adjacent-node interpolation",
+    "PWL_segment_binaries": "one active interval per public table",
+    "PWL_segment_fractions": "0 <= t_j <= b_j",
+    "clip_binaries": "active positive-deficit branch when L_i < 0 < U_i",
+    "regimes": "binary y_i for experimental INJECT6, INJECT7, INJECT8",
+    "FOPT_FWIT": "continuous public layer2 outputs"
+  },
+  "constraints": [
+    "q_1=79.5; public q_i domains; sum(q_i)<=636",
+    "Q=(sum(q)-600)/20; own_i=(q_i-80)/20",
+    "three exact PWL segment graphs: own2_INJECT3, Q2, Z2",
+    "d_i=public layer1 affine expression using PWL outputs",
+    "h_i=max(d_i,0) exact disjunction; r_i=q_i-h_i",
+    "R=sum(r_i); Z=(R-600)/20",
+    "FOPT=public layer2 expression; FWIT=public layer2 expression; FWIT<=epsilon_FWIT",
+    "experimental regime implications; sum(y)<=2; q_6+q_7+q_8<=300"
+  ],
+  "auxiliary_bounds_role": "deficit_bounds certify clipping simplification and supply Big-M values; not imposed on deficit_i; realized_bounds not imposed on r_i",
+  "interpolation": "exact linear interpolation between consecutive public nodes; no quadratic substitution or extrapolation",
+  "external_validation": "WBHP is external only and absent from MILP",
+  "output": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

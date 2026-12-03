@@ -1,0 +1,163 @@
+{
+  "schema": "p2-exact-milp-evidence-v1",
+  "public_source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "method": "Five public epsilon candidates solved by solve.run; outputs independently reconstructed from public formulas in solve.evaluate and checked against MILP variables.",
+  "candidate_results": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.4121869998,
+      "R": 420.0000000000801,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "verification": {
+        "max_realized_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 2.3283064365386963e-10,
+        "epsilon_residual": 0.0
+      },
+      "checks": {
+        "requested_capacity_ok": true,
+        "experimental_group_capacity_ok": true,
+        "max_high_regimes_ok": true,
+        "regime_thresholds_ok": true,
+        "epsilon_ok": true,
+        "formula_residuals_ok": true,
+        "all_public_domains_ok": true
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "R": 480.0000000000309,
+      "solver_gap": 1.1838488192930183e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "verification": {
+        "max_realized_residual": 4.263256414560601e-14,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 0.0,
+        "epsilon_residual": 0.0
+      },
+      "checks": {
+        "requested_capacity_ok": true,
+        "experimental_group_capacity_ok": true,
+        "max_high_regimes_ok": true,
+        "regime_thresholds_ok": true,
+        "epsilon_ok": true,
+        "formula_residuals_ok": true,
+        "all_public_domains_ok": true
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755001,
+      "R": 539.999999999982,
+      "solver_gap": 1.1611818270024594e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "verification": {
+        "max_realized_residual": 4.263256414560601e-14,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 9.313225746154785e-10,
+        "epsilon_residual": 9.313225746154785e-10
+      },
+      "checks": {
+        "requested_capacity_ok": true,
+        "experimental_group_capacity_ok": true,
+        "max_high_regimes_ok": true,
+        "regime_thresholds_ok": true,
+        "epsilon_ok": true,
+        "formula_residuals_ok": true,
+        "all_public_domains_ok": true
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.0100389994,
+      "R": 599.9999999999325,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "verification": {
+        "max_realized_residual": 4.263256414560601e-14,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 4.656612873077393e-10,
+        "epsilon_residual": 0.0
+      },
+      "checks": {
+        "requested_capacity_ok": true,
+        "experimental_group_capacity_ok": true,
+        "max_high_regimes_ok": true,
+        "regime_thresholds_ok": true,
+        "epsilon_ok": true,
+        "formula_residuals_ok": true,
+        "all_public_domains_ok": true
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "solver_gap": 1.4771260983537997e-12,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "verification": {
+        "max_realized_residual": 1.7053025658242404e-13,
+        "FOPT_residual": 1.7462298274040222e-10,
+        "FWIT_residual": 4.656612873077393e-10,
+        "epsilon_residual": 0.0
+      },
+      "checks": {
+        "requested_capacity_ok": true,
+        "experimental_group_capacity_ok": true,
+        "max_high_regimes_ok": true,
+        "regime_thresholds_ok": true,
+        "epsilon_ok": true,
+        "formula_residuals_ok": true,
+        "all_public_domains_ok": true
+      }
+    }
+  ],
+  "infeasible_probe": {
+    "epsilon_FWIT": 0,
+    "status": "infeasible",
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+  },
+  "note": "These are optimization and numerical consistency outcomes for the public experimental MILP, not physical validation."
+}

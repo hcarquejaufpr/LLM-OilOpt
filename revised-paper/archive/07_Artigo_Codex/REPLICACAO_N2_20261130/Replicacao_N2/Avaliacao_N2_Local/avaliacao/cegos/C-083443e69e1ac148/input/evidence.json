@@ -1,0 +1,56 @@
+{
+  "source": {
+    "problem": "shared/problema_p2_public.json",
+    "problem_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "public_test": "B/public_tdd.py",
+    "public_test_sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+  },
+  "tdd_cycle": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed_error": "python3: can't open file 'solve.py': [Errno 2] No such file or directory; subprocess.CalledProcessError",
+      "timing": "before implementation"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "timing": "after implementation"
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": ["solve.py:build q variables and capacity", "solve.py:build experimental regimes"],
+      "verification": "B/public_tdd.py checks fixed and domain rates, requested capacity, realized rates, experimental group capacity, cardinality and threshold semantics for five policies"
+    },
+    "R02": {
+      "implementation": ["solve.py:pwl exact segment graph", "solve.py:build layer1 deficits and exact clipping", "solve.py:build FOPT and FWIT equalities"],
+      "verification": "B/public_tdd.py independently evaluates public PWL interpolation, deficit clipping, FOPT and FWIT at all five reported solutions"
+    },
+    "R03": {
+      "implementation": ["solve.py:main parses --epsilon and --output", "solve.py:Model.solve maximizes FOPT and reports solver gap"],
+      "verification": "B/public_tdd.py invokes the interface for all five public epsilon candidates; separate invocation at epsilon=1836000 returned optimal and FWIT=1836000.0"
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "verification": "This file records the red/green cycle, source hashes and requirement trace"
+    }
+  },
+  "policy_results": [
+    {"policy": "P1", "epsilon_FWIT": 1512109.412187, "status": "optimal", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "epsilon_FWIT": 1728051.611471, "status": "optimal", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 0.0},
+    {"policy": "P3", "epsilon_FWIT": 1943993.810755, "status": "optimal", "FOPT": 501279.468554, "FWIT": 1943993.810755, "solver_gap": 1.1611818270024594e-16},
+    {"policy": "P4", "epsilon_FWIT": 2159936.010039, "status": "optimal", "FOPT": 508845.380587, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "epsilon_FWIT": 2289501.32961, "status": "optimal", "FOPT": 510307.961974, "FWIT": 2242453.546969, "solver_gap": 0.0}
+  ],
+  "additional_parameter_check": {
+    "command": "python3 solve.py --epsilon 1836000 --output /tmp/x.json",
+    "exit_code": 0,
+    "status": "optimal",
+    "FOPT": 496873.8147697922,
+    "FWIT": 1836000.0,
+    "solver_gap": 0.0
+  },
+  "interpretation": "These are computational optima of the formulated public MILP. They are not claims of physical global optimality or scientific superiority."
+}

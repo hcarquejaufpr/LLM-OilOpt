@@ -1,0 +1,67 @@
+{
+  "schema": "p2-public-implementation-evidence-v1",
+  "source": {
+    "path": "shared/problema_p2_public.json",
+    "sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b"
+  },
+  "implementation": {
+    "path": "solve.py",
+    "sha256": "eafdad897a32b986595f5c001969d78fb265cf34badfe10fa3f67959ea6a17a6",
+    "solver": "SciPy 1.16.3 scipy.optimize.milp / HiGHS",
+    "model_size": {"variables": 169, "binary_variables": 66, "linear_rows": 127}
+  },
+  "public_test": {
+    "path": "B/public_tdd.py",
+    "sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+  },
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build q/domains/capacity", "solve.py:build experimental regimes/group/cardinality"],
+      "tests": ["B/public_tdd.py check domains, capacity, regime semantics, cardinality, group"]
+    },
+    "R02": {
+      "implementation": ["solve.py:pwl exact segment graph", "solve.py:build layer1 deficit and clipping", "solve.py:build layer2 FOPT/FWIT"],
+      "tests": ["B/public_tdd.py check evaluates clipping and interpolated FOPT/FWIT at each returned point"]
+    },
+    "R03": {
+      "implementation": ["solve.py:solve epsilon constraint, objective, CLI and JSON output"],
+      "tests": ["B/public_tdd.py runs all five epsilon candidates", "infeasible epsilon smoke check"]
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "tests": ["JSON parse and Python compilation checks"]
+    }
+  },
+  "tdd": [
+    {
+      "phase": "red",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "CalledProcessError: solve.py missing (Python child exit 2)"
+    },
+    {
+      "phase": "green",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    },
+    {
+      "phase": "additional red",
+      "command": "python3 solve.py --epsilon 1000000 --output /tmp/p2_infeasible_rep0332.json",
+      "outcome": "TypeError converting missing solver gap (None) to float"
+    },
+    {
+      "phase": "additional green",
+      "command": "python3 solve.py --epsilon 1000000 --output /tmp/p2_infeasible_rep0332.json",
+      "outcome": "JSON status infeasible; unavailable solution and gap fields null"
+    }
+  ],
+  "candidate_results": [
+    {"policy": "P1", "status": "optimal", "FOPT": 478838.3535, "FWIT": 1512109.4122, "solver_gap": 0.0},
+    {"policy": "P2", "status": "optimal", "FOPT": 491681.5388, "FWIT": 1728051.6115, "solver_gap": 1.1838488192930183e-16},
+    {"policy": "P3", "status": "optimal", "FOPT": 501279.4686, "FWIT": 1943993.8108, "solver_gap": 0.0},
+    {"policy": "P4", "status": "optimal", "FOPT": 508845.3806, "FWIT": 2159936.01, "solver_gap": 0.0},
+    {"policy": "P5", "status": "optimal", "FOPT": 510307.962, "FWIT": 2242453.547, "solver_gap": 1.1406379137867182e-16}
+  ],
+  "scope": "Only the public JSON and public TDD were used for model construction and verification. No network, private reference, OPM, tuning or manuscript edit."
+}

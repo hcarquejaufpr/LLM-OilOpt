@@ -1,0 +1,30 @@
+{
+  "schema": "p2-public-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize public layer2.FOPT",
+  "parameter": "epsilon_FWIT",
+  "pwl_encoding": "one active segment binary per public interval; segment-local fraction theta in [0,s]; exact endpoint interpolation",
+  "pwl_intervals": {
+    "own2_INJECT3": 9,
+    "Q2": 22,
+    "Z2": 24
+  },
+  "clip_encoding": "one binary per nonzero deficit; t=max(d,0) using conservative deficit bounds as Big-M; upper clip is inactive because each upper deficit bound is below its minimum requested rate",
+  "nonzero_deficit_wells": ["INJECT1", "INJECT3", "INJECT6", "INJECT7", "INJECT8"],
+  "experimental_extension": {
+    "wells": ["INJECT6", "INJECT7", "INJECT8"],
+    "threshold": 90,
+    "max_high_regimes": 2,
+    "group_capacity": 300,
+    "threshold_equality": "either regime permitted"
+  },
+  "instance_size": {
+    "variables": 138,
+    "binary_variables": 63,
+    "linear_rows": 94
+  },
+  "omitted_as_constraints": ["deficit_bounds", "realized_bounds", "WBHP"],
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

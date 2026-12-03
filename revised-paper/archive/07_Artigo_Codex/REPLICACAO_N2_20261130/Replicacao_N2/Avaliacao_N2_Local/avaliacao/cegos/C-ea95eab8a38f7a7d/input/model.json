@@ -1,0 +1,18 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize",
+  "objective": "FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "continuous": ["q_i", "d_i", "e_i", "r_i", "Q", "R", "Z", "PWL outputs", "PWL segment fractions", "FOPT", "FWIT"],
+    "binary": ["positive_deficit_i", "PWL segment selectors", "regime_i for INJECT6, INJECT7, INJECT8"]
+  },
+  "pwl_encoding": "one active segment, local fractional interpolation, exact node graph",
+  "clipping_encoding": "e_i=max(0,d_i), equivalent to clip(d_i,0,q_i) because public valid upper deficit bound is below minimum q_i; bounds used only for Big-M",
+  "constraints": ["public q domains and fixed INJECT1", "sum(q)<=636", "layer1 deficit equations", "r_i=q_i-e_i", "PWL graphs", "R=sum(r)", "FOPT and FWIT equations", "FWIT<=epsilon_FWIT", "public experimental regime implications", "sum(regimes)<=2", "q6+q7+q8<=300"],
+  "excluded_as_constraints": ["deficit_bounds", "realized_bounds", "WBHP_limit_bar"],
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

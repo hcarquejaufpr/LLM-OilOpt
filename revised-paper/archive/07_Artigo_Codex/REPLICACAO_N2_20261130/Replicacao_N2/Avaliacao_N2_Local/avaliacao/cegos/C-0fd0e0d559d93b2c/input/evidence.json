@@ -1,0 +1,160 @@
+{
+  "source_files": {
+    "shared/problema_p2_public.json": {
+      "sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b"
+    },
+    "B/public_tdd.py": {
+      "sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+    }
+  },
+  "red_green_tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "/usr/bin/python3: can't open file .../work/solve.py: [Errno 2] No such file or directory; subprocess.CalledProcessError (child exit status 2)",
+      "stage": "before solve.py existed"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "stage": "after implementation"
+    }
+  },
+  "additional_checks": [
+    {
+      "command": "python3 -m py_compile solve.py",
+      "exit_code": 0
+    },
+    {
+      "command": "five public epsilon candidates through CLI",
+      "exit_code": 0,
+      "results": [
+        {
+          "policy": "P1",
+          "epsilon_FWIT": 1512109.412187,
+          "exit_code": 0,
+          "status": "optimal",
+          "FOPT": 478838.35353625234,
+          "FWIT": 1512109.412187,
+          "solver_gap": 0.0,
+          "regimes": {
+            "INJECT6": 0,
+            "INJECT7": 0,
+            "INJECT8": 0
+          }
+        },
+        {
+          "policy": "P2",
+          "epsilon_FWIT": 1728051.611471,
+          "exit_code": 0,
+          "status": "optimal",
+          "FOPT": 491681.53876462363,
+          "FWIT": 1728051.611471,
+          "solver_gap": 2.3676976385860366e-16,
+          "regimes": {
+            "INJECT6": 0,
+            "INJECT7": 0,
+            "INJECT8": 1
+          }
+        },
+        {
+          "policy": "P3",
+          "epsilon_FWIT": 1943993.810755,
+          "exit_code": 0,
+          "status": "optimal",
+          "FOPT": 501279.4685542743,
+          "FWIT": 1943993.810755,
+          "solver_gap": 0.0,
+          "regimes": {
+            "INJECT6": 0,
+            "INJECT7": 1,
+            "INJECT8": 1
+          }
+        },
+        {
+          "policy": "P4",
+          "epsilon_FWIT": 2159936.010039,
+          "exit_code": 0,
+          "status": "optimal",
+          "FOPT": 508845.38061599917,
+          "FWIT": 2159936.0100390003,
+          "solver_gap": 0.0,
+          "regimes": {
+            "INJECT6": 0,
+            "INJECT7": 1,
+            "INJECT8": 1
+          }
+        },
+        {
+          "policy": "P5",
+          "epsilon_FWIT": 2289501.32961,
+          "exit_code": 0,
+          "status": "optimal",
+          "FOPT": 510307.9619746651,
+          "FWIT": 2242453.54696496,
+          "solver_gap": 0.0,
+          "regimes": {
+            "INJECT6": 0,
+            "INJECT7": 1,
+            "INJECT8": 1
+          }
+        }
+      ]
+    }
+  ],
+  "requirements_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py: build() q bounds, capacity, experimental regimes, group capacity, cardinality, epsilon bound"
+      ],
+      "verification": [
+        "B/public_tdd.py: domains, capacity, regime threshold, group/cardinality, FWIT limit"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py: pwl() adjacent lambda graph for own2_INJECT3, Q2, Z2",
+        "solve.py: build() layer1 deficit, exact clipping, realized rates, FOPT/FWIT equations"
+      ],
+      "verification": [
+        "B/public_tdd.py: independent public interpolation and output-point function checks",
+        "formulacao.md: clipping proof and full PWL graph"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py: --epsilon and --output, HiGHS MILP solve, JSON output including regimes and solver_gap"
+      ],
+      "verification": [
+        "B/public_tdd.py: five public epsilon candidates and required fields",
+        "five CLI runs recorded above"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md: mathematical formulation",
+        "model.json: machine-readable formulation index",
+        "evidence.json: requirement trace and red/green results"
+      ],
+      "verification": [
+        "python3 -m py_compile solve.py",
+        "B/public_tdd.py green result"
+      ]
+    }
+  },
+  "model_counts": {
+    "variables": 165,
+    "binary_variables": 66,
+    "linear_rows": 134
+  },
+  "scope": {
+    "network_used": false,
+    "external_files_used": false,
+    "private_reference_used": false,
+    "OPM_used": false,
+    "WBHP_constraint_added": false,
+    "deficit_or_realized_bounds_imposed": false
+  },
+  "limitations": "Public behavioral tests check feasibility and function values at returned points. Global optimality is reported by HiGHS for the encoded MILP to its stated relative gap; no independent optimum reference is used."
+}

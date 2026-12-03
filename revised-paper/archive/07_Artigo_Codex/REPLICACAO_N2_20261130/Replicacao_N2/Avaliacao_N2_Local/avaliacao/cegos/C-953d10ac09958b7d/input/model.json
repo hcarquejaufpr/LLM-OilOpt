@@ -1,0 +1,45 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "objective": "maximize FOPT",
+  "epsilon_constraint": "FWIT <= epsilon_FWIT",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "scipy_version": "1.16.3",
+  "variable_count": 158,
+  "binary_count": 63,
+  "row_count": 113,
+  "pwl_encoding": {
+    "type": "one active segment with binary selector and bounded interpolation fraction",
+    "functions": {
+      "own2_INJECT3": 9,
+      "Q2": 22,
+      "Z2": 24
+    }
+  },
+  "clipping": {
+    "type": "exact max(0,d) via binary Big-M, equivalent to clip(d,0,q) by public bounds and q minima",
+    "big_m_source": "deficit_bounds; constants only, no explicit deficit or realized bounds"
+  },
+  "public_constraints": [
+    "q1 fixed",
+    "q2..q8 domains",
+    "sum(q)<=636",
+    "FWIT<=epsilon_FWIT",
+    "experimental regime coupling for INJECT6..8",
+    "sum(regimes)<=2",
+    "q6+q7+q8<=300"
+  ],
+  "external_physical_validation": "WBHP 420 bar; excluded from MILP",
+  "output_fields": [
+    "status",
+    "epsilon_FWIT",
+    "requested",
+    "realized",
+    "R",
+    "FOPT",
+    "FWIT",
+    "solver_gap",
+    "regimes"
+  ]
+}

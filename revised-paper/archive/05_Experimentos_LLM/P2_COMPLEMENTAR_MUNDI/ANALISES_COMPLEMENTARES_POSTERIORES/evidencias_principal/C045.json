@@ -1,0 +1,2454 @@
+{
+  "candidate_id": "C045",
+  "M1": "PENDING",
+  "criteria": {
+    "artifacts": {
+      "primary_decision": "PASS",
+      "evidence_candidates": [],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "architecture": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 64,
+          "text": "    m.row({v: 1 for v in q.values()}, upper=public['decision_variables']['capacity_requested'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 104,
+          "text": "    fc = public['layer2']['FOPT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 105,
+          "text": "    F = m.var('FOPT')"
+        },
+        {
+          "file": "solve.py",
+          "line": 110,
+          "text": "    wc = public['layer2']['FWIT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 111,
+          "text": "    FW = m.var('FWIT')"
+        },
+        {
+          "file": "solve.py",
+          "line": 141,
+          "text": "    output = {'status': 'optimal' if result.status == 0 else 'limit_reached', 'epsilon_FWIT': args.epsilon, 'requested': {w: float(x[i]) for w, i in q.items()}, 'realized': {w: float(x[i]) for w, i in r.items()}, 'R': float(x[R]), 'FOPT': float(x[F]), 'FWIT': float(x[FW]), 'solver_gap': float(result.mip_gap)}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 22,
+          "text": "FOPT=A+\\sum_i B_i v_i+C P_{Z2}(Z),\\qquad FWIT=D+E Z,"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 25,
+          "text": "com todos os coeficientes de `layer2`. O MILP maximiza (FOPT) sujeito a (FWIT\\le\\epsilon_{FWIT}\\)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 37,
+          "text": "Logo, exatamente um segmento \u00e9 selecionado e seu valor \u00e9 a interpola\u00e7\u00e3o linear p\u00fablica, inclusive nos extremos. Os segmentos adjacentes podem representar o mesmo n\u00f3 sem alterar o valor. `model.json` cont\u00e9m todas as linhas e vari\u00e1veis desta formula\u00e7\u00e3o com o limite de FWIT marcado pelo par\u00e2metro `epsilon_FWIT`."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 49,
+          "text": "Em po\u00e7os cujo d\u00e9ficit \u00e9 identicamente zero, usa-se (c_i=d_i=0\\). O c\u00f3digo amplia (L_i,U_i) em (10^{-7}) para fora, absorvendo o arredondamento decimal dos limites publicados. Esses limites s\u00e3o usados somente para constantes v\u00e1lidas da disjun\u00e7\u00e3o; n\u00e3o s\u00e3o impostos como restri\u00e7\u00f5es adicionais sobre (d_i). Os `realized_bounds` tamb\u00e9m n\u00e3o s\u00e3o impostos. (r_i=q_i-c_i\\)."
+        },
+        {
+          "file": "model.json",
+          "line": 6,
+          "text": "    \"variable\": \"FOPT\","
+        },
+        {
+          "file": "model.json",
+          "line": 10,
+          "text": "    \"name\": \"epsilon_FWIT\","
+        },
+        {
+          "file": "model.json",
+          "line": 12,
+          "text": "    \"use\": \"upper bound of row FWIT_limit\""
+        },
+        {
+          "file": "model.json",
+          "line": 942,
+          "text": "      \"name\": \"FOPT\","
+        },
+        {
+          "file": "model.json",
+          "line": 948,
+          "text": "      \"name\": \"FWIT\","
+        },
+        {
+          "file": "model.json",
+          "line": 2184,
+          "text": "        \"FOPT\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 2201,
+          "text": "        \"FWIT\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 2208,
+          "text": "      \"name\": \"FWIT_limit\","
+        },
+        {
+          "file": "model.json",
+          "line": 2210,
+          "text": "        \"FWIT\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 2213,
+          "text": "      \"upper\": \"epsilon_FWIT\""
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "domains": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 6,
+          "text": "from scipy.optimize import Bounds, LinearConstraint, milp"
+        },
+        {
+          "file": "solve.py",
+          "line": 55,
+          "text": "        result = milp(cost, integrality=np.asarray(self.integer), bounds=Bounds(self.lower, self.upper), constraints=LinearConstraint(matrix, self.row_lower, self.row_upper), options={'mip_rel_gap': 1e-08, 'time_limit': 100})"
+        },
+        {
+          "file": "solve.py",
+          "line": 61,
+          "text": "    domains = public['decision_variables']['domains']"
+        },
+        {
+          "file": "solve.py",
+          "line": 62,
+          "text": "    fixed = public['decision_variables']['fixed']"
+        },
+        {
+          "file": "solve.py",
+          "line": 63,
+          "text": "    q = {w: m.var(f'q.{w}', *(domains[w] if w in domains else (fixed[w], fixed[w]))) for w in wells}"
+        },
+        {
+          "file": "solve.py",
+          "line": 86,
+          "text": "        lo, hi = public['deficit_bounds'][w]"
+        },
+        {
+          "file": "solve.py",
+          "line": 120,
+          "text": "            low, high = domains[w]"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 5,
+          "text": "Seja (I=\\{1,\\ldots,8\\}). A vari\u00e1vel (q_1=79.5); para (i=2,\\ldots,8), (q_i) pertence ao intervalo publicado para o respectivo po\u00e7o. A \u00fanica restri\u00e7\u00e3o agregada de vaz\u00e3o solicitada \u00e9 "
+        },
+        {
+          "file": "formulacao.md",
+          "line": 49,
+          "text": "Em po\u00e7os cujo d\u00e9ficit \u00e9 identicamente zero, usa-se (c_i=d_i=0\\). O c\u00f3digo amplia (L_i,U_i) em (10^{-7}) para fora, absorvendo o arredondamento decimal dos limites publicados. Esses limites s\u00e3o usados somente para constantes v\u00e1lidas da disjun\u00e7\u00e3o; n\u00e3o s\u00e3o impostos como restri\u00e7\u00f5es adicionais sobre (d_i). Os `realized_bounds` tamb\u00e9m n\u00e3o s\u00e3o impostos. (r_i=q_i-c_i\\)."
+        },
+        {
+          "file": "model.json",
+          "line": 12,
+          "text": "    \"use\": \"upper bound of row FWIT_limit\""
+        },
+        {
+          "file": "model.json",
+          "line": 20,
+          "text": "      \"lower\": 79.5,"
+        },
+        {
+          "file": "model.json",
+          "line": 21,
+          "text": "      \"upper\": 79.5"
+        },
+        {
+          "file": "model.json",
+          "line": 27,
+          "text": "      \"upper\": 79.5"
+        },
+        {
+          "file": "model.json",
+          "line": 39,
+          "text": "      \"upper\": 79.5"
+        },
+        {
+          "file": "model.json",
+          "line": 45,
+          "text": "      \"upper\": 79.5"
+        },
+        {
+          "file": "model.json",
+          "line": 2218,
+          "text": "    \"clip\": \"positive-part binary disjunction with valid public deficit intervals; upper clipping is redundant by proved bound\""
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "capacity": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 64,
+          "text": "    m.row({v: 1 for v in q.values()}, upper=public['decision_variables']['capacity_requested'])"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 6,
+          "text": "\\(\\sum_i q_i\\le636\\). Definem-se"
+        },
+        {
+          "file": "model.json",
+          "line": 968,
+          "text": "      \"upper\": 636"
+        },
+        {
+          "file": "model.json",
+          "line": 1376,
+          "text": "        \"PWL.Q2.segment.1\": 8.461363636364,"
+        },
+        {
+          "file": "model.json",
+          "line": 1385,
+          "text": "        \"PWL.Q2.segment.10\": 4.063636363636,"
+        },
+        {
+          "file": "model.json",
+          "line": 1387,
+          "text": "        \"PWL.Q2.segment.12\": 3.086363636364,"
+        },
+        {
+          "file": "model.json",
+          "line": 1396,
+          "text": "        \"PWL.Q2.segment.21\": -1.311363636364,"
+        },
+        {
+          "file": "model.json",
+          "line": 1397,
+          "text": "        \"PWL.Q2.fraction.0\": -0.48863636363599916,"
+        },
+        {
+          "file": "model.json",
+          "line": 1398,
+          "text": "        \"PWL.Q2.fraction.1\": -0.48863636363700014,"
+        },
+        {
+          "file": "model.json",
+          "line": 1399,
+          "text": "        \"PWL.Q2.fraction.2\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1400,
+          "text": "        \"PWL.Q2.fraction.3\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1401,
+          "text": "        \"PWL.Q2.fraction.4\": -0.48863636363700014,"
+        },
+        {
+          "file": "model.json",
+          "line": 1402,
+          "text": "        \"PWL.Q2.fraction.5\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1403,
+          "text": "        \"PWL.Q2.fraction.6\": -0.48863636363700014,"
+        },
+        {
+          "file": "model.json",
+          "line": 1404,
+          "text": "        \"PWL.Q2.fraction.7\": -0.48863636363599916,"
+        },
+        {
+          "file": "model.json",
+          "line": 1405,
+          "text": "        \"PWL.Q2.fraction.8\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1406,
+          "text": "        \"PWL.Q2.fraction.9\": -0.48863636363700014,"
+        },
+        {
+          "file": "model.json",
+          "line": 1407,
+          "text": "        \"PWL.Q2.fraction.10\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1408,
+          "text": "        \"PWL.Q2.fraction.11\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1409,
+          "text": "        \"PWL.Q2.fraction.12\": -0.48863636363700014,"
+        },
+        {
+          "file": "model.json",
+          "line": 1410,
+          "text": "        \"PWL.Q2.fraction.13\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1411,
+          "text": "        \"PWL.Q2.fraction.14\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1412,
+          "text": "        \"PWL.Q2.fraction.15\": -0.4886363636369999,"
+        },
+        {
+          "file": "model.json",
+          "line": 1413,
+          "text": "        \"PWL.Q2.fraction.16\": -0.48863636363599994,"
+        },
+        {
+          "file": "model.json",
+          "line": 1414,
+          "text": "        \"PWL.Q2.fraction.17\": -0.488636363637,"
+        },
+        {
+          "file": "model.json",
+          "line": 1415,
+          "text": "        \"PWL.Q2.fraction.18\": -0.48863636363599994,"
+        },
+        {
+          "file": "model.json",
+          "line": 1416,
+          "text": "        \"PWL.Q2.fraction.19\": -0.488636363636,"
+        },
+        {
+          "file": "model.json",
+          "line": 1417,
+          "text": "        \"PWL.Q2.fraction.20\": -0.488636363637,"
+        },
+        {
+          "file": "model.json",
+          "line": 1418,
+          "text": "        \"PWL.Q2.fraction.21\": -0.48863636363600005"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "normalization": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 66,
+          "text": "    m.eq({Q: 20, **{v: -1 for v in q.values()}}, -600)"
+        },
+        {
+          "file": "solve.py",
+          "line": 68,
+          "text": "    m.eq({own3: 20, q['INJECT3']: -1}, -80)"
+        },
+        {
+          "file": "solve.py",
+          "line": 79,
+          "text": "            expression[q[w]] = -coeff['own'] / 20"
+        },
+        {
+          "file": "solve.py",
+          "line": 102,
+          "text": "    m.eq({Z: 20, R: -1}, -600)"
+        },
+        {
+          "file": "solve.py",
+          "line": 108,
+          "text": "        frow[r[w]] = -fc[f'r{i}'] / 20"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 9,
+          "text": "Q=(\\sum_i q_i-600)/20,\\qquad o_i=(q_i-80)/20."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 19,
+          "text": "Coeficientes ausentes s\u00e3o zero. Cada (P) \u00e9 a interpola\u00e7\u00e3o **linear entre os n\u00f3s e valores publicados**, sem extrapola\u00e7\u00e3o. Define-se (r_i=q_i-\\operatorname{clip}(d_i,0,q_i)\\), (R=\\sum_i r_i\\), (Z=(R-600)/20\\) e (v_i=(r_i-80)/20\\). As fun\u00e7\u00f5es de sa\u00edda s\u00e3o"
+        },
+        {
+          "file": "model.json",
+          "line": 318,
+          "text": "      \"name\": \"PWL.Q2.segment.20\","
+        },
+        {
+          "file": "model.json",
+          "line": 450,
+          "text": "      \"name\": \"PWL.Q2.fraction.20\","
+        },
+        {
+          "file": "model.json",
+          "line": 774,
+          "text": "      \"name\": \"PWL.Z2.segment.20\","
+        },
+        {
+          "file": "model.json",
+          "line": 918,
+          "text": "      \"name\": \"PWL.Z2.fraction.20\","
+        },
+        {
+          "file": "model.json",
+          "line": 973,
+          "text": "        \"Q\": 20,"
+        },
+        {
+          "file": "model.json",
+          "line": 983,
+          "text": "      \"lower\": -600,"
+        },
+        {
+          "file": "model.json",
+          "line": 984,
+          "text": "      \"upper\": -600"
+        },
+        {
+          "file": "model.json",
+          "line": 989,
+          "text": "        \"own.INJECT3\": 20,"
+        },
+        {
+          "file": "model.json",
+          "line": 992,
+          "text": "      \"lower\": -80,"
+        },
+        {
+          "file": "model.json",
+          "line": 993,
+          "text": "      \"upper\": -80"
+        },
+        {
+          "file": "model.json",
+          "line": 1099,
+          "text": "        \"PWL.own2_INJECT3.segment.3\": -0.3208333333333499,"
+        },
+        {
+          "file": "model.json",
+          "line": 1101,
+          "text": "        \"PWL.own2_INJECT3.segment.5\": -1.2180555555555501,"
+        },
+        {
+          "file": "model.json",
+          "line": 1126,
+          "text": "        \"PWL.own2_INJECT3.segment.4\": -0.592044753086,"
+        },
+        {
+          "file": "model.json",
+          "line": 1134,
+          "text": "        \"PWL.own2_INJECT3.fraction.3\": -0.48911072530800004,"
+        },
+        {
+          "file": "model.json",
+          "line": 1136,
+          "text": "        \"PWL.own2_INJECT3.fraction.5\": -1.2941184413580002,"
+        },
+        {
+          "file": "model.json",
+          "line": 1167,
+          "text": "        \"PWL.Q2.segment.20\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1210,
+          "text": "      \"name\": \"row_020\","
+        },
+        {
+          "file": "model.json",
+          "line": 1356,
+          "text": "        \"PWL.Q2.fraction.20\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1357,
+          "text": "        \"PWL.Q2.segment.20\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1390,
+          "text": "        \"PWL.Q2.segment.15\": 1.620454545455,"
+        },
+        {
+          "file": "model.json",
+          "line": 1395,
+          "text": "        \"PWL.Q2.segment.20\": -0.822727272727,"
+        },
+        {
+          "file": "model.json",
+          "line": 1399,
+          "text": "        \"PWL.Q2.fraction.2\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1400,
+          "text": "        \"PWL.Q2.fraction.3\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1402,
+          "text": "        \"PWL.Q2.fraction.5\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1405,
+          "text": "        \"PWL.Q2.fraction.8\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1407,
+          "text": "        \"PWL.Q2.fraction.10\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1408,
+          "text": "        \"PWL.Q2.fraction.11\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1410,
+          "text": "        \"PWL.Q2.fraction.13\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1411,
+          "text": "        \"PWL.Q2.fraction.14\": -0.48863636363600005,"
+        },
+        {
+          "file": "model.json",
+          "line": 1417,
+          "text": "        \"PWL.Q2.fraction.20\": -0.488636363637,"
+        },
+        {
+          "file": "model.json",
+          "line": 1418,
+          "text": "        \"PWL.Q2.fraction.21\": -0.48863636363600005"
+        },
+        {
+          "file": "model.json",
+          "line": 1427,
+          "text": "        \"PWL.Q2.segment.0\": -80.1025,"
+        },
+        {
+          "file": "model.json",
+          "line": 1429,
+          "text": "        \"PWL.Q2.segment.2\": -63.564380165285,"
+        },
+        {
+          "file": "model.json",
+          "line": 1435,
+          "text": "        \"PWL.Q2.segment.8\": -25.410764462809,"
+        },
+        {
+          "file": "model.json",
+          "line": 1436,
+          "text": "        \"PWL.Q2.segment.9\": -20.723186983474,"
+        },
+        {
+          "file": "model.json",
+          "line": 1438,
+          "text": "        \"PWL.Q2.segment.11\": -12.780625,"
+        },
+        {
+          "file": "model.json",
+          "line": 1447,
+          "text": "        \"PWL.Q2.segment.20\": -0.676880165289,"
+        },
+        {
+          "file": "model.json",
+          "line": 1451,
+          "text": "        \"PWL.Q2.fraction.2\": 7.552763429746001,"
+        },
+        {
+          "file": "model.json",
+          "line": 1452,
+          "text": "        \"PWL.Q2.fraction.3\": 7.0752324380120015,"
+        },
+        {
+          "file": "model.json",
+          "line": 1454,
+          "text": "        \"PWL.Q2.fraction.5\": 6.120170454541004,"
+        },
+        {
+          "file": "model.json",
+          "line": 1462,
+          "text": "        \"PWL.Q2.fraction.13\": 2.29992252066,"
+        },
+        {
+          "file": "model.json",
+          "line": 1467,
+          "text": "        \"PWL.Q2.fraction.18\": -0.087732438016,"
+        },
+        {
+          "file": "model.json",
+          "line": 1469,
+          "text": "        \"PWL.Q2.fraction.20\": -1.042794421489,"
+        },
+        {
+          "file": "model.json",
+          "line": 1470,
+          "text": "        \"PWL.Q2.fraction.21\": -1.5203254132220003"
+        },
+        {
+          "file": "model.json",
+          "line": 1507,
+          "text": "        \"positive_deficit.INJECT1\": -2.243320164458"
+        },
+        {
+          "file": "model.json",
+          "line": 1555,
+          "text": "        \"PWL.own2_INJECT3\": -0.17884392421295806,"
+        },
+        {
+          "file": "model.json",
+          "line": 1658,
+          "text": "        \"Q\": -0.1880912450856571"
+        },
+        {
+          "file": "model.json",
+          "line": 1660,
+          "text": "      \"lower\": -7.120488111346069,"
+        },
+        {
+          "file": "model.json",
+          "line": 1661,
+          "text": "      \"upper\": -7.120488111346069"
+        },
+        {
+          "file": "model.json",
+          "line": 1725,
+          "text": "        \"positive_deficit.INJECT7\": 0.7809764374989999"
+        },
+        {
+          "file": "model.json",
+          "line": 1728,
+          "text": "      \"upper\": 0.7809764374989999"
+        },
+        {
+          "file": "model.json",
+          "line": 1753,
+          "text": "        \"q.INJECT8\": -0.12252418329204995,"
+        },
+        {
+          "file": "model.json",
+          "line": 1773,
+          "text": "        \"positive_deficit.INJECT8\": 2.2204481707759998"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "deficits": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 73,
+          "text": "        d = m.var(f'deficit.{w}')"
+        },
+        {
+          "file": "solve.py",
+          "line": 76,
+          "text": "        coeff = public['layer1_deficit_models'][w]"
+        },
+        {
+          "file": "solve.py",
+          "line": 86,
+          "text": "        lo, hi = public['deficit_bounds'][w]"
+        },
+        {
+          "file": "solve.py",
+          "line": 92,
+          "text": "            active = m.var(f'positive_deficit.{w}', binary=True)"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 12,
+          "text": "Os d\u00e9ficits s\u00e3o exatamente as express\u00f5es afins de `layer1_deficit_models`, com os dois termos adicionais publicados para INJECT3:"
+        },
+        {
+          "file": "model.json",
+          "line": 462,
+          "text": "      \"name\": \"deficit.INJECT1\","
+        },
+        {
+          "file": "model.json",
+          "line": 480,
+          "text": "      \"name\": \"positive_deficit.INJECT1\","
+        },
+        {
+          "file": "model.json",
+          "line": 486,
+          "text": "      \"name\": \"deficit.INJECT2\","
+        },
+        {
+          "file": "model.json",
+          "line": 504,
+          "text": "      \"name\": \"deficit.INJECT3\","
+        },
+        {
+          "file": "model.json",
+          "line": 522,
+          "text": "      \"name\": \"positive_deficit.INJECT3\","
+        },
+        {
+          "file": "model.json",
+          "line": 528,
+          "text": "      \"name\": \"deficit.INJECT4\","
+        },
+        {
+          "file": "model.json",
+          "line": 546,
+          "text": "      \"name\": \"deficit.INJECT5\","
+        },
+        {
+          "file": "model.json",
+          "line": 564,
+          "text": "      \"name\": \"deficit.INJECT6\","
+        },
+        {
+          "file": "model.json",
+          "line": 582,
+          "text": "      \"name\": \"positive_deficit.INJECT6\","
+        },
+        {
+          "file": "model.json",
+          "line": 588,
+          "text": "      \"name\": \"deficit.INJECT7\","
+        },
+        {
+          "file": "model.json",
+          "line": 606,
+          "text": "      \"name\": \"positive_deficit.INJECT7\","
+        },
+        {
+          "file": "model.json",
+          "line": 612,
+          "text": "      \"name\": \"deficit.INJECT8\","
+        },
+        {
+          "file": "model.json",
+          "line": 630,
+          "text": "      \"name\": \"positive_deficit.INJECT8\","
+        },
+        {
+          "file": "model.json",
+          "line": 1478,
+          "text": "        \"deficit.INJECT1\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1488,
+          "text": "        \"deficit.INJECT1\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1497,
+          "text": "        \"deficit.INJECT1\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1498,
+          "text": "        \"positive_deficit.INJECT1\": 4.158623832287001"
+        },
+        {
+          "file": "model.json",
+          "line": 1507,
+          "text": "        \"positive_deficit.INJECT1\": -2.243320164458"
+        },
+        {
+          "file": "model.json",
+          "line": 1525,
+          "text": "        \"deficit.INJECT2\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1534,
+          "text": "        \"deficit.INJECT2\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1552,
+          "text": "        \"deficit.INJECT3\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1565,
+          "text": "        \"deficit.INJECT3\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1574,
+          "text": "        \"deficit.INJECT3\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1575,
+          "text": "        \"positive_deficit.INJECT3\": 0.22799959676"
+        },
+        {
+          "file": "model.json",
+          "line": 1584,
+          "text": "        \"positive_deficit.INJECT3\": -3.841545385355"
+        },
+        {
+          "file": "model.json",
+          "line": 1602,
+          "text": "        \"deficit.INJECT4\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1611,
+          "text": "        \"deficit.INJECT4\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1629,
+          "text": "        \"deficit.INJECT5\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1638,
+          "text": "        \"deficit.INJECT5\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1656,
+          "text": "        \"deficit.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1667,
+          "text": "        \"deficit.INJECT6\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1676,
+          "text": "        \"deficit.INJECT6\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1677,
+          "text": "        \"positive_deficit.INJECT6\": 2.5875215171029997"
+        },
+        {
+          "file": "model.json",
+          "line": 1686,
+          "text": "        \"positive_deficit.INJECT6\": -5.5829328382400005"
+        },
+        {
+          "file": "model.json",
+          "line": 1704,
+          "text": "        \"deficit.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1715,
+          "text": "        \"deficit.INJECT7\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1724,
+          "text": "        \"deficit.INJECT7\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1725,
+          "text": "        \"positive_deficit.INJECT7\": 0.7809764374989999"
+        },
+        {
+          "file": "model.json",
+          "line": 1734,
+          "text": "        \"positive_deficit.INJECT7\": -5.144797401615"
+        },
+        {
+          "file": "model.json",
+          "line": 1752,
+          "text": "        \"deficit.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1763,
+          "text": "        \"deficit.INJECT8\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1772,
+          "text": "        \"deficit.INJECT8\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1773,
+          "text": "        \"positive_deficit.INJECT8\": 2.2204481707759998"
+        },
+        {
+          "file": "model.json",
+          "line": 1782,
+          "text": "        \"positive_deficit.INJECT8\": -5.8891848393620005"
+        },
+        {
+          "file": "model.json",
+          "line": 2218,
+          "text": "    \"clip\": \"positive-part binary disjunction with valid public deficit intervals; upper clipping is redundant by proved bound\""
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "clipping": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 74,
+          "text": "        c = m.var(f'clipped.{w}', lower=0)"
+        },
+        {
+          "file": "solve.py",
+          "line": 114,
+          "text": "    regimes = {}"
+        },
+        {
+          "file": "solve.py",
+          "line": 118,
+          "text": "            y = m.var(f'regime.{w}', binary=True)"
+        },
+        {
+          "file": "solve.py",
+          "line": 119,
+          "text": "            regimes[w] = y"
+        },
+        {
+          "file": "solve.py",
+          "line": 121,
+          "text": "            threshold = e['regime_threshold']"
+        },
+        {
+          "file": "solve.py",
+          "line": 124,
+          "text": "        m.row({v: 1 for v in regimes.values()}, upper=e['max_high_regimes'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 126,
+          "text": "    return (m, q, r, R, F, FW, regimes)"
+        },
+        {
+          "file": "solve.py",
+          "line": 136,
+          "text": "    model, q, r, R, F, FW, regimes = build(public, args.epsilon)"
+        },
+        {
+          "file": "solve.py",
+          "line": 142,
+          "text": "    if regimes:"
+        },
+        {
+          "file": "solve.py",
+          "line": 143,
+          "text": "        output['regimes'] = {w: int(round(x[i])) for w, i in regimes.items()}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 19,
+          "text": "Coeficientes ausentes s\u00e3o zero. Cada (P) \u00e9 a interpola\u00e7\u00e3o **linear entre os n\u00f3s e valores publicados**, sem extrapola\u00e7\u00e3o. Define-se (r_i=q_i-\\operatorname{clip}(d_i,0,q_i)\\), (R=\\sum_i r_i\\), (Z=(R-600)/20\\) e (v_i=(r_i-80)/20\\). As fun\u00e7\u00f5es de sa\u00edda s\u00e3o"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 39,
+          "text": "## Clipping exato"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 41,
+          "text": "Os limites p\u00fablicos v\u00e1lidos de d\u00e9ficit fornecem (L_i\\le d_i\\le U_i\\). Para todos os po\u00e7os, (U_i<\\min q_i\\); portanto, no conjunto vi\u00e1vel publicado, (\\operatorname{clip}(d_i,0,q_i)=\\max(d_i,0)\\). Esta identidade n\u00e3o acrescenta uma restri\u00e7\u00e3o. Para (L_i<0<U_i), a vari\u00e1vel (c_i=\\max(d_i,0)\\) usa um bin\u00e1rio (h_i):"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "Se `experimental_extension` estiver presente no JSON p\u00fablico, o modelo inclui os bin\u00e1rios de regime, a cardinalidade, a capacidade de grupo e a condi\u00e7\u00e3o de limiar definidos ali. Com (y_i=0\\), (q_i\\le T\\); com (y_i=1\\), (q_i\\ge T\\). As duas implica\u00e7\u00f5es usam somente os limites do dom\u00ednio de (q_i). Os bin\u00e1rios s\u00e3o emitidos em `regimes`. A inst\u00e2ncia p\u00fablica atual n\u00e3o cont\u00e9m essa extens\u00e3o."
+        },
+        {
+          "file": "model.json",
+          "line": 468,
+          "text": "      \"name\": \"clipped.INJECT1\","
+        },
+        {
+          "file": "model.json",
+          "line": 492,
+          "text": "      \"name\": \"clipped.INJECT2\","
+        },
+        {
+          "file": "model.json",
+          "line": 510,
+          "text": "      \"name\": \"clipped.INJECT3\","
+        },
+        {
+          "file": "model.json",
+          "line": 534,
+          "text": "      \"name\": \"clipped.INJECT4\","
+        },
+        {
+          "file": "model.json",
+          "line": 552,
+          "text": "      \"name\": \"clipped.INJECT5\","
+        },
+        {
+          "file": "model.json",
+          "line": 570,
+          "text": "      \"name\": \"clipped.INJECT6\","
+        },
+        {
+          "file": "model.json",
+          "line": 594,
+          "text": "      \"name\": \"clipped.INJECT7\","
+        },
+        {
+          "file": "model.json",
+          "line": 618,
+          "text": "      \"name\": \"clipped.INJECT8\","
+        },
+        {
+          "file": "model.json",
+          "line": 1487,
+          "text": "        \"clipped.INJECT1\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1496,
+          "text": "        \"clipped.INJECT1\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1506,
+          "text": "        \"clipped.INJECT1\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1517,
+          "text": "        \"clipped.INJECT1\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1533,
+          "text": "        \"clipped.INJECT2\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1544,
+          "text": "        \"clipped.INJECT2\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1564,
+          "text": "        \"clipped.INJECT3\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1573,
+          "text": "        \"clipped.INJECT3\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1583,
+          "text": "        \"clipped.INJECT3\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1594,
+          "text": "        \"clipped.INJECT3\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1610,
+          "text": "        \"clipped.INJECT4\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1621,
+          "text": "        \"clipped.INJECT4\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1637,
+          "text": "        \"clipped.INJECT5\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1648,
+          "text": "        \"clipped.INJECT5\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1666,
+          "text": "        \"clipped.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1675,
+          "text": "        \"clipped.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1685,
+          "text": "        \"clipped.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1696,
+          "text": "        \"clipped.INJECT6\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1714,
+          "text": "        \"clipped.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1723,
+          "text": "        \"clipped.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1733,
+          "text": "        \"clipped.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1744,
+          "text": "        \"clipped.INJECT7\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1762,
+          "text": "        \"clipped.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1771,
+          "text": "        \"clipped.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1781,
+          "text": "        \"clipped.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1792,
+          "text": "        \"clipped.INJECT8\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 2218,
+          "text": "    \"clip\": \"positive-part binary disjunction with valid public deficit intervals; upper clipping is redundant by proved bound\""
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "pwl": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 33,
+          "text": "    def pwl(self, name, x, spec):"
+        },
+        {
+          "file": "solve.py",
+          "line": 36,
+          "text": "        bs = [self.var(f'{name}.segment.{j}', binary=True) for j in range(len(xs) - 1)]"
+        },
+        {
+          "file": "solve.py",
+          "line": 69,
+          "text": "    pwl_own = m.pwl('PWL.own2_INJECT3', own3, public['pwl_functions']['own2_INJECT3'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 70,
+          "text": "    pwl_Q = m.pwl('PWL.Q2', Q, public['pwl_functions']['Q2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 83,
+          "text": "            expression[pwl_own] = -coeff['own2']"
+        },
+        {
+          "file": "solve.py",
+          "line": 84,
+          "text": "            expression[pwl_Q] = -coeff['Q2']"
+        },
+        {
+          "file": "solve.py",
+          "line": 103,
+          "text": "    pwl_Z = m.pwl('PWL.Z2', Z, public['pwl_functions']['Z2'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 106,
+          "text": "    frow = {F: 1, pwl_Z: -fc['Z2']}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 29,
+          "text": "Para cada fun\u00e7\u00e3o (P) com n\u00f3s ((x_j,y_j)), um bin\u00e1rio (b_j) e uma fra\u00e7\u00e3o cont\u00ednua (t_j) por segmento consecutivo satisfazem"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 37,
+          "text": "Logo, exatamente um segmento \u00e9 selecionado e seu valor \u00e9 a interpola\u00e7\u00e3o linear p\u00fablica, inclusive nos extremos. Os segmentos adjacentes podem representar o mesmo n\u00f3 sem alterar o valor. `model.json` cont\u00e9m todas as linhas e vari\u00e1veis desta formula\u00e7\u00e3o com o limite de FWIT marcado pelo par\u00e2metro `epsilon_FWIT`."
+        },
+        {
+          "file": "model.json",
+          "line": 78,
+          "text": "      \"name\": \"PWL.own2_INJECT3\","
+        },
+        {
+          "file": "model.json",
+          "line": 84,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.0\","
+        },
+        {
+          "file": "model.json",
+          "line": 90,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.1\","
+        },
+        {
+          "file": "model.json",
+          "line": 96,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.2\","
+        },
+        {
+          "file": "model.json",
+          "line": 102,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.3\","
+        },
+        {
+          "file": "model.json",
+          "line": 108,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.4\","
+        },
+        {
+          "file": "model.json",
+          "line": 114,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.5\","
+        },
+        {
+          "file": "model.json",
+          "line": 120,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.6\","
+        },
+        {
+          "file": "model.json",
+          "line": 126,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.7\","
+        },
+        {
+          "file": "model.json",
+          "line": 132,
+          "text": "      \"name\": \"PWL.own2_INJECT3.segment.8\","
+        },
+        {
+          "file": "model.json",
+          "line": 138,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.0\","
+        },
+        {
+          "file": "model.json",
+          "line": 144,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.1\","
+        },
+        {
+          "file": "model.json",
+          "line": 150,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.2\","
+        },
+        {
+          "file": "model.json",
+          "line": 156,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.3\","
+        },
+        {
+          "file": "model.json",
+          "line": 162,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.4\","
+        },
+        {
+          "file": "model.json",
+          "line": 168,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.5\","
+        },
+        {
+          "file": "model.json",
+          "line": 174,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.6\","
+        },
+        {
+          "file": "model.json",
+          "line": 180,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.7\","
+        },
+        {
+          "file": "model.json",
+          "line": 186,
+          "text": "      \"name\": \"PWL.own2_INJECT3.fraction.8\","
+        },
+        {
+          "file": "model.json",
+          "line": 192,
+          "text": "      \"name\": \"PWL.Q2\","
+        },
+        {
+          "file": "model.json",
+          "line": 198,
+          "text": "      \"name\": \"PWL.Q2.segment.0\","
+        },
+        {
+          "file": "model.json",
+          "line": 204,
+          "text": "      \"name\": \"PWL.Q2.segment.1\","
+        },
+        {
+          "file": "model.json",
+          "line": 210,
+          "text": "      \"name\": \"PWL.Q2.segment.2\","
+        },
+        {
+          "file": "model.json",
+          "line": 216,
+          "text": "      \"name\": \"PWL.Q2.segment.3\","
+        },
+        {
+          "file": "model.json",
+          "line": 222,
+          "text": "      \"name\": \"PWL.Q2.segment.4\","
+        },
+        {
+          "file": "model.json",
+          "line": 228,
+          "text": "      \"name\": \"PWL.Q2.segment.5\","
+        },
+        {
+          "file": "model.json",
+          "line": 234,
+          "text": "      \"name\": \"PWL.Q2.segment.6\","
+        },
+        {
+          "file": "model.json",
+          "line": 240,
+          "text": "      \"name\": \"PWL.Q2.segment.7\","
+        },
+        {
+          "file": "model.json",
+          "line": 246,
+          "text": "      \"name\": \"PWL.Q2.segment.8\","
+        },
+        {
+          "file": "model.json",
+          "line": 252,
+          "text": "      \"name\": \"PWL.Q2.segment.9\","
+        },
+        {
+          "file": "model.json",
+          "line": 258,
+          "text": "      \"name\": \"PWL.Q2.segment.10\","
+        },
+        {
+          "file": "model.json",
+          "line": 264,
+          "text": "      \"name\": \"PWL.Q2.segment.11\","
+        },
+        {
+          "file": "model.json",
+          "line": 270,
+          "text": "      \"name\": \"PWL.Q2.segment.12\","
+        },
+        {
+          "file": "model.json",
+          "line": 276,
+          "text": "      \"name\": \"PWL.Q2.segment.13\","
+        },
+        {
+          "file": "model.json",
+          "line": 282,
+          "text": "      \"name\": \"PWL.Q2.segment.14\","
+        },
+        {
+          "file": "model.json",
+          "line": 288,
+          "text": "      \"name\": \"PWL.Q2.segment.15\","
+        },
+        {
+          "file": "model.json",
+          "line": 294,
+          "text": "      \"name\": \"PWL.Q2.segment.16\","
+        },
+        {
+          "file": "model.json",
+          "line": 300,
+          "text": "      \"name\": \"PWL.Q2.segment.17\","
+        },
+        {
+          "file": "model.json",
+          "line": 306,
+          "text": "      \"name\": \"PWL.Q2.segment.18\","
+        },
+        {
+          "file": "model.json",
+          "line": 312,
+          "text": "      \"name\": \"PWL.Q2.segment.19\","
+        },
+        {
+          "file": "model.json",
+          "line": 318,
+          "text": "      \"name\": \"PWL.Q2.segment.20\","
+        },
+        {
+          "file": "model.json",
+          "line": 324,
+          "text": "      \"name\": \"PWL.Q2.segment.21\","
+        },
+        {
+          "file": "model.json",
+          "line": 330,
+          "text": "      \"name\": \"PWL.Q2.fraction.0\","
+        },
+        {
+          "file": "model.json",
+          "line": 336,
+          "text": "      \"name\": \"PWL.Q2.fraction.1\","
+        },
+        {
+          "file": "model.json",
+          "line": 342,
+          "text": "      \"name\": \"PWL.Q2.fraction.2\","
+        },
+        {
+          "file": "model.json",
+          "line": 348,
+          "text": "      \"name\": \"PWL.Q2.fraction.3\","
+        },
+        {
+          "file": "model.json",
+          "line": 354,
+          "text": "      \"name\": \"PWL.Q2.fraction.4\","
+        },
+        {
+          "file": "model.json",
+          "line": 360,
+          "text": "      \"name\": \"PWL.Q2.fraction.5\","
+        },
+        {
+          "file": "model.json",
+          "line": 366,
+          "text": "      \"name\": \"PWL.Q2.fraction.6\","
+        },
+        {
+          "file": "model.json",
+          "line": 372,
+          "text": "      \"name\": \"PWL.Q2.fraction.7\","
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "big_m": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 86,
+          "text": "        lo, hi = public['deficit_bounds'][w]"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "Se `experimental_extension` estiver presente no JSON p\u00fablico, o modelo inclui os bin\u00e1rios de regime, a cardinalidade, a capacidade de grupo e a condi\u00e7\u00e3o de limiar definidos ali. Com (y_i=0\\), (q_i\\le T\\); com (y_i=1\\), (q_i\\ge T\\). As duas implica\u00e7\u00f5es usam somente os limites do dom\u00ednio de (q_i). Os bin\u00e1rios s\u00e3o emitidos em `regimes`. A inst\u00e2ncia p\u00fablica atual n\u00e3o cont\u00e9m essa extens\u00e3o."
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "objective": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 45,
+          "text": "    def solve(self, objective):"
+        },
+        {
+          "file": "solve.py",
+          "line": 54,
+          "text": "        cost[objective] = -1"
+        },
+        {
+          "file": "solve.py",
+          "line": 104,
+          "text": "    fc = public['layer2']['FOPT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 105,
+          "text": "    F = m.var('FOPT')"
+        },
+        {
+          "file": "solve.py",
+          "line": 141,
+          "text": "    output = {'status': 'optimal' if result.status == 0 else 'limit_reached', 'epsilon_FWIT': args.epsilon, 'requested': {w: float(x[i]) for w, i in q.items()}, 'realized': {w: float(x[i]) for w, i in r.items()}, 'R': float(x[R]), 'FOPT': float(x[F]), 'FWIT': float(x[FW]), 'solver_gap': float(result.mip_gap)}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 22,
+          "text": "FOPT=A+\\sum_i B_i v_i+C P_{Z2}(Z),\\qquad FWIT=D+E Z,"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 25,
+          "text": "com todos os coeficientes de `layer2`. O MILP maximiza (FOPT) sujeito a (FWIT\\le\\epsilon_{FWIT}\\)."
+        },
+        {
+          "file": "model.json",
+          "line": 4,
+          "text": "  \"sense\": \"maximize\","
+        },
+        {
+          "file": "model.json",
+          "line": 5,
+          "text": "  \"objective\": {"
+        },
+        {
+          "file": "model.json",
+          "line": 6,
+          "text": "    \"variable\": \"FOPT\","
+        },
+        {
+          "file": "model.json",
+          "line": 942,
+          "text": "      \"name\": \"FOPT\","
+        },
+        {
+          "file": "model.json",
+          "line": 2184,
+          "text": "        \"FOPT\": 1,"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "budget": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 58,
+          "text": "def build(public, epsilon):"
+        },
+        {
+          "file": "solve.py",
+          "line": 110,
+          "text": "    wc = public['layer2']['FWIT']['coefficients']"
+        },
+        {
+          "file": "solve.py",
+          "line": 111,
+          "text": "    FW = m.var('FWIT')"
+        },
+        {
+          "file": "solve.py",
+          "line": 113,
+          "text": "    m.row({FW: 1}, upper=epsilon)"
+        },
+        {
+          "file": "solve.py",
+          "line": 130,
+          "text": "    parser.add_argument('--epsilon', required=True, type=float)"
+        },
+        {
+          "file": "solve.py",
+          "line": 133,
+          "text": "    if not math.isfinite(args.epsilon):"
+        },
+        {
+          "file": "solve.py",
+          "line": 134,
+          "text": "        parser.error('epsilon must be finite')"
+        },
+        {
+          "file": "solve.py",
+          "line": 136,
+          "text": "    model, q, r, R, F, FW, regimes = build(public, args.epsilon)"
+        },
+        {
+          "file": "solve.py",
+          "line": 141,
+          "text": "    output = {'status': 'optimal' if result.status == 0 else 'limit_reached', 'epsilon_FWIT': args.epsilon, 'requested': {w: float(x[i]) for w, i in q.items()}, 'realized': {w: float(x[i]) for w, i in r.items()}, 'R': float(x[R]), 'FOPT': float(x[F]), 'FWIT': float(x[FW]), 'solver_gap': float(result.mip_gap)}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 22,
+          "text": "FOPT=A+\\sum_i B_i v_i+C P_{Z2}(Z),\\qquad FWIT=D+E Z,"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 25,
+          "text": "com todos os coeficientes de `layer2`. O MILP maximiza (FOPT) sujeito a (FWIT\\le\\epsilon_{FWIT}\\)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 37,
+          "text": "Logo, exatamente um segmento \u00e9 selecionado e seu valor \u00e9 a interpola\u00e7\u00e3o linear p\u00fablica, inclusive nos extremos. Os segmentos adjacentes podem representar o mesmo n\u00f3 sem alterar o valor. `model.json` cont\u00e9m todas as linhas e vari\u00e1veis desta formula\u00e7\u00e3o com o limite de FWIT marcado pelo par\u00e2metro `epsilon_FWIT`."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 55,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` usa SciPy/HiGHS com toler\u00e2ncia relativa de gap (10^{-8}). `solver_gap` \u00e9 o gap relativo informado pelo solver. `status` \u00e9 `optimal` quando o solver comprova otimalidade; caso exista incumbente e o limite de tempo seja atingido, \u00e9 `limit_reached`. Na aus\u00eancia de solu\u00e7\u00e3o, o programa falha explicitamente. WBHP \u00e9 apenas valida\u00e7\u00e3o f\u00edsica externa e n\u00e3o in"
+        },
+        {
+          "file": "model.json",
+          "line": 10,
+          "text": "    \"name\": \"epsilon_FWIT\","
+        },
+        {
+          "file": "model.json",
+          "line": 12,
+          "text": "    \"use\": \"upper bound of row FWIT_limit\""
+        },
+        {
+          "file": "model.json",
+          "line": 948,
+          "text": "      \"name\": \"FWIT\","
+        },
+        {
+          "file": "model.json",
+          "line": 2201,
+          "text": "        \"FWIT\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 2208,
+          "text": "      \"name\": \"FWIT_limit\","
+        },
+        {
+          "file": "model.json",
+          "line": 2210,
+          "text": "        \"FWIT\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 2213,
+          "text": "      \"upper\": \"epsilon_FWIT\""
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "no_extra_constraints": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 86,
+          "text": "        lo, hi = public['deficit_bounds'][w]"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 49,
+          "text": "Em po\u00e7os cujo d\u00e9ficit \u00e9 identicamente zero, usa-se (c_i=d_i=0\\). O c\u00f3digo amplia (L_i,U_i) em (10^{-7}) para fora, absorvendo o arredondamento decimal dos limites publicados. Esses limites s\u00e3o usados somente para constantes v\u00e1lidas da disjun\u00e7\u00e3o; n\u00e3o s\u00e3o impostos como restri\u00e7\u00f5es adicionais sobre (d_i). Os `realized_bounds` tamb\u00e9m n\u00e3o s\u00e3o impostos. (r_i=q_i-c_i\\)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 55,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` usa SciPy/HiGHS com toler\u00e2ncia relativa de gap (10^{-8}). `solver_gap` \u00e9 o gap relativo informado pelo solver. `status` \u00e9 `optimal` quando o solver comprova otimalidade; caso exista incumbente e o limite de tempo seja atingido, \u00e9 `limit_reached`. Na aus\u00eancia de solu\u00e7\u00e3o, o programa falha explicitamente. WBHP \u00e9 apenas valida\u00e7\u00e3o f\u00edsica externa e n\u00e3o in"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "no_hardcode": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 9,
+          "text": "DATA = ROOT / 'shared' / 'problema_p2_public.json'"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 1,
+          "text": "# Formula\u00e7\u00e3o MILP exata do problema p\u00fablico P2"
+        },
+        {
+          "file": "model.json",
+          "line": 2,
+          "text": "  \"schema\": \"p2-exact-milp-v1\","
+        },
+        {
+          "file": "model.json",
+          "line": 3,
+          "text": "  \"source\": \"shared/problema_p2_public.json\","
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "implementation": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 6,
+          "text": "from scipy.optimize import Bounds, LinearConstraint, milp"
+        },
+        {
+          "file": "solve.py",
+          "line": 38,
+          "text": "        self.eq({b: 1 for b in bs}, 1)"
+        },
+        {
+          "file": "solve.py",
+          "line": 41,
+          "text": "        self.eq({x: 1, **{b: -xs[j] for j, b in enumerate(bs)}, **{t: -(xs[j + 1] - xs[j]) for j, t in enumerate(ts)}})"
+        },
+        {
+          "file": "solve.py",
+          "line": 42,
+          "text": "        self.eq({y: 1, **{b: -ys[j] for j, b in enumerate(bs)}, **{t: -(ys[j + 1] - ys[j]) for j, t in enumerate(ts)}})"
+        },
+        {
+          "file": "solve.py",
+          "line": 55,
+          "text": "        result = milp(cost, integrality=np.asarray(self.integer), bounds=Bounds(self.lower, self.upper), constraints=LinearConstraint(matrix, self.row_lower, self.row_upper), options={'mip_rel_gap': 1e-08, 'time_limit': 100})"
+        },
+        {
+          "file": "solve.py",
+          "line": 66,
+          "text": "    m.eq({Q: 20, **{v: -1 for v in q.values()}}, -600)"
+        },
+        {
+          "file": "solve.py",
+          "line": 68,
+          "text": "    m.eq({own3: 20, q['INJECT3']: -1}, -80)"
+        },
+        {
+          "file": "solve.py",
+          "line": 85,
+          "text": "        m.eq(expression, coeff.get('intercept', 0) - coeff.get('own', 0) * 4)"
+        },
+        {
+          "file": "solve.py",
+          "line": 88,
+          "text": "            m.eq({c: 1, d: -1})"
+        },
+        {
+          "file": "solve.py",
+          "line": 97,
+          "text": "            m.eq({c: 1, d: -1} if lo >= 0 else {c: 1})"
+        },
+        {
+          "file": "solve.py",
+          "line": 98,
+          "text": "        m.eq({r[w]: 1, q[w]: -1, c: 1})"
+        },
+        {
+          "file": "solve.py",
+          "line": 100,
+          "text": "    m.eq({R: 1, **{v: -1 for v in r.values()}})"
+        },
+        {
+          "file": "solve.py",
+          "line": 102,
+          "text": "    m.eq({Z: 20, R: -1}, -600)"
+        },
+        {
+          "file": "solve.py",
+          "line": 109,
+          "text": "    m.eq(frow, fc['intercept'] - 4 * sum((fc[f'r{i}'] for i in range(1, len(wells) + 1))))"
+        },
+        {
+          "file": "solve.py",
+          "line": 112,
+          "text": "    m.eq({FW: 1, Z: -wc['Z']}, wc['intercept'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 139,
+          "text": "        raise RuntimeError(f'MILP has no solution: {result.message}')"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 1,
+          "text": "# Formula\u00e7\u00e3o MILP exata do problema p\u00fablico P2"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 25,
+          "text": "com todos os coeficientes de `layer2`. O MILP maximiza (FOPT) sujeito a (FWIT\\le\\epsilon_{FWIT}\\)."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 55,
+          "text": "`python3 solve.py --epsilon VALUE --output FILE` usa SciPy/HiGHS com toler\u00e2ncia relativa de gap (10^{-8}). `solver_gap` \u00e9 o gap relativo informado pelo solver. `status` \u00e9 `optimal` quando o solver comprova otimalidade; caso exista incumbente e o limite de tempo seja atingido, \u00e9 `limit_reached`. Na aus\u00eancia de solu\u00e7\u00e3o, o programa falha explicitamente. WBHP \u00e9 apenas valida\u00e7\u00e3o f\u00edsica externa e n\u00e3o in"
+        },
+        {
+          "file": "model.json",
+          "line": 2,
+          "text": "  \"schema\": \"p2-exact-milp-v1\","
+        },
+        {
+          "file": "model.json",
+          "line": 954,
+          "text": "  \"constraints\": ["
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "regimes": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 17,
+          "text": "    def var(self, name, lower=-math.inf, upper=math.inf, binary=False):"
+        },
+        {
+          "file": "solve.py",
+          "line": 20,
+          "text": "        self.lower.append(0 if binary else lower)"
+        },
+        {
+          "file": "solve.py",
+          "line": 21,
+          "text": "        self.upper.append(1 if binary else upper)"
+        },
+        {
+          "file": "solve.py",
+          "line": 22,
+          "text": "        self.integer.append(int(binary))"
+        },
+        {
+          "file": "solve.py",
+          "line": 36,
+          "text": "        bs = [self.var(f'{name}.segment.{j}', binary=True) for j in range(len(xs) - 1)]"
+        },
+        {
+          "file": "solve.py",
+          "line": 55,
+          "text": "        result = milp(cost, integrality=np.asarray(self.integer), bounds=Bounds(self.lower, self.upper), constraints=LinearConstraint(matrix, self.row_lower, self.row_upper), options={'mip_rel_gap': 1e-08, 'time_limit': 100})"
+        },
+        {
+          "file": "solve.py",
+          "line": 92,
+          "text": "            active = m.var(f'positive_deficit.{w}', binary=True)"
+        },
+        {
+          "file": "solve.py",
+          "line": 114,
+          "text": "    regimes = {}"
+        },
+        {
+          "file": "solve.py",
+          "line": 118,
+          "text": "            y = m.var(f'regime.{w}', binary=True)"
+        },
+        {
+          "file": "solve.py",
+          "line": 119,
+          "text": "            regimes[w] = y"
+        },
+        {
+          "file": "solve.py",
+          "line": 121,
+          "text": "            threshold = e['regime_threshold']"
+        },
+        {
+          "file": "solve.py",
+          "line": 124,
+          "text": "        m.row({v: 1 for v in regimes.values()}, upper=e['max_high_regimes'])"
+        },
+        {
+          "file": "solve.py",
+          "line": 126,
+          "text": "    return (m, q, r, R, F, FW, regimes)"
+        },
+        {
+          "file": "solve.py",
+          "line": 136,
+          "text": "    model, q, r, R, F, FW, regimes = build(public, args.epsilon)"
+        },
+        {
+          "file": "solve.py",
+          "line": 142,
+          "text": "    if regimes:"
+        },
+        {
+          "file": "solve.py",
+          "line": 143,
+          "text": "        output['regimes'] = {w: int(round(x[i])) for w, i in regimes.items()}"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 29,
+          "text": "Para cada fun\u00e7\u00e3o (P) com n\u00f3s ((x_j,y_j)), um bin\u00e1rio (b_j) e uma fra\u00e7\u00e3o cont\u00ednua (t_j) por segmento consecutivo satisfazem"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 41,
+          "text": "Os limites p\u00fablicos v\u00e1lidos de d\u00e9ficit fornecem (L_i\\le d_i\\le U_i\\). Para todos os po\u00e7os, (U_i<\\min q_i\\); portanto, no conjunto vi\u00e1vel publicado, (\\operatorname{clip}(d_i,0,q_i)=\\max(d_i,0)\\). Esta identidade n\u00e3o acrescenta uma restri\u00e7\u00e3o. Para (L_i<0<U_i), a vari\u00e1vel (c_i=\\max(d_i,0)\\) usa um bin\u00e1rio (h_i):"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "Se `experimental_extension` estiver presente no JSON p\u00fablico, o modelo inclui os bin\u00e1rios de regime, a cardinalidade, a capacidade de grupo e a condi\u00e7\u00e3o de limiar definidos ali. Com (y_i=0\\), (q_i\\le T\\); com (y_i=1\\), (q_i\\ge T\\). As duas implica\u00e7\u00f5es usam somente os limites do dom\u00ednio de (q_i). Os bin\u00e1rios s\u00e3o emitidos em `regimes`. A inst\u00e2ncia p\u00fablica atual n\u00e3o cont\u00e9m essa extens\u00e3o."
+        },
+        {
+          "file": "model.json",
+          "line": 85,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 91,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 97,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 103,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 109,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 115,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 121,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 127,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 133,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 199,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 205,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 211,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 217,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 223,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 229,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 235,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 241,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 247,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 253,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 259,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 265,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 271,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 277,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 283,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 289,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 295,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 301,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 307,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 313,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 319,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 325,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 481,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 523,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 583,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 607,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 631,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 655,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 661,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 667,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 673,
+          "text": "      \"type\": \"binary\","
+        },
+        {
+          "file": "model.json",
+          "line": 679,
+          "text": "      \"type\": \"binary\","
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "cardinality": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 124,
+          "text": "        m.row({v: 1 for v in regimes.values()}, upper=e['max_high_regimes'])"
+        },
+        {
+          "file": "formulacao.md",
+          "line": 34,
+          "text": "P(x)=\\sum_j[y_jb_j+(y_{j+1}-y_j)t_j]."
+        },
+        {
+          "file": "formulacao.md",
+          "line": 53,
+          "text": "Se `experimental_extension` estiver presente no JSON p\u00fablico, o modelo inclui os bin\u00e1rios de regime, a cardinalidade, a capacidade de grupo e a condi\u00e7\u00e3o de limiar definidos ali. Com (y_i=0\\), (q_i\\le T\\); com (y_i=1\\), (q_i\\ge T\\). As duas implica\u00e7\u00f5es usam somente os limites do dom\u00ednio de (q_i). Os bin\u00e1rios s\u00e3o emitidos em `regimes`. A inst\u00e2ncia p\u00fablica atual n\u00e3o cont\u00e9m essa extens\u00e3o."
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    },
+    "group": {
+      "primary_decision": "PENDING",
+      "evidence_candidates": [
+        {
+          "file": "solve.py",
+          "line": 125,
+          "text": "        m.row({q[w]: 1 for w in e['wells']}, upper=e['group_capacity'])"
+        },
+        {
+          "file": "model.json",
+          "line": 48,
+          "text": "      \"name\": \"q.INJECT6\","
+        },
+        {
+          "file": "model.json",
+          "line": 54,
+          "text": "      \"name\": \"q.INJECT7\","
+        },
+        {
+          "file": "model.json",
+          "line": 60,
+          "text": "      \"name\": \"q.INJECT8\","
+        },
+        {
+          "file": "model.json",
+          "line": 564,
+          "text": "      \"name\": \"deficit.INJECT6\","
+        },
+        {
+          "file": "model.json",
+          "line": 570,
+          "text": "      \"name\": \"clipped.INJECT6\","
+        },
+        {
+          "file": "model.json",
+          "line": 576,
+          "text": "      \"name\": \"r.INJECT6\","
+        },
+        {
+          "file": "model.json",
+          "line": 582,
+          "text": "      \"name\": \"positive_deficit.INJECT6\","
+        },
+        {
+          "file": "model.json",
+          "line": 588,
+          "text": "      \"name\": \"deficit.INJECT7\","
+        },
+        {
+          "file": "model.json",
+          "line": 594,
+          "text": "      \"name\": \"clipped.INJECT7\","
+        },
+        {
+          "file": "model.json",
+          "line": 600,
+          "text": "      \"name\": \"r.INJECT7\","
+        },
+        {
+          "file": "model.json",
+          "line": 606,
+          "text": "      \"name\": \"positive_deficit.INJECT7\","
+        },
+        {
+          "file": "model.json",
+          "line": 612,
+          "text": "      \"name\": \"deficit.INJECT8\","
+        },
+        {
+          "file": "model.json",
+          "line": 618,
+          "text": "      \"name\": \"clipped.INJECT8\","
+        },
+        {
+          "file": "model.json",
+          "line": 624,
+          "text": "      \"name\": \"r.INJECT8\","
+        },
+        {
+          "file": "model.json",
+          "line": 630,
+          "text": "      \"name\": \"positive_deficit.INJECT8\","
+        },
+        {
+          "file": "model.json",
+          "line": 963,
+          "text": "        \"q.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 964,
+          "text": "        \"q.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 965,
+          "text": "        \"q.INJECT8\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 979,
+          "text": "        \"q.INJECT6\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 980,
+          "text": "        \"q.INJECT7\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 981,
+          "text": "        \"q.INJECT8\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1137,
+          "text": "        \"PWL.own2_INJECT3.fraction.6\": -1.6966222993830002,"
+        },
+        {
+          "file": "model.json",
+          "line": 1139,
+          "text": "        \"PWL.own2_INJECT3.fraction.8\": -2.5016300154319993"
+        },
+        {
+          "file": "model.json",
+          "line": 1460,
+          "text": "        \"PWL.Q2.fraction.11\": 3.2549845041300003,"
+        },
+        {
+          "file": "model.json",
+          "line": 1656,
+          "text": "        \"deficit.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1657,
+          "text": "        \"q.INJECT6\": -0.10447703090352382,"
+        },
+        {
+          "file": "model.json",
+          "line": 1666,
+          "text": "        \"clipped.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1667,
+          "text": "        \"deficit.INJECT6\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1675,
+          "text": "        \"clipped.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1676,
+          "text": "        \"deficit.INJECT6\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1677,
+          "text": "        \"positive_deficit.INJECT6\": 2.5875215171029997"
+        },
+        {
+          "file": "model.json",
+          "line": 1685,
+          "text": "        \"clipped.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1686,
+          "text": "        \"positive_deficit.INJECT6\": -5.5829328382400005"
+        },
+        {
+          "file": "model.json",
+          "line": 1694,
+          "text": "        \"r.INJECT6\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1695,
+          "text": "        \"q.INJECT6\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1696,
+          "text": "        \"clipped.INJECT6\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1704,
+          "text": "        \"deficit.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1705,
+          "text": "        \"q.INJECT7\": -0.066165914683786,"
+        },
+        {
+          "file": "model.json",
+          "line": 1714,
+          "text": "        \"clipped.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1715,
+          "text": "        \"deficit.INJECT7\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1723,
+          "text": "        \"clipped.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1724,
+          "text": "        \"deficit.INJECT7\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1725,
+          "text": "        \"positive_deficit.INJECT7\": 0.7809764374989999"
+        },
+        {
+          "file": "model.json",
+          "line": 1733,
+          "text": "        \"clipped.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1734,
+          "text": "        \"positive_deficit.INJECT7\": -5.144797401615"
+        },
+        {
+          "file": "model.json",
+          "line": 1742,
+          "text": "        \"r.INJECT7\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1743,
+          "text": "        \"q.INJECT7\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1744,
+          "text": "        \"clipped.INJECT7\": 1"
+        },
+        {
+          "file": "model.json",
+          "line": 1752,
+          "text": "        \"deficit.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1753,
+          "text": "        \"q.INJECT8\": -0.12252418329204995,"
+        },
+        {
+          "file": "model.json",
+          "line": 1762,
+          "text": "        \"clipped.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1763,
+          "text": "        \"deficit.INJECT8\": -1"
+        },
+        {
+          "file": "model.json",
+          "line": 1771,
+          "text": "        \"clipped.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1772,
+          "text": "        \"deficit.INJECT8\": -1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1773,
+          "text": "        \"positive_deficit.INJECT8\": 2.2204481707759998"
+        },
+        {
+          "file": "model.json",
+          "line": 1781,
+          "text": "        \"clipped.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1782,
+          "text": "        \"positive_deficit.INJECT8\": -5.8891848393620005"
+        },
+        {
+          "file": "model.json",
+          "line": 1790,
+          "text": "        \"r.INJECT8\": 1,"
+        },
+        {
+          "file": "model.json",
+          "line": 1791,
+          "text": "        \"q.INJECT8\": -1,"
+        }
+      ],
+      "interpretation": "Search hits locate material for review; they neither prove completeness nor approve this criterion."
+    }
+  },
+  "primary_record_modified": false,
+  "condition_map_used": false
+}

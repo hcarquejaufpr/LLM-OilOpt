@@ -1,0 +1,110 @@
+{
+  "state": "finished",
+  "physical": {
+    "policy": "P4",
+    "horizon_days": 3600.0,
+    "n_report_steps": 120,
+    "FOPT_OPM_sm3": 508577.21875,
+    "FWIT_OPM_sm3": 2149862.75,
+    "R_OPM_from_FWIT_sm3_day": 597.1840972222222,
+    "R_OPM_sum_well_time_weighted_mean_sm3_day": 597.3032875061035,
+    "wells": {
+      "INJECT1": {
+        "WWIR_time_weighted_mean_sm3_day": 77.79227822621664,
+        "WWIR_final_sm3_day": 79.5,
+        "WWIR_min_sm3_day": 65.35224914550781,
+        "WWIR_max_sm3_day": 79.5,
+        "WBHP_max_barsa": 420.0,
+        "samples_WBHP_ge_419_9": 22
+      },
+      "INJECT2": {
+        "WWIR_time_weighted_mean_sm3_day": 34.5,
+        "WWIR_final_sm3_day": 34.5,
+        "WWIR_min_sm3_day": 34.5,
+        "WWIR_max_sm3_day": 34.5,
+        "WBHP_max_barsa": 413.3770446777344,
+        "samples_WBHP_ge_419_9": 0
+      },
+      "INJECT3": {
+        "WWIR_time_weighted_mean_sm3_day": 128.3510700861613,
+        "WWIR_final_sm3_day": 129.61618041992188,
+        "WWIR_min_sm3_day": 117.92080688476562,
+        "WWIR_max_sm3_day": 129.61618041992188,
+        "WBHP_max_barsa": 420.0,
+        "samples_WBHP_ge_419_9": 20
+      },
+      "INJECT4": {
+        "WWIR_time_weighted_mean_sm3_day": 34.5,
+        "WWIR_final_sm3_day": 34.5,
+        "WWIR_min_sm3_day": 34.5,
+        "WWIR_max_sm3_day": 34.5,
+        "WBHP_max_barsa": 415.4867858886719,
+        "samples_WBHP_ge_419_9": 0
+      },
+      "INJECT5": {
+        "WWIR_time_weighted_mean_sm3_day": 34.5,
+        "WWIR_final_sm3_day": 34.5,
+        "WWIR_min_sm3_day": 34.5,
+        "WWIR_max_sm3_day": 34.5,
+        "WBHP_max_barsa": 413.0899353027344,
+        "samples_WBHP_ge_419_9": 0
+      },
+      "INJECT6": {
+        "WWIR_time_weighted_mean_sm3_day": 59.5,
+        "WWIR_final_sm3_day": 59.5,
+        "WWIR_min_sm3_day": 59.5,
+        "WWIR_max_sm3_day": 59.5,
+        "WBHP_max_barsa": 419.2254333496094,
+        "samples_WBHP_ge_419_9": 0
+      },
+      "INJECT7": {
+        "WWIR_time_weighted_mean_sm3_day": 122.52352746327718,
+        "WWIR_final_sm3_day": 128.0,
+        "WWIR_min_sm3_day": 95.59783935546875,
+        "WWIR_max_sm3_day": 128.0,
+        "WBHP_max_barsa": 420.0,
+        "samples_WBHP_ge_419_9": 29
+      },
+      "INJECT8": {
+        "WWIR_time_weighted_mean_sm3_day": 105.6364117304484,
+        "WWIR_final_sm3_day": 112.5,
+        "WWIR_min_sm3_day": 76.43799591064453,
+        "WWIR_max_sm3_day": 112.5,
+        "WBHP_max_barsa": 420.0,
+        "samples_WBHP_ge_419_9": 33
+      }
+    }
+  },
+  "command": [
+    "nice",
+    "-n",
+    "15",
+    "taskset",
+    "-c",
+    "0",
+    "mpirun",
+    "-np",
+    "1",
+    "${OPM_ROOT}/bin/flow",
+    "EGG_MODEL_ECL.DATA"
+  ],
+  "outputs_sha256": {
+    "EGG_MODEL_ECL.SMSPEC": "6edc318d66b290f1ed2583667d640769bfaeec8f065baf4ebe736403a6b7787f",
+    "EGG_MODEL_ECL.UNSMRY": "698c1e3640d35fd084de681894c9139271785f576dea02360d2076ce6abe16d4",
+    "EGG_MODEL_ECL.DBG": "26fba56fb86c9809fcf715e95b9826b43b4915236b530968938f4221c53acde4",
+    "EGG_MODEL_ECL.DATA": "21b8030d8b1e2aa242abee8674742696930c2b0659741c30824c416d33326f36",
+    "EGG_MODEL_ECL.UNRST": "96a5f8c80e1218e465e477225575cfa087316cf3953df58c4f5b631235612595",
+    "EGG_MODEL_ECL.ESMRY": "838904328f3696653ba95b6b4aeaa5fa85e14a791098532a018aaa52c6399d52",
+    "EGG_MODEL_ECL.EGRID": "7d95591e50874a4bdedbace04aee2400273f02bfdf29087fe2c1eeb8ba17167d",
+    "EGG_MODEL_ECL.INIT": "dd2b032f097ff47a59a5416446e2ecd6083e45da91b6e5fbda8cc1a7fa2d1850",
+    "EGG_MODEL_ECL.PRT": "a2358438cab3745f7b51565e966b68fe6ca2dab7a9fc9abc2222460cac0953f9"
+  },
+  "checks": {
+    "horizon_3600": true,
+    "WBHP_max_420": true
+  },
+  "surrogate_errors": {
+    "FOPT_OPM_minus_model": -268.16183749906486,
+    "FWIT_OPM_minus_model": -10073.260038994718
+  }
+}

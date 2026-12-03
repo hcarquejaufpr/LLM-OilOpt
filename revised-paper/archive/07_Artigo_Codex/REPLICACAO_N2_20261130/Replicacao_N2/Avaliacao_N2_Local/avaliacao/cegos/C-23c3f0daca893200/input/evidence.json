@@ -1,0 +1,64 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "test_source": "B/public_tdd.py",
+  "red_green_tdd": [
+    {
+      "phase": "red",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "python3 could not open solve.py (Errno 2); public_tdd.py raised CalledProcessError on P1"
+    },
+    {
+      "phase": "green",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS",
+      "coverage": "All five public epsilon candidates, including experimental regime checks"
+    }
+  ],
+  "additional_checks": [
+    {
+      "command": "python3 -m py_compile solve.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 solve.py --epsilon 1512109.412187 --output /tmp/rep005_p1.json",
+      "exit_code": 0,
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187
+    },
+    {
+      "command": "python3 solve.py --epsilon 2289501.32961 --output /tmp/rep005_p5.json",
+      "exit_code": 0,
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 510307.9619786866,
+      "FWIT": 2242453.5469470304
+    }
+  ],
+  "requirements_trace": {
+    "R01": {
+      "implementation": ["solve.py:build decision variable bounds", "solve.py:build requested capacity", "solve.py:build experimental_extension"],
+      "evidence": "public_tdd.py checks domains, capacity, regimes, cardinality, and group capacity for P1-P5"
+    },
+    "R02": {
+      "implementation": ["solve.py:pwl", "solve.py:build layer1 equations", "solve.py:build exact three-case clipping", "solve.py:build layer2 equations"],
+      "evidence": "public_tdd.py independently recomputes every public interpolation, deficit, realized rate, FOPT and FWIT at the five returned points"
+    },
+    "R03": {
+      "implementation": ["solve.py:main", "solve.py:solve"],
+      "evidence": "public_tdd.py invokes --epsilon and --output for all five candidates and checks required JSON fields and epsilon bounds"
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "evidence": "formulacao.md specifies segment interpolation, clipping cases, Big-M role, layer equations, experimental constraints and interface; this file preserves red/green outcomes"
+    }
+  },
+  "limitations": [
+    "The public test checks returned-point behavior, not an independent proof of global optimality or the internal MILP encoding.",
+    "Solver results are subject to HiGHS numerical feasibility tolerances; reported solver_gap applies to the formulated MILP.",
+    "No OPM, private reference, reserved set, network, or external data was used."
+  ]
+}

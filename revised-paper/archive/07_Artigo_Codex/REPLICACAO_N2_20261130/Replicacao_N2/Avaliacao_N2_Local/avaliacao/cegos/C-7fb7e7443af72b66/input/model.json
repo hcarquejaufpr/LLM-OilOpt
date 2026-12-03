@@ -1,0 +1,59 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "sense": "maximize",
+  "objective": "layer2.FOPT with exact PWL_Z2 graph; constant omitted only inside solver objective",
+  "epsilon_parameter": "epsilon_FWIT; layer2.FWIT <= epsilon_FWIT",
+  "variables": {
+    "requested": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "realized": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "experimental_regimes": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "total": 150,
+    "binary": 63
+  },
+  "linear_constraints": 105,
+  "interpolation": {
+    "method": "one binary per segment plus bounded interpolation fraction",
+    "functions": {
+      "own2_INJECT3": 9,
+      "Q2": 22,
+      "Z2": 24
+    }
+  },
+  "clipping": {
+    "method": "exact binary max(0,d) using valid public deficit_bounds as Big-M constants",
+    "deficit_bounds_are_constraints": false,
+    "realized_bounds_are_constraints": false
+  },
+  "experimental_extension": {
+    "threshold": 90,
+    "group_capacity": 300,
+    "max_high_regimes": 2,
+    "equality_allows_either_regime": true
+  },
+  "external_physical_validation_as_constraint": false,
+  "solver": "scipy.optimize.milp (HiGHS)"
+}

@@ -1,0 +1,43 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_schema": "p2-public-problem-v3-semantic-closed",
+  "model_class": "mixed_integer_linear_program",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize_FOPT",
+  "parameter": "epsilon_FWIT",
+  "public_constraints": [
+    "INJECT1 fixed at 79.5",
+    "decision_variables.domains for INJECT2 through INJECT8",
+    "sum(requested) <= capacity_requested",
+    "FWIT <= epsilon_FWIT",
+    "realized_i = requested_i - clip(deficit_i, 0, requested_i)"
+  ],
+  "public_functions": {
+    "deficit": "layer1_deficit_models with normalized Q and own_i",
+    "interpolation": "one active segment with a continuous segment fraction; public nodes and values used exactly",
+    "pwl_tables": ["own2_INJECT3", "Q2", "Z2"],
+    "FOPT": "layer2.FOPT coefficients evaluated on real_i and PWL(Z2)",
+    "FWIT": "layer2.FWIT intercept plus Z coefficient"
+  },
+  "clip_encoding": {
+    "method": "binary max(deficit, 0) disjunction",
+    "upper_clip_redundancy": "public deficit upper bounds are strictly below each corresponding requested lower bound",
+    "deficit_bounds_use": "Big-M constants only; not feasibility rows",
+    "realized_bounds_use": "not imposed"
+  },
+  "experimental_extension": {
+    "enabled_when_present": true,
+    "wells": ["INJECT6", "INJECT7", "INJECT8"],
+    "semantics": "binary 0 implies requested <= 90; binary 1 implies requested >= 90; equality allows both",
+    "max_high_regimes": 2,
+    "group_capacity": 300
+  },
+  "external_physical_validation": "WBHP not included in MILP",
+  "current_instance_size": {
+    "variables": 154,
+    "binary_variables": 63,
+    "linear_rows": 109,
+    "pwl_segments": {"own2_INJECT3": 9, "Q2": 22, "Z2": 24}
+  },
+  "implementation": "solve.py"
+}

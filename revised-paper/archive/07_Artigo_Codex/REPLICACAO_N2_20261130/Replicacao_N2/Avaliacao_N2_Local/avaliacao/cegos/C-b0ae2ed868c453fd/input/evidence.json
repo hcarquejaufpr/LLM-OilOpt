@@ -1,0 +1,127 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "environment": {
+    "python": "3.14.4",
+    "scipy": "1.16.3"
+  },
+  "method": "Direct function reevaluation from returned q, plus explicit public-constraint checks; solver gap reported by HiGHS.",
+  "policies": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "R": 420.00000000008015,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "checks": {
+        "requested_capacity_residual": -214.40783605543487,
+        "epsilon_residual": 0.0,
+        "group_capacity_residual": -120.90783605543487,
+        "high_regime_count": 0,
+        "R_recalculation_residual": 0.0,
+        "regime_semantics": true
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "R": 480.0000000000309,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "checks": {
+        "requested_capacity_residual": -150.51559640133632,
+        "epsilon_residual": 0.0,
+        "group_capacity_residual": -57.015596401336325,
+        "high_regime_count": 1,
+        "R_recalculation_residual": 0.0,
+        "regime_semantics": true
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999818,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "checks": {
+        "requested_capacity_residual": -86.87311005977244,
+        "epsilon_residual": 0.0,
+        "group_capacity_residual": 0.0,
+        "high_regime_count": 2,
+        "R_recalculation_residual": 0.0,
+        "regime_semantics": true
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.0100390012,
+      "R": 599.9999999999329,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "checks": {
+        "requested_capacity_residual": -23.383816305226446,
+        "epsilon_residual": 1.3969838619232178e-09,
+        "group_capacity_residual": 0.0,
+        "high_regime_count": 2,
+        "R_recalculation_residual": 0.0,
+        "regime_semantics": true
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "checks": {
+        "requested_capacity_residual": 0.0,
+        "epsilon_residual": -47047.782641440164,
+        "group_capacity_residual": 0.0,
+        "high_regime_count": 2,
+        "R_recalculation_residual": 0.0,
+        "regime_semantics": true
+      }
+    }
+  ],
+  "infeasible_probe": {
+    "epsilon_FWIT": 1000000,
+    "status": "infeasible"
+  },
+  "all_policy_checks_pass": true,
+  "max_positive_epsilon_violation": 1.3969838619232178e-09
+}

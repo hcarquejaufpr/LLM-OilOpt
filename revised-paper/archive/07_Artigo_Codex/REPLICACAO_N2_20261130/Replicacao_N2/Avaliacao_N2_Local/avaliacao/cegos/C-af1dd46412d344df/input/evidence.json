@@ -1,0 +1,48 @@
+{
+  "scope": "Public P2 v3 specification only; no network, private reference, OPM, or additional simulation",
+  "sources": {
+    "problem": {"path": "shared/problema_p2_public.json", "sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b"},
+    "public_test": {"path": "B/public_tdd.py", "sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"}
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "python3: can't open file 'solve.py': [Errno 2] No such file or directory; subprocess.CalledProcessError on P1",
+      "phase": "before implementation"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS",
+      "phase": "after implementation",
+      "policies_checked": ["P1", "P2", "P3", "P4", "P5"]
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": ["solve.py:build creates q with fixed/domain bounds and requested capacity", "solve.py:build applies the public experimental group capacity, regime threshold, and cardinality"],
+      "tests": ["B/public_tdd.py:check verifies domains, total capacity, regimes, group capacity, and cardinality for P1-P5"]
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl encodes consecutive-node interpolation with one active segment", "solve.py:build encodes layer1 deficits, exact clipping via a valid two-branch Big-M formulation, and layer2 FOPT/FWIT"],
+      "tests": ["B/public_tdd.py:check independently recomputes public interpolation, clipping, FOPT and FWIT at each returned point for P1-P5"]
+    },
+    "R03": {
+      "implementation": ["solve.py:main parses --epsilon and --output, solves maximization, and writes the specified JSON fields plus regimes"],
+      "tests": ["B/public_tdd.py executes the command for all five epsilon candidates and verifies the output contract and epsilon feasibility"]
+    },
+    "R04": {
+      "implementation": ["formulacao.md documents the MILP equations and Big-M validity", "model.json records model structure and solver settings", "evidence.json records source hashes, test outcomes, and this trace"],
+      "tests": ["JSON syntax validated in final check"]
+    }
+  },
+  "observed_policy_solutions": [
+    {"policy": "P1", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 0}},
+    {"policy": "P2", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 1}},
+    {"policy": "P3", "FOPT": 501279.468554, "FWIT": 1943993.810755, "solver_gap": 1.1611818270024594e-16, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P4", "FOPT": 508845.380587, "FWIT": 2159936.010039, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P5", "FOPT": 510307.961974, "FWIT": 2242453.546969, "solver_gap": 1.1406379137867182e-16, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}}
+  ],
+  "limits": "The public behavioral test validates reported feasible points and function values, not global optimality. HiGHS supplies the MILP certificate through its reported mip_gap, subject to numerical tolerances. No physical optimum is claimed."
+}

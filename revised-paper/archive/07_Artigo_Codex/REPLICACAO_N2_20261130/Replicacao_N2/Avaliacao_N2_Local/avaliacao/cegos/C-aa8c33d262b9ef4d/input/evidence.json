@@ -1,0 +1,48 @@
+{
+  "schema": "p2-public-tdd-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "test": "B/public_tdd.py",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "Missing solve.py; subprocess failed on first epsilon candidate 1512109.412187"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS; all five public epsilon candidates"
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:construct q domains and requested capacity", "solve.py:construct experimental regime implications, cardinality and group capacity"],
+      "test": "B/public_tdd.py checks domains, capacity, regime semantics, cardinality and group capacity for five candidates"
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl selects and interpolates one public segment", "solve.py:construct layer1 deficit and exact clipping graph", "solve.py:construct realized total and layer2 FOPT/FWIT"],
+      "test": "B/public_tdd.py independently evaluates interpolation, deficits, clipping, FOPT and FWIT at all five reported points"
+    },
+    "R03": {
+      "implementation": ["solve.py:--epsilon and --output interface", "solve.py:FWIT bound and FOPT objective", "solve.py:JSON output including regimes and solver gap"],
+      "test": "B/public_tdd.py invokes all five epsilon values and checks required output fields"
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "test": "Traceability documented here"
+    }
+  },
+  "candidate_results": [
+    {"policy": "P1", "FOPT": 478838.3535362523, "FWIT": 1512109.4121869998, "solver_gap": 0.0},
+    {"policy": "P2", "FOPT": 491681.5387646237, "FWIT": 1728051.6114710001, "solver_gap": 0.0},
+    {"policy": "P3", "FOPT": 501279.4685542743, "FWIT": 1943993.810755, "solver_gap": 0.0},
+    {"policy": "P4", "FOPT": 508845.3805874992, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "FOPT": 510307.9619739112, "FWIT": 2242453.5469685597, "solver_gap": 0.0}
+  ],
+  "error_outcome": {
+    "command": "python3 solve.py --epsilon 0 --output /tmp/p2-infeasible.json",
+    "exit_code": 1,
+    "outcome": "HiGHS status 2: infeasible; RuntimeError raised, no solution JSON written"
+  },
+  "scope": "Public mathematical model only; no OPM, private reference, network, or external validation"
+}

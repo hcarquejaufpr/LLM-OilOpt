@@ -1,0 +1,146 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "red_green_tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "/work/solve.py did not exist; subprocess exited 2 with cannot open file"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "stderr": ""
+    }
+  },
+  "candidate_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 508845.3805874995,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 510307.9620500376,
+      "FWIT": 2242453.546605056,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    }
+  ],
+  "requirements_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:build q variables, requested capacity, and experimental regime rows"
+      ],
+      "verification": [
+        "B/public_tdd.py:check domains, fixed rate, capacity, regime thresholds, cardinality, group capacity",
+        "candidate_runs: all five passed"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:LinearMILP.pwl encodes exact node interpolation",
+        "solve.py:build deficit equations, max clipping, realized equations, FOPT and FWIT equations"
+      ],
+      "verification": [
+        "B/public_tdd.py:check recomputes deficits, clipping, FOPT and FWIT from the public JSON",
+        "formulacao.md: interpolation and clipping proof"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main parses --epsilon and --output, imposes FWIT upper bound, serializes required output",
+        "model.json: parameterized sparse MILP"
+      ],
+      "verification": [
+        "B/public_tdd.py:check output contract at all five epsilon values",
+        "candidate_runs: optimal with zero reported MIP gap"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md: complete mathematical formulation and feasible set semantics",
+        "model.json: variables, objective and all 104 constraint rows",
+        "evidence.json: requirement trace and red/green outcomes"
+      ],
+      "verification": [
+        "red_green_tdd",
+        "model_counts"
+      ]
+    }
+  },
+  "model_counts": {
+    "variables": 149,
+    "binary": 63,
+    "constraints": 104
+  },
+  "infeasible_outcome": {
+    "command": "python3 solve.py --epsilon 0 --output FILE",
+    "exit_code": 2,
+    "status": "infeasible",
+    "solver_gap": null
+  },
+  "limitations": [
+    "No private or external physical validation was used.",
+    "Infeasible epsilon values return status infeasible and exit code 2 without numeric solution fields."
+  ]
+}

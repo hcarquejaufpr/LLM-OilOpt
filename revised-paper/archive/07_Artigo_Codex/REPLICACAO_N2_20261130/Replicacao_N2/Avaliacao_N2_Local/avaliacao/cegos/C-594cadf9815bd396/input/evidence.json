@@ -1,0 +1,44 @@
+{
+  "schema": "p2-public-implementation-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "tdd": {
+    "test": "python3 B/public_tdd.py",
+    "red": {
+      "exit_code": 1,
+      "outcome": "FAIL: solve.py did not yet exist; subprocess returned exit status 2"
+    },
+    "green": {
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build q bounds and capacity", "solve.py:build epsilon row", "solve.py:build experimental regimes"],
+      "tests": ["B/public_tdd.py: fixed rate, domains, capacity, epsilon, regimes and group checks"]
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl", "solve.py:build layer1 deficit and clipping", "solve.py:build FOPT/FWIT"],
+      "tests": ["B/public_tdd.py: independently interpolates public nodes and recalculates r, R, FOPT, FWIT"]
+    },
+    "R03": {
+      "implementation": ["solve.py:main argparse, solve, JSON output"],
+      "tests": ["B/public_tdd.py: invokes five public epsilon candidates and checks output fields"]
+    },
+    "R04": {
+      "implementation": ["formulacao.md: equations, feasible-set semantics, Big-M justification", "model.json: model metadata", "evidence.json: trace and test outcomes"],
+      "tests": ["manual review of public specification against formulation and implementation"]
+    }
+  },
+  "independent_public_point_checks": {
+    "method": "Each output was independently checked by B.public_tdd.check after a separate solve.py invocation.",
+    "cases": [
+      {"policy": "P1", "status": "optimal", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 0}},
+      {"policy": "P2", "status": "optimal", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 1.18e-16, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 1}},
+      {"policy": "P3", "status": "optimal", "FOPT": 501279.468554, "FWIT": 1943993.810755, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+      {"policy": "P4", "status": "optimal", "FOPT": 508845.380587, "FWIT": 2159936.010039, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+      {"policy": "P5", "status": "optimal", "FOPT": 510307.961974, "FWIT": 2242453.546969, "solver_gap": 1.48e-12, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}}
+    ]
+  },
+  "scope": "No private reference, network, external files, OPM, or physical simulation used. Numerical results are outcomes of this implementation, not scientific claims about physical superiority."
+}

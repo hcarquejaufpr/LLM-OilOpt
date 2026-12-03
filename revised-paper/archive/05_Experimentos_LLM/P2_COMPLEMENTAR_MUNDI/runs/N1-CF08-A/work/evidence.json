@@ -1,0 +1,148 @@
+{
+  "schema": "p2-milp-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "solver": "SciPy 1.18.1 (HiGHS)",
+  "model_size": {
+    "variables": 152,
+    "binary_variables": 60,
+    "linear_rows": 105
+  },
+  "runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "R": 420.0000000000802,
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT1": 0,
+        "INJECT2": 0,
+        "INJECT3": 1,
+        "INJECT4": 0,
+        "INJECT5": 0,
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "independent_formula_residuals": {
+        "realized_max_abs": 3.552713678800501e-14,
+        "FOPT_abs": 5.820766091346741e-11,
+        "FWIT_abs": 2.3283064365386963e-10,
+        "capacity_excess": 0,
+        "epsilon_excess": 2.3283064365386963e-10
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "R": 480.000000000031,
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT1": 0,
+        "INJECT2": 0,
+        "INJECT3": 1,
+        "INJECT4": 0,
+        "INJECT5": 0,
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "independent_formula_residuals": {
+        "realized_max_abs": 3.552713678800501e-14,
+        "FOPT_abs": 5.820766091346741e-11,
+        "FWIT_abs": 2.3283064365386963e-10,
+        "capacity_excess": 0,
+        "epsilon_excess": 2.3283064365386963e-10
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "R": 539.9999999999818,
+      "FOPT": 501313.86435013387,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT1": 0,
+        "INJECT2": 0,
+        "INJECT3": 1,
+        "INJECT4": 0,
+        "INJECT5": 0,
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "independent_formula_residuals": {
+        "realized_max_abs": 0.0,
+        "FOPT_abs": 0.0,
+        "FWIT_abs": 0.0,
+        "capacity_excess": 0,
+        "epsilon_excess": 0
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "R": 599.9999999999327,
+      "FOPT": 509075.02524785796,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT1": 1,
+        "INJECT2": 0,
+        "INJECT3": 0,
+        "INJECT4": 0,
+        "INJECT5": 0,
+        "INJECT6": 1,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "independent_formula_residuals": {
+        "realized_max_abs": 0.0,
+        "FOPT_abs": 5.820766091346741e-11,
+        "FWIT_abs": 4.656612873077393e-10,
+        "capacity_excess": 0,
+        "epsilon_excess": 4.656612873077393e-10
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "R": 621.275817945337,
+      "FOPT": 511016.7262163001,
+      "FWIT": 2236508.4586840062,
+      "solver_gap": 1.5339665598144598e-12,
+      "regimes": {
+        "INJECT1": 1,
+        "INJECT2": 0,
+        "INJECT3": 1,
+        "INJECT4": 0,
+        "INJECT5": 0,
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "independent_formula_residuals": {
+        "realized_max_abs": 1.4210854715202004e-14,
+        "FOPT_abs": 0.0,
+        "FWIT_abs": 4.656612873077393e-10,
+        "capacity_excess": 0,
+        "epsilon_excess": 0
+      }
+    },
+    {
+      "policy": "infeasible_probe",
+      "epsilon_FWIT": 0,
+      "status": "infeasible",
+      "note": "Below the attainable FWIT range; included to check status handling."
+    }
+  ]
+}

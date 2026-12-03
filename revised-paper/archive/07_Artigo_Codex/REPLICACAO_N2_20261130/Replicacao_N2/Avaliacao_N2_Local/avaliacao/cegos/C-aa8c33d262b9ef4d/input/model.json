@@ -1,0 +1,22 @@
+{
+  "schema": "p2-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize layer2.FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "continuous": ["q_i", "Q", "own_INJECT3", "PWL values", "PWL segment fractions", "deficit_i", "clipped_i", "r_i", "R", "Z"],
+    "binary": ["PWL segment selectors", "positive-deficit selectors", "experimental regime selectors"]
+  },
+  "constraints": [
+    "q_1=79.5; public domains for q_2..q_8; sum(q)<=636",
+    "Q=(sum(q)-600)/20; own_INJECT3=(q_3-80)/20",
+    "exact selected-segment interpolation for own2_INJECT3, Q2, Z2",
+    "public layer1 deficit equations and exact clipping graph; r_i=q_i-clipped_i",
+    "R=sum(r); Z=(R-600)/20; FWIT<=epsilon_FWIT",
+    "experimental high/low regimes for INJECT6..8, at most two high, group requested capacity <=300"
+  ],
+  "auxiliary_bounds_use": "deficit_bounds only supply valid Big-M constants; realized_bounds are not imposed",
+  "excluded": ["WBHP constraint", "quadratic replacement of PWL", "OPM", "private reference"],
+  "output": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

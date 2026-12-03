@@ -1,0 +1,28 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "problem_type": "MILP",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize public layer2 FOPT",
+  "parameter": "epsilon_FWIT",
+  "variable_families": {
+    "q": "requested rates, fixed/domain bounds from decision_variables",
+    "own,Q,R,Z,r,d,t": "continuous affine and clipping variables",
+    "pwl_outputs": ["own2_INJECT3", "Q2", "Z2"],
+    "pwl_segment": "one binary per consecutive node pair",
+    "pwl_weights": "two nonnegative convex weights per segment",
+    "positive_deficit": "one clipping binary for each nonempty deficit model",
+    "regime": "one binary for INJECT6, INJECT7, INJECT8"
+  },
+  "constraint_families": [
+    "public requested domains and capacity",
+    "affine feature and deficit equalities",
+    "exact adjacent-segment PWL graphs, without extrapolation",
+    "exact clipping with certified valid Big-M",
+    "realized sum and public FOPT/FWIT equations",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime implications, cardinality and group capacity"
+  ],
+  "auxiliary_bounds_policy": "deficit_bounds derive Big-M and certify d_max < q_min; realized_bounds are not imposed",
+  "external_physical_validation": "WBHP is external and absent from the MILP",
+  "output": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

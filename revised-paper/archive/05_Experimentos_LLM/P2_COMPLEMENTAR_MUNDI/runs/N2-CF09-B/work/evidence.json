@@ -1,0 +1,64 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": {
+    "problem": "shared/problema_p2_public.json",
+    "problem_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "behavior_test": "B/public_tdd.py",
+    "behavior_test_sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observation": "Before implementation, /work/solve.py did not exist; the first test subprocess exited with status 2."
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "candidate_count": 5
+    }
+  },
+  "requirements": {
+    "R01": {
+      "description": "Public domains and feasible-set constraints",
+      "implementation": [
+        "solve.py: build_and_solve sets q_1 and all requested-rate domains, and imposes requested capacity",
+        "solve.py: experimental_extension adds only the public regime, cardinality, and group-capacity restrictions",
+        "solve.py: WBHP and auxiliary realized/deficit bounds are not added as feasibility constraints"
+      ],
+      "verification": ["B/public_tdd.py: fixed rate, domains, requested capacity, regimes, and group capacity", "formulacao.md: Dados e variáveis; Extensão experimental presente no arquivo público"]
+    },
+    "R02": {
+      "description": "Exact public functions",
+      "implementation": [
+        "solve.py: Model.pwl uses one selected segment and a bounded local distance for each public interpolation table",
+        "solve.py: build_and_solve forms layer1 deficits from public coefficients and uses valid Big-M clipping with no extra deficit or realized bounds",
+        "solve.py: build_and_solve forms Q, own, R, Z, real, FOPT, and FWIT from public equations"
+      ],
+      "verification": ["B/public_tdd.py: independently evaluates interpolation, clipping, FOPT, and FWIT at reported points", "solve.py: evaluate independently recalculates the reported values and verifies clipping", "formulacao.md: Interpolação linear por trechos; Déficits e realização; Segunda camada e objetivo"]
+    },
+    "R03": {
+      "description": "Parameterized optimization and output contract",
+      "implementation": ["solve.py: --epsilon and --output interface", "solve.py: maximizes FOPT subject to FWIT <= epsilon_FWIT with scipy.optimize.milp", "solve.py: writes status, epsilon_FWIT, requested, realized, R, FOPT, FWIT, solver_gap, and regimes when the extension exists"],
+      "verification": ["B/public_tdd.py: all five public epsilon candidates", "Additional infeasible run: --epsilon 1000000 yielded status infeasible and null primal fields"]
+    },
+    "R04": {
+      "description": "Document the formulation and trace requirements to implementation and tests",
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "verification": ["This requirements map and recorded red/green outcomes"]
+    }
+  },
+  "candidate_results": [
+    {"policy": "P1", "status": "optimal", "FOPT": 478838.3535362523, "FWIT": 1512109.4121870003, "solver_gap": 0.0},
+    {"policy": "P2", "status": "optimal", "FOPT": 491681.5387646236, "FWIT": 1728051.611471, "solver_gap": 0.0},
+    {"policy": "P3", "status": "optimal", "FOPT": 501279.4685542743, "FWIT": 1943993.810755, "solver_gap": 1.1611818270024596e-16},
+    {"policy": "P4", "status": "optimal", "FOPT": 508845.3805874992, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "status": "optimal", "FOPT": 510307.9619739112, "FWIT": 2242453.5469685597, "solver_gap": 1.4774682897279366e-12}
+  ],
+  "scope_notes": [
+    "All data comes from the public problem file; no network, private reference, external files, or OPM were used.",
+    "The supplied deficit bounds serve as Big-M certificates only. The public realized bounds were checked against the Z2 node range during verification and do not appear in the model.",
+    "Experimental restrictions are modeled because experimental_extension is present in the public file."
+  ]
+}

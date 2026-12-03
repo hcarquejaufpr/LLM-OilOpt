@@ -1,0 +1,66 @@
+{
+  "schema": "p2-public-milp-model-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "objective": {
+    "sense": "maximize",
+    "variable": "FOPT",
+    "solver_cost": "-FOPT"
+  },
+  "parameter": {
+    "name": "epsilon_FWIT",
+    "constraint": "FWIT <= epsilon_FWIT"
+  },
+  "variables": {
+    "requested": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "realized": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "regimes": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "continuous_count": 90,
+    "binary_count": 63
+  },
+  "constraint_count": 108,
+  "formulations": {
+    "requested": "public fixed value, domains, and sum(q)<=636",
+    "normalized": "Q=(sum(q)-600)/20; own3=(q3-80)/20; R=sum(r); Z=(R-600)/20",
+    "pwl": "one active segment binary and local interpolation fraction for each public node interval",
+    "pwl_keys": [
+      "own2_INJECT3",
+      "Q2",
+      "Z2"
+    ],
+    "deficit": "public layer1 coefficients; r=q-max(deficit,0), identical to public clip on full feasible domain",
+    "clip_big_m": "published deficit bounds enlarged outward by 1e-7; coefficients only, no added deficit or realized bounds",
+    "FOPT": "public layer2.FOPT coefficients evaluated at realized rates and PWL(Z2)",
+    "FWIT": "public layer2.FWIT affine function of Z",
+    "experimental": "public regime implications, at most two high regimes, group requested capacity 300",
+    "excluded": "WBHP external only; no additional constraints"
+  },
+  "solver": {
+    "library": "scipy.optimize.milp (HiGHS)",
+    "relative_gap_target": 1e-08,
+    "time_limit_seconds": 110
+  }
+}

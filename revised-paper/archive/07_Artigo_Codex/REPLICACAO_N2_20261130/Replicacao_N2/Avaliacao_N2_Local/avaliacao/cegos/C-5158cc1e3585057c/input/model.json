@@ -1,0 +1,43 @@
+{
+  "schema": "p2-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "parameter": "epsilon_FWIT",
+  "objective": {"sense": "maximize", "expression": "FOPT"},
+  "variables": {
+    "q_i": "requested rate, fixed or bounded by decision_variables",
+    "d_i": "layer1_deficit_models evaluated at Q, own_i, own2_INJECT3, Q2",
+    "c_i": "clip(d_i,0,q_i)",
+    "r_i": "q_i-c_i",
+    "b_i": "binary for positive deficit, where deficit model is nonempty",
+    "s_fj": "binary segment selector for each PWL function f and segment j",
+    "t_fj": "continuous segment fraction, 0 <= t_fj <= s_fj",
+    "y_i": "experimental binary regime for INJECT6, INJECT7, INJECT8"
+  },
+  "definitions": {
+    "Q": "(sum(q_i)-600)/20",
+    "own_i": "(q_i-80)/20",
+    "R": "sum(r_i)",
+    "Z": "(R-600)/20",
+    "real_i": "(r_i-80)/20",
+    "pwl": "sum(s_j)=1; x=sum(x_j*s_j+(x_{j+1}-x_j)*t_j); f=sum(v_j*s_j+(v_{j+1}-v_j)*t_j); 0<=t_j<=s_j",
+    "FOPT": "layer2.FOPT coefficients: intercept + sum(beta_i*real_i) + beta_Z2*PWL_Z2(Z)",
+    "FWIT": "layer2.FWIT coefficients: intercept + beta_Z*Z"
+  },
+  "constraints": [
+    "q_INJECT1=79.5; all other q domains exactly as public input",
+    "sum(q_i)<=636",
+    "for nonempty deficit models: c_i>=0; c_i>=d_i; c_i<=d_i-L_i*(1-b_i); c_i<=U_i*b_i; r_i=q_i-c_i",
+    "for empty deficit models: d_i=0; r_i=q_i",
+    "FWIT<=epsilon_FWIT",
+    "for i in experimental wells: q_i<=90+(u_i-90)*y_i; q_i>=l_i+(90-l_i)*y_i",
+    "sum(experimental y_i)<=2",
+    "sum(experimental q_i)<=300"
+  ],
+  "pwl_functions": ["own2_INJECT3", "Q2", "Z2"],
+  "big_m_source": "deficit_bounds only; never imposed on d_i",
+  "clip_certificate": "For every nonempty deficit model, public U_i is less than public q_i minimum, hence clip(d_i,0,q_i)=max(d_i,0) on the feasible set.",
+  "excluded_constraints": ["deficit_bounds", "realized_bounds", "WBHP_limit_bar"],
+  "experimental_extension": "applied exactly as given in public input",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "interface": "python3 solve.py --epsilon VALUE --output FILE"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "p2-public-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "sense": "maximize FOPT (implemented by minimizing its negative)",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q_i": "continuous; public fixed value or domain",
+    "r_i": "continuous; defined by exact clipping graph",
+    "Q_R_Z": "continuous; public affine aggregate definitions",
+    "d_i": "continuous; public layer-1 function",
+    "clip_i": "continuous; max(d_i,0), justified by U_i < min(q_i)",
+    "positive_i": "binary; exact two-branch clipping selection",
+    "pwl_s_j": "binary; one active interval per public table",
+    "pwl_t_j": "continuous in [0,s_j]; position on interval",
+    "regime_i": "binary for INJECT6, INJECT7, INJECT8"
+  },
+  "public_pwl_tables": ["own2_INJECT3", "Q2", "Z2"],
+  "constraints": [
+    "public q fixed value and domains",
+    "sum(q_i) <= capacity_requested",
+    "Q=(sum(q_i)-600)/20; R=sum(r_i); Z=(R-600)/20",
+    "public layer-1 deficit equalities, including PWL own2_INJECT3 and Q2",
+    "exact max clipping disjunction and r_i=q_i-clip_i",
+    "exact one-segment interpolation graph for every PWL table",
+    "FWIT intercept + beta_Z*Z <= epsilon_FWIT",
+    "experimental regime implications, cardinality <= 2, and group capacity <= 300"
+  ],
+  "not_constraints": ["deficit_bounds", "realized_bounds", "WBHP_limit_bar"],
+  "reporting": "FOPT and FWIT independently reevaluated from reported q using public interpolation"
+}

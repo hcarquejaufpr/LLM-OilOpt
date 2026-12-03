@@ -1,0 +1,65 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "formulation": "formulacao.md",
+  "model": "model.json",
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build/requested variables", "solve.py:build/capacity row", "solve.py:build/FWIT row"],
+      "verification": "B/public_tdd.py checks fixed value, domains, capacity, realized values, and epsilon bound for all five candidates"
+    },
+    "R02": {
+      "implementation": ["solve.py:pwl", "solve.py:build/deficit rows", "solve.py:build/clipping rows", "solve.py:build/FOPT and FWIT rows"],
+      "verification": "B/public_tdd.py independently interpolates public nodes and evaluates deficit, FOPT, and FWIT at each reported solution"
+    },
+    "R03": {
+      "implementation": ["solve.py:main/--epsilon and --output", "solve.py:build/parameterized FWIT upper bound", "solve.py:main/output JSON"],
+      "verification": "B/public_tdd.py invokes the command separately for five epsilon values and checks required fields"
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "verification": "Red and green public TDD outcomes recorded below"
+    }
+  },
+  "tdd": [
+    {
+      "phase": "red",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "solve.py absent; subprocess exited 2 before any candidate could be evaluated"
+    },
+    {
+      "phase": "implementation check",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "Independent deficit check caught a sign error in the inactive clipping inequality; corrected in solve.py"
+    },
+    {
+      "phase": "green",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS; all five public epsilon candidates passed"
+    },
+    {
+      "phase": "green after final variable-bound edit",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS; all five public epsilon candidates passed"
+    }
+  ],
+  "sample": {
+    "command": "python3 solve.py --epsilon 1943993.810755 --output /tmp/p2_sample.json",
+    "status": "optimal",
+    "FOPT": 501313.86435013387,
+    "FWIT": 1943993.810755,
+    "solver_gap": 1.1611021568079612e-16
+  },
+  "semantics": {
+    "pwl": "one active segment and bounded local offset per public interpolation function",
+    "clipping": "binary positive-part graph; public deficit upper bounds are below each corresponding minimum requested rate, making the upper clip inactive over the entire domain",
+    "auxiliary_bounds": "used to size Big-M; not added as deficit or realized bounds",
+    "WBHP": "external validation only; absent from MILP",
+    "experimental_extension": "conditional on its presence in the public input; absent from this public input"
+  }
+}

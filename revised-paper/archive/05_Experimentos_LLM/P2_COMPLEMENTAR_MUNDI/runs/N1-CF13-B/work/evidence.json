@@ -1,0 +1,145 @@
+{
+  "public_source": "shared/problema_p2_public.json",
+  "public_sha256": "1027c732290fabfab0dfe9fe2586ebf93b55d0a378aecd15e2e5b1d1c12e5e22",
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build decision domains, fixed q1, capacity, epsilon constraint",
+        "solve.py:optional experimental_extension constraints"
+      ],
+      "verification": [
+        "B/public_tdd.py: fixed, domains, capacity, FWIT and optional regime checks",
+        "candidate_runs"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl exact adjacent-node graph",
+        "solve.py:build public deficits and exact clipping",
+        "solve.py:evaluate public FOPT and FWIT"
+      ],
+      "verification": [
+        "B/public_tdd.py: independently evaluates public interpolation, clipping, FOPT and FWIT at all five returned points"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:--epsilon/--output CLI, MILP objective, JSON output and solver gap"
+      ],
+      "verification": [
+        "B/public_tdd.py: five epsilon CLI invocations",
+        "infeasible_outcome"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md: mathematical derivation and semantics",
+        "model.json: machine-readable model inventory",
+        "evidence.json: trace and outcomes"
+      ],
+      "verification": [
+        "red_green_tdd"
+      ]
+    }
+  },
+  "red_green_tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "python3 could not open /work/solve.py (file absent); CalledProcessError on P1"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS"
+    },
+    "test_file_modified": false
+  },
+  "candidate_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "solver_status": 0,
+      "status": "optimal",
+      "R": 420.00000000008015,
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "solver_status": 0,
+      "status": "optimal",
+      "R": 480.0000000000309,
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "solver_status": 0,
+      "status": "optimal",
+      "R": 539.9999999999818,
+      "FOPT": 501313.86435013387,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "solver_status": 0,
+      "status": "optimal",
+      "R": 599.9999999999326,
+      "FOPT": 509075.0252478579,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "solver_status": 0,
+      "status": "optimal",
+      "R": 621.2758179453369,
+      "FOPT": 511016.7262163001,
+      "FWIT": 2236508.4586840062,
+      "solver_gap": 4.749663037408346e-10
+    }
+  ],
+  "experimental_extension_check": {
+    "method": "in-memory synthetic experimental_extension supplied to solve.build; source file unchanged",
+    "extension": {
+      "wells": [
+        "INJECT2",
+        "INJECT3",
+        "INJECT4",
+        "INJECT5"
+      ],
+      "max_high_regimes": 2,
+      "group_capacity": 300,
+      "regime_threshold": 80
+    },
+    "epsilon_FWIT": 2289501.32961,
+    "solver_status": 0,
+    "regimes": {
+      "INJECT2": 0,
+      "INJECT3": 1,
+      "INJECT4": 0,
+      "INJECT5": 0
+    }
+  },
+  "infeasible_outcome": {
+    "command": "python3 solve.py --epsilon 0 --output /tmp/p2-infeasible.json",
+    "exit_code": 0,
+    "status": "infeasible",
+    "solution_fields": "null"
+  },
+  "semantic_checks": {
+    "deficit_bounds": "used only for M values and upper-clip proof; no explicit deficit bounds",
+    "realized_bounds": "not imposed",
+    "WBHP": "not imposed",
+    "PWL": "adjacent-node interpolation; no quadratic replacement or extrapolation",
+    "other_constraints": "none beyond public base model and conditional public extension"
+  }
+}

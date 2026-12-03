@@ -1,0 +1,34 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "type": "MILP",
+  "objective": "maximize exact public FOPT",
+  "parameter": "epsilon_FWIT",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "variables": {
+    "q_i": "requested well rates, public fixed value or interval domains",
+    "r_i": "realized well rates",
+    "Q": "(sum(q)-600)/20",
+    "R": "sum(r)",
+    "Z": "(R-600)/20",
+    "d_i": "public layer-1 deficits",
+    "t_i": "clip(d_i,0,q_i), represented as max(d_i,0) using valid auxiliary bounds",
+    "b_i": "binary positive-deficit selector for nonzero deficit models",
+    "s_j": "binary active segment for each public PWL function",
+    "a_j": "fraction along active PWL segment",
+    "y_i": "binary experimental regime for INJECT6, INJECT7, INJECT8"
+  },
+  "pwl_functions": ["own2_INJECT3", "Q2", "Z2"],
+  "constraints": [
+    "public q domains and q_1 fixed",
+    "sum(q) <= 636",
+    "exact normalized-feature definitions",
+    "exact PWL graph constraints without extrapolation",
+    "exact layer-1 deficit equations and clipping disjunction",
+    "r_i = q_i - t_i; R = sum(r)",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime implications, cardinality, and group capacity"
+  ],
+  "auxiliary_bounds_not_feasibility_constraints": ["deficit_bounds", "realized_bounds"],
+  "excluded_external_validation": ["WBHP"]
+}

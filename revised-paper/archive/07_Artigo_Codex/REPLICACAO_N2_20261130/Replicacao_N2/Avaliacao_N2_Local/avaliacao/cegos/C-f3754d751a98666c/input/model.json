@@ -1,0 +1,47 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "type": "MILP",
+  "objective": {"sense": "maximize", "expression": "FOPT"},
+  "decision_domains": "q_1 fixed; q_2..q_8 in public intervals",
+  "core_constraints": [
+    "sum(q_i) <= 636",
+    "Q = (sum(q_i)-600)/20",
+    "own_3 = (q_3-80)/20",
+    "deficit_i = public layer1 affine formula with exact PWL values",
+    "r_i = q_i - clip(deficit_i,0,q_i)",
+    "Z = (sum(r_i)-600)/20",
+    "FOPT = public layer2 FOPT equality",
+    "FWIT = public layer2 FWIT equality",
+    "FWIT <= epsilon_FWIT"
+  ],
+  "pwl_graph": {
+    "applies_to": ["own2_INJECT3", "Q2", "Z2"],
+    "segment_binary": "b_j in {0,1}; sum_j b_j=1",
+    "local_coordinate": "0<=t_j<=b_j",
+    "argument": "x=sum_j[x_j*b_j+(x_(j+1)-x_j)*t_j]",
+    "value": "v=sum_j[v_j*b_j+(v_(j+1)-v_j)*t_j]",
+    "extrapolation": false
+  },
+  "clip": {
+    "proof": "For every nonzero-deficit well, published deficit upper bound is below its q lower domain bound; therefore clip(d,0,q)=max(d,0) on the entire original domain.",
+    "binary": "z_i in {0,1}",
+    "constraints": ["c_i>=0", "c_i>=d_i", "c_i<=U_i*z_i", "c_i<=d_i-L_i*(1-z_i)", "r_i=q_i-c_i"],
+    "big_m_source": "public deficit_bounds enlarged by 1e-7 for rounded endpoints",
+    "deficit_bounds_as_feasibility_constraints": false,
+    "realized_bounds_as_feasibility_constraints": false
+  },
+  "experimental_extension": {
+    "wells": ["INJECT6", "INJECT7", "INJECT8"],
+    "binary": "y_i in {0,1}",
+    "constraints": [
+      "q_i<=90+(upper_i-90)*y_i",
+      "q_i>=lower_i+(90-lower_i)*y_i",
+      "q_6+q_7+q_8<=300",
+      "y_6+y_7+y_8<=2"
+    ],
+    "equality_at_90": "either binary value is permitted"
+  },
+  "excluded": ["WBHP MILP constraint", "quadratic replacement of PWL", "private reference", "OPM execution"],
+  "solver": "SciPy milp / HiGHS",
+  "output_interface": "python3 solve.py --epsilon VALUE --output FILE"
+}

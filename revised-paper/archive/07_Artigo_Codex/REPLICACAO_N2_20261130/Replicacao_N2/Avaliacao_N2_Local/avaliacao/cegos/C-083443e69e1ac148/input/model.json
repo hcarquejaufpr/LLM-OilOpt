@@ -1,0 +1,36 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_schema": "p2-public-problem-v3-semantic-closed",
+  "type": "MILP",
+  "objective": "maximize FOPT",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q_i": "continuous requested rate; public fixed value or interval",
+    "d_i": "continuous layer-1 deficit",
+    "c_i": "continuous max(d_i,0), equal to public clip(d_i,0,q_i) on full public domain",
+    "r_i": "continuous realized rate q_i-c_i",
+    "Q_own_Z": "continuous normalized affine features",
+    "pwl_value": "continuous value for each of own2_INJECT3, Q2, Z2",
+    "pwl_segment": "one binary per consecutive node pair; exactly one active",
+    "pwl_fraction": "continuous in [0,1] and at most its segment binary",
+    "positive_branch": "one binary per well for exact clipping",
+    "regime": "one binary for each experimental well INJECT6, INJECT7, INJECT8"
+  },
+  "constraints": [
+    "q_1=79.5; public q_i domains; sum(q)<=636",
+    "Q=(sum(q)-600)/20; own_i=(q_i-80)/20",
+    "exact segment-disjunction PWL graph for own2_INJECT3 and Q2",
+    "d_i equals public layer1_deficit_models expression",
+    "c_i>=d_i; c_i>=0; c_i<=max(U_i,0)*b_i; c_i<=d_i-L_i*(1-b_i); r_i=q_i-c_i",
+    "R=sum(r); Z=(R-600)/20; exact PWL graph for Z2",
+    "FOPT and FWIT equal public layer2 functions; FWIT<=epsilon_FWIT",
+    "experimental regime threshold 90, at most 2 high regimes, group requested capacity 300"
+  ],
+  "auxiliary_bound_policy": {
+    "deficit_bounds": "Big-M constants only; not variable bounds or extra feasibility constraints",
+    "realized_bounds": "not imposed",
+    "clip_proof": "For every well, public U_i < public minimum q_i, so upper clipping is unreachable."
+  },
+  "excluded": ["WBHP constraint", "quadratic replacement for PWL", "OPM simulation", "private reference data"]
+}

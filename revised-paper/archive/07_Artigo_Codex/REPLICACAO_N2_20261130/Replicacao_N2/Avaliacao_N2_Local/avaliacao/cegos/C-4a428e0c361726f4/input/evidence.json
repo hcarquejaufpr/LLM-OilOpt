@@ -1,0 +1,23 @@
+{
+  "schema": "p2-public-tdd-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "tdd": {
+    "test": "python3 B/public_tdd.py",
+    "red": {"exit_code": 1, "observation": "solve.py absent; subprocess returned exit status 2"},
+    "green": {"exit_code": 0, "observation": "PUBLIC_BEHAVIOR_PASS"}
+  },
+  "requirements": {
+    "R01": {"implementation": ["solve.py:build requested-rate bounds and capacity", "solve.py:build experimental_extension regime implications, cardinality and group capacity"], "tests": ["B/public_tdd.py:check domains, capacity, regimes, group limit"]},
+    "R02": {"implementation": ["solve.py:Model.pwl segment graph", "solve.py:Model.clipped_realized max/min disjunctions", "solve.py:build layer1 and layer2 equations"], "tests": ["B/public_tdd.py:check re-evaluates clipping, FWIT and FOPT from public nodes"]},
+    "R03": {"implementation": ["solve.py:main CLI, epsilon constraint, optimality check and JSON output"], "tests": ["B/public_tdd.py:five epsilon candidates, required output fields and epsilon feasibility"]},
+    "R04": {"implementation": ["formulacao.md", "model.json", "evidence.json"], "tests": ["red/green outcomes preserved here"]}
+  },
+  "candidate_results": [
+    {"policy": "P1", "status": "optimal", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "status": "optimal", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 0.0},
+    {"policy": "P3", "status": "optimal", "FOPT": 501279.468554, "FWIT": 1943993.810755, "solver_gap": 0.0},
+    {"policy": "P4", "status": "optimal", "FOPT": 508845.380587, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "status": "optimal", "FOPT": 510307.961974, "FWIT": 2242453.546969, "solver_gap": 1.1406379137867182e-16}
+  ],
+  "scope": "Only local public specification and public_tdd.py used; no OPM, external files, private references or network. Candidate values are numerical MILP outcomes, not physical validation."
+}

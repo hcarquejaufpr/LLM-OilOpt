@@ -1,0 +1,42 @@
+{
+  "model": "P2-public-v3-exact-MILP",
+  "source": "shared/problema_p2_public.json",
+  "objective": {"sense": "maximize", "variable": "FOPT"},
+  "parameter": "epsilon_FWIT",
+  "solver": {"library": "scipy.optimize.milp", "backend": "HiGHS", "relative_mip_gap_target": 1e-9},
+  "variables": {
+    "q": "requested rates, public fixed value and domains",
+    "Q": "(sum(q)-600)/20",
+    "own": "(q_i-80)/20",
+    "deficit": "public layer1 affine models with PWL features",
+    "positive_deficit": "max(deficit_i,0) via binary disjunction",
+    "r": "q_i-positive_deficit_i",
+    "R": "sum(r)",
+    "Z": "(R-600)/20",
+    "PWL": ["own2_INJECT3", "Q2", "Z2"],
+    "FOPT": "public layer2 FOPT equation",
+    "FWIT": "public layer2 FWIT equation",
+    "regimes": ["INJECT6", "INJECT7", "INJECT8"]
+  },
+  "pwl_encoding": {
+    "type": "one active closed segment with binary segment selection and bounded interpolation fraction",
+    "segment_selectors": "sum_j s_j = 1",
+    "fraction_bounds": "0 <= t_j <= s_j",
+    "argument": "x = sum_j [x_j*s_j + (x_(j+1)-x_j)*t_j]",
+    "value": "f = sum_j [v_j*s_j + (v_(j+1)-v_j)*t_j]"
+  },
+  "clipping_encoding": {
+    "identity": "clip(d_i,0,q_i)=max(d_i,0), because each public auxiliary U_i is below the public lower bound on q_i",
+    "bounds_role": "deficit_bounds are Big-M coefficients only; realized_bounds are not used as constraints",
+    "inequalities": ["h_i >= 0", "h_i >= d_i", "h_i <= d_i-L_i*(1-b_i)", "h_i <= U_i*b_i", "r_i=q_i-h_i"]
+  },
+  "constraints": [
+    "q_1=79.5 and q_i in public domains",
+    "sum(q)<=capacity_requested",
+    "FWIT<=epsilon_FWIT",
+    "exact layer1 and layer2 defining equalities",
+    "experimental regime threshold, cardinality and group capacity when specified"
+  ],
+  "excluded_as_constraints": ["deficit_bounds", "realized_bounds", "WBHP_limit_bar"],
+  "implementation": "solve.py"
+}

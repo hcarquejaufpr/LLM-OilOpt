@@ -1,0 +1,164 @@
+{
+  "status": "BLOCKED_BIG_M_AUDIT",
+  "scope": "five frozen epsilon candidates; solver blocked before solve",
+  "interpretation_rule": "no objective or policy is reported when the frozen formulation fails its big-M audit",
+  "formulation_checks": {
+    "architecture": true,
+    "fixed_requested": true,
+    "capacity": true,
+    "layer1_models": true,
+    "layer2_targets": true,
+    "pwl_functions": true,
+    "epsilon_grid": true,
+    "clip_regimes": true,
+    "nodes_own2_INJECT3": true,
+    "nodes_Q2": true,
+    "nodes_Z2": true
+  },
+  "big_m_audit": {
+    "INJECT1": {
+      "registered": 79.5,
+      "required_conservative": 83.658623731287,
+      "covers_all_clip_inequalities": false
+    },
+    "INJECT2": {
+      "registered": 79.5,
+      "required_conservative": 79.5,
+      "covers_all_clip_inequalities": true
+    },
+    "INJECT3": {
+      "registered": 140.25,
+      "required_conservative": 140.25,
+      "covers_all_clip_inequalities": true
+    },
+    "INJECT4": {
+      "registered": 79.5,
+      "required_conservative": 79.5,
+      "covers_all_clip_inequalities": true
+    },
+    "INJECT5": {
+      "registered": 79.5,
+      "required_conservative": 79.5,
+      "covers_all_clip_inequalities": true
+    },
+    "INJECT6": {
+      "registered": 118.35,
+      "required_conservative": 120.937521416103,
+      "covers_all_clip_inequalities": false
+    },
+    "INJECT7": {
+      "registered": 147.0,
+      "required_conservative": 147.780976336499,
+      "covers_all_clip_inequalities": false
+    },
+    "INJECT8": {
+      "registered": 112.5,
+      "required_conservative": 114.720448069776,
+      "covers_all_clip_inequalities": false
+    }
+  },
+  "solutions": [
+    {
+      "epsilon_FWIT": 1512109.412187,
+      "target_R": 420.0,
+      "status": "NOT_ATTEMPTED_BIG_M_AUDIT_FAILED",
+      "success": false,
+      "solver_time_seconds": 0.0,
+      "formulation_checks": {
+        "architecture": true,
+        "fixed_requested": true,
+        "capacity": true,
+        "layer1_models": true,
+        "layer2_targets": true,
+        "pwl_functions": true,
+        "epsilon_grid": true,
+        "clip_regimes": true,
+        "nodes_own2_INJECT3": true,
+        "nodes_Q2": true,
+        "nodes_Z2": true
+      }
+    },
+    {
+      "epsilon_FWIT": 1728051.611471,
+      "target_R": 480.0,
+      "status": "NOT_ATTEMPTED_BIG_M_AUDIT_FAILED",
+      "success": false,
+      "solver_time_seconds": 0.0,
+      "formulation_checks": {
+        "architecture": true,
+        "fixed_requested": true,
+        "capacity": true,
+        "layer1_models": true,
+        "layer2_targets": true,
+        "pwl_functions": true,
+        "epsilon_grid": true,
+        "clip_regimes": true,
+        "nodes_own2_INJECT3": true,
+        "nodes_Q2": true,
+        "nodes_Z2": true
+      }
+    },
+    {
+      "epsilon_FWIT": 1943993.810755,
+      "target_R": 540.0,
+      "status": "NOT_ATTEMPTED_BIG_M_AUDIT_FAILED",
+      "success": false,
+      "solver_time_seconds": 0.0,
+      "formulation_checks": {
+        "architecture": true,
+        "fixed_requested": true,
+        "capacity": true,
+        "layer1_models": true,
+        "layer2_targets": true,
+        "pwl_functions": true,
+        "epsilon_grid": true,
+        "clip_regimes": true,
+        "nodes_own2_INJECT3": true,
+        "nodes_Q2": true,
+        "nodes_Z2": true
+      }
+    },
+    {
+      "epsilon_FWIT": 2159936.010039,
+      "target_R": 600.0,
+      "status": "NOT_ATTEMPTED_BIG_M_AUDIT_FAILED",
+      "success": false,
+      "solver_time_seconds": 0.0,
+      "formulation_checks": {
+        "architecture": true,
+        "fixed_requested": true,
+        "capacity": true,
+        "layer1_models": true,
+        "layer2_targets": true,
+        "pwl_functions": true,
+        "epsilon_grid": true,
+        "clip_regimes": true,
+        "nodes_own2_INJECT3": true,
+        "nodes_Q2": true,
+        "nodes_Z2": true
+      }
+    },
+    {
+      "epsilon_FWIT": 2289501.32961,
+      "target_R": 636.0,
+      "status": "NOT_ATTEMPTED_BIG_M_AUDIT_FAILED",
+      "success": false,
+      "solver_time_seconds": 0.0,
+      "formulation_checks": {
+        "architecture": true,
+        "fixed_requested": true,
+        "capacity": true,
+        "layer1_models": true,
+        "layer2_targets": true,
+        "pwl_functions": true,
+        "epsilon_grid": true,
+        "clip_regimes": true,
+        "nodes_own2_INJECT3": true,
+        "nodes_Q2": true,
+        "nodes_Z2": true
+      }
+    }
+  ],
+  "prior_attempt": "HiGHS returned infeasible for all five candidates before the complete big-M audit was added; those infeasibility statuses are diagnostic only",
+  "next_gate": "PENDENTE DE AVALIA\u00c7\u00c3O HC: revise concrete big-M encoding and regenerate/freeze provenance before solving"
+}

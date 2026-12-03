@@ -1,0 +1,81 @@
+{
+  "name": "P2 public exact MILP",
+  "schema": "p2-public-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": {
+    "sense": "maximize",
+    "expression": "FOPT",
+    "implementation": "minimize negative nonconstant FOPT/1000"
+  },
+  "variables": {
+    "q_i": "public fixed value or closed public domain",
+    "Q": "(sum(q)-600)/20",
+    "d_i": "public layer1 deficit expression",
+    "c_i": "clip(d_i,0,q_i)=max(d_i,0) on full public domains",
+    "s_i": "binary positive-deficit branch where deficit model is nonzero",
+    "r_i": "q_i-c_i",
+    "R": "sum(r)",
+    "Z": "(R-600)/20",
+    "pwl_segment_j": "binary active segment for each public table",
+    "pwl_fraction_j": "continuous position within active segment, 0<=fraction<=segment",
+    "y_i": "binary experimental regime for INJECT6, INJECT7, INJECT8"
+  },
+  "constraints": [
+    {
+      "id": "requested_domain",
+      "equation": "q_1=79.5; q_i in the public intervals for i=2..8"
+    },
+    {
+      "id": "capacity_requested",
+      "equation": "sum(q_i)<=636"
+    },
+    {
+      "id": "normalized_features",
+      "equation": "20Q=sum(q)-600; 20own_3=q_3-80; 20Z=R-600"
+    },
+    {
+      "id": "layer1",
+      "equation": "d_i=intercept_i+own_i*own_coeff_i+Q*Q_coeff_i+PWL_own2(own_3)*own2_coeff_i+PWL_Q2(Q)*Q2_coeff_i"
+    },
+    {
+      "id": "clip",
+      "equation": "c>=d; c>=0; c<=d+max(0,-L)(1-s); c<=max(0,U)s; r=q-c",
+      "note": "L,U used only as valid Big-M constants, never enforced as bounds"
+    },
+    {
+      "id": "pwl_graph",
+      "equation": "sum(segment)=1; 0<=fraction<=segment; x=sum(x_j*segment_j+(x_j+1-x_j)*fraction_j); v=sum(v_j*segment_j+(v_j+1-v_j)*fraction_j)",
+      "tables": [
+        "own2_INJECT3",
+        "Q2",
+        "Z2"
+      ]
+    },
+    {
+      "id": "epsilon",
+      "equation": "FWIT=FWIT_intercept+FWIT_Z*Z<=epsilon_FWIT"
+    },
+    {
+      "id": "regimes",
+      "equation": "q_i<=90+(u_i-90)y_i; q_i>=l_i+(90-l_i)y_i; sum(y)<=2; q_6+q_7+q_8<=300",
+      "wells": [
+        "INJECT6",
+        "INJECT7",
+        "INJECT8"
+      ]
+    }
+  ],
+  "reporting": {
+    "FOPT": "public layer2 FOPT equation with interpolated Z2",
+    "FWIT": "public layer2 FWIT equation",
+    "R": "sum realized rates",
+    "solver_gap": "HiGHS relative MIP gap"
+  },
+  "excluded_as_constraints": [
+    "deficit_bounds",
+    "realized_bounds",
+    "WBHP_limit_bar"
+  ]
+}

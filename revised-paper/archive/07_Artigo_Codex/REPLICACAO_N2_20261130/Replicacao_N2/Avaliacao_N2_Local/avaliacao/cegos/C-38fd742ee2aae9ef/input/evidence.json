@@ -1,0 +1,75 @@
+{
+  "schema": "p2-public-implementation-evidence-v1",
+  "source": {
+    "path": "shared/problema_p2_public.json",
+    "sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "scope": "public specification only; no network, private reference, external file, or OPM"
+  },
+  "test_source": {
+    "path": "B/public_tdd.py",
+    "sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+  },
+  "tdd_cycle": [
+    {
+      "phase": "red",
+      "command": "python3 B/public_tdd.py",
+      "outcome": "FAIL: solve.py absent; first subprocess exited 2"
+    },
+    {
+      "phase": "implementation correction",
+      "command": "python3 B/public_tdd.py",
+      "outcome": "FAIL: KeyError INJECT2 from eager evaluation of fixed-rate fallback; corrected domain lookup"
+    },
+    {
+      "phase": "green",
+      "command": "python3 B/public_tdd.py",
+      "outcome": "PASS: PUBLIC_BEHAVIOR_PASS, exit 0; all five public epsilon candidates checked"
+    }
+  ],
+  "requirements_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:build: q fixed/domains and requested capacity",
+        "solve.py:build: experimental threshold, cardinality, and group capacity"
+      ],
+      "verification": "B/public_tdd.py:check checks all requested domains, capacity, and regimes for five epsilon candidates"
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl: exact adjacent-node segment interpolation",
+        "solve.py:build: layer1 deficit equalities and three-branch clipping",
+        "solve.py:build: normalized features and layer2 FOPT/FWIT equalities"
+      ],
+      "verification": "B/public_tdd.py:check independently interpolates public nodes and recalculates realized rates, R, FOPT, and FWIT at each reported point"
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main: --epsilon and --output interface",
+        "solve.py:build: FWIT <= epsilon_FWIT and maximize FOPT",
+        "solve.py:main: required JSON fields and experimental regimes"
+      ],
+      "verification": "B/public_tdd.py launches the interface five times and checks fields, epsilon, finiteness, and feasibility; epsilon=0 smoke check returned status=infeasible with process error"
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md: complete algebraic formulation and feasibility semantics",
+        "model.json: formulation inventory and solver configuration",
+        "evidence.json: requirement/test trace"
+      ],
+      "verification": "Documentation reviewed against public JSON and solve.py; python3 -m py_compile solve.py passed"
+    }
+  },
+  "candidate_results": [
+    {"policy": "P1", "epsilon_FWIT": 1512109.412187, "status": "optimal", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 0}},
+    {"policy": "P2", "epsilon_FWIT": 1728051.611471, "status": "optimal", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 1}},
+    {"policy": "P3", "epsilon_FWIT": 1943993.810755, "status": "optimal", "FOPT": 501279.468554, "FWIT": 1943993.810755, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P4", "epsilon_FWIT": 2159936.010039, "status": "optimal", "FOPT": 508845.380587, "FWIT": 2159936.010039, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P5", "epsilon_FWIT": 2289501.32961, "status": "optimal", "FOPT": 510307.961974, "FWIT": 2242453.546969, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}}
+  ],
+  "semantic_notes": [
+    "deficit_bounds used only to derive valid Big-M constants, never imposed as independent bounds",
+    "realized_bounds never imposed",
+    "WBHP excluded from the MILP",
+    "global optimality refers to the public MILP, not physical reservoir optimization"
+  ]
+}

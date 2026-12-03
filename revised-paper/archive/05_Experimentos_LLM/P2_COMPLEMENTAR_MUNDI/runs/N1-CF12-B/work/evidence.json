@@ -1,0 +1,42 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "python3: can't open file '/work/solve.py': [Errno 2] No such file or directory; subprocess.CalledProcessError"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS",
+      "cases": ["P1", "P2", "P3", "P4", "P5"]
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py: build_and_solve: public q domains, fixed q1, requested capacity, FWIT inequality", "solve.py: optional experimental_extension regime and group constraints"],
+      "test": "B/public_tdd.py: check fixed values, domains, capacity, epsilon and optional regimes"
+    },
+    "R02": {
+      "implementation": ["solve.py: Builder.pwl exact active-segment interpolation", "solve.py: layer1 deficits and binary clipping", "solve.py: layer2 FOPT and FWIT equalities"],
+      "test": "B/public_tdd.py: independently interpolate every public function and recompute deficits, realized values, FOPT, FWIT"
+    },
+    "R03": {
+      "implementation": ["solve.py: --epsilon and --output CLI", "solve.py: maximize FOPT with scipy.optimize.milp", "solve.py: status, epsilon_FWIT, requested, realized, R, FOPT, FWIT, solver_gap and optional regimes"],
+      "test": "B/public_tdd.py: runs all five epsilon candidates, checks required output fields and values"
+    },
+    "R04": {
+      "implementation": ["formulacao.md: complete mathematical formulation and feasibility semantics", "model.json: machine-readable formulation summary", "evidence.json: requirement trace and preserved red/green outcomes"],
+      "test": "B/public_tdd.py green result recorded above"
+    }
+  },
+  "candidate_outcomes": [
+    {"policy": "P1", "epsilon_FWIT": 1512109.412187, "status": "optimal", "FOPT": 478838.35353625234, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "epsilon_FWIT": 1728051.611471, "status": "optimal", "FOPT": 491681.53876462363, "FWIT": 1728051.611471, "solver_gap": 1.1838488192930183e-16},
+    {"policy": "P3", "epsilon_FWIT": 1943993.810755, "status": "optimal", "FOPT": 501313.86435013387, "FWIT": 1943993.810755, "solver_gap": 0.0},
+    {"policy": "P4", "epsilon_FWIT": 2159936.010039, "status": "optimal", "FOPT": 509075.02524785796, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "epsilon_FWIT": 2289501.32961, "status": "optimal", "FOPT": 511016.7262163001, "FWIT": 2236508.4586840067, "solver_gap": 1.139055884617554e-16}
+  ]
+}

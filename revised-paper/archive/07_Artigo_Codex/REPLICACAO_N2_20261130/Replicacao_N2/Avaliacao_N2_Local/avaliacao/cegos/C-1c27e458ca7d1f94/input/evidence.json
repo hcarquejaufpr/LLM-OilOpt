@@ -1,0 +1,94 @@
+{
+  "schema": "p2-exact-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solve_py_sha256": "fcaed6ec9de6f34628865fed9fd16d66b8a1467f21cc602b3df6373df1a804f5",
+  "scipy_version": "1.16.3",
+  "verification": "Independent evaluation of public PWL interpolation, deficits, clipping, FOPT, FWIT, requested capacity, experimental group capacity, and binary regimes for each published epsilon candidate.",
+  "runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "R": 420.00000000008015,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "max_absolute_equation_residual": 3.552713678800501e-14,
+      "requested_capacity_slack": 214.4078360554348,
+      "experimental_group_slack": 120.90783605543481
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "R": 480.0000000000309,
+      "solver_gap": 2.653875557945591e-08,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "max_absolute_equation_residual": 2.3283064365386963e-10,
+      "requested_capacity_slack": 150.51559640133632,
+      "experimental_group_slack": 57.015596401336325
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999818,
+      "solver_gap": 3.2907238544517256e-08,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_absolute_equation_residual": 1.4210854715202004e-14,
+      "requested_capacity_slack": 86.87311005977244,
+      "experimental_group_slack": 0.0
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999326,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_absolute_equation_residual": 0.0,
+      "requested_capacity_slack": 23.383816305226787,
+      "experimental_group_slack": 0.0
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.96197391115,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_absolute_equation_residual": 5.820766091346741e-11,
+      "requested_capacity_slack": 0.0,
+      "experimental_group_slack": 0.0
+    }
+  ]
+}

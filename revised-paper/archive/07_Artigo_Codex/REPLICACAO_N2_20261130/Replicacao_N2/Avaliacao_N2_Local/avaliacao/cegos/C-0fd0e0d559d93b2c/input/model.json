@@ -1,0 +1,41 @@
+{
+  "model_type": "MILP",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "counts_for_public_v3": {"variables": 165, "binary_variables": 66, "linear_rows": 134},
+  "variables": {
+    "q_i": "public fixed value or closed domain",
+    "r_i": "realized injection",
+    "d_i": "layer1 public deficit",
+    "c_i": "clip(d_i,0,q_i)",
+    "Q": "(sum(q_i)-600)/20",
+    "R": "sum(r_i)",
+    "Z": "(R-600)/20",
+    "FOPT": "public layer2 FOPT",
+    "FWIT": "public layer2 FWIT",
+    "lambda": "nonnegative interpolation weights, one family per public PWL function",
+    "segment": "binary adjacent-segment selectors, one family per public PWL function",
+    "positive_i": "binary exact clipping selectors",
+    "regime_i": "binary experimental selectors for INJECT6, INJECT7, INJECT8"
+  },
+  "constraints": [
+    "q_1=79.5; remaining q_i in public domains",
+    "sum(q_i)<=636",
+    "Q=(sum(q_i)-600)/20",
+    "each PWL: sum(lambda)=1, sum(segment)=1, lambda_j<=segment_(j-1)+segment_j, argument=sum(node_j*lambda_j), value=sum(value_j*lambda_j)",
+    "d_i=public layer1 equation, with own2_INJECT3 and Q2 PWL terms where specified",
+    "c_i>=0; c_i>=d_i; c_i<=max(U_i,0)*positive_i; c_i<=d_i-L_i*(1-positive_i)",
+    "r_i=q_i-c_i; public U_i<minimum q_i implies c_i=clip(d_i,0,q_i)",
+    "R=sum(r_i); Z=(R-600)/20",
+    "FOPT=public intercept+sum(beta_i*(r_i-80)/20)+beta_Z2*PWL_Z2(Z)",
+    "FWIT=public intercept+beta_Z*Z; FWIT<=epsilon_FWIT",
+    "experimental: q_i<=90+(upper_i-90)*regime_i; q_i>=lower_i+(90-lower_i)*regime_i",
+    "experimental: sum(regime_i)<=2; q_6+q_7+q_8<=300"
+  ],
+  "auxiliary_bound_policy": "deficit_bounds used only for valid Big-M values and clipping proof; realized_bounds not imposed",
+  "pwl_policy": "exact adjacent interpolation; no extrapolation; no quadratic replacement",
+  "external_validation": "WBHP is not a MILP constraint"
+}

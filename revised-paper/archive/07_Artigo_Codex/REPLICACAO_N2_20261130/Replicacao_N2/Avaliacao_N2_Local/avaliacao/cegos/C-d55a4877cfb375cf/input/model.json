@@ -1,0 +1,21 @@
+{
+  "schema": "p2-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "objective": "maximize public FOPT (implemented as minimization of -FOPT/100000)",
+  "parameter": "epsilon_FWIT, with FWIT/1000000 <= epsilon_FWIT/1000000",
+  "variables": {
+    "continuous": "q, own, Q, PWL graph values, deficit, clipped deficit, r, Z, scaled FOPT and FWIT, segment fractions",
+    "binary": "one selector per PWL segment, clipping sign selectors, and experimental regimes"
+  },
+  "pwl_encoding": "For each graph, exactly one segment selector b_j=1, 0<=t_j<=b_j, x=sum(x_j b_j+(x_(j+1)-x_j)t_j), f=sum(f_j b_j+(f_(j+1)-f_j)t_j).",
+  "clipping": "Public valid deficit upper bounds lie below each requested lower bound, hence clip(d,0,q)=max(d,0). Exact binary disjunction uses auxiliary Big-M constants derived solely from public deficit_bounds.",
+  "experimental_extension": "Enforced: q6+q7+q8<=300; sum(y)<=2; y=0 implies q<=90, y=1 implies q>=90.",
+  "constraint_scope": "Only fixed rate, domains, total requested capacity, public layer equations, exact interpolation, clipping identity, epsilon limit and experimental extension. WBHP is external.",
+  "counts": {
+    "variables": 168,
+    "binary_variables": 66,
+    "linear_rows": 126
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "failed before implementation: /work/solve.py did not exist (Python exit status 2 in subprocess)"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "formulation_check": {
+    "model_file": "model.json",
+    "counts": {
+      "variables": 151,
+      "binaries": 63,
+      "rows": 106
+    },
+    "epsilon_parameter_row": 97,
+    "all_public_deficit_upper_bounds_below_requested_lower_bounds": true,
+    "deficit_bounds_as_constraints": false,
+    "realized_bounds_as_constraints": false,
+    "WBHP_as_constraint": false
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build q/r domains and requested capacity",
+        "solve.py:build experimental regime implications, cardinality, group capacity"
+      ],
+      "tests": [
+        "B/public_tdd.py:check domains/capacity/regimes"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:pwl exact segment graph",
+        "solve.py:build normalized Q, own, R, Z and deficit clipping",
+        "solve.py:main FOPT/FWIT calculations"
+      ],
+      "tests": [
+        "B/public_tdd.py:check interpolated deficit, clipping, FOPT and FWIT at all five outputs"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main --epsilon and --output",
+        "solve.py:build FWIT epsilon row",
+        "solve.py:main required output fields and regimes"
+      ],
+      "tests": [
+        "B/public_tdd.py five epsilon candidates",
+        "evidence.json:cases optimal statuses and gaps"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md mathematical formulation and auxiliary-bound proof",
+        "model.json serialized MILP",
+        "evidence.json red/green and requirement trace"
+      ],
+      "tests": [
+        "model.json structural and parameter-row assertions"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.4121869998,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.6114709997,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.46855427424,
+      "FWIT": 1943993.8107549995,
+      "solver_gap": 2.6090423923696486e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874993,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.54696856,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    }
+  ]
+}

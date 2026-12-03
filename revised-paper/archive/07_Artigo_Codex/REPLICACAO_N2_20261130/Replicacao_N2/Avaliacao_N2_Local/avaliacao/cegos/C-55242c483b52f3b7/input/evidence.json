@@ -1,0 +1,160 @@
+{
+  "scope": "Only public files in this work directory; no network, private reference, or OPM",
+  "source": {
+    "path": "shared/problema_p2_public.json",
+    "sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "schema": "p2-public-problem-v3-semantic-closed"
+  },
+  "implementation": {
+    "path": "solve.py",
+    "sha256": "2c82bfec5036b581f0dd8bd0d595f1251d8fbc48f73d0f0baa7fcc6b0e050bff",
+    "solver": "SciPy 1.16.3 scipy.optimize.milp / HiGHS"
+  },
+  "test_source": {
+    "path": "B/public_tdd.py",
+    "sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "failed because solve.py did not exist",
+      "log": "B/tdd_red.log",
+      "sha256": "8004b2e201302301e1f810cc539a261f4eead605e4f8832b355d7940b73582ec"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS for five public epsilon candidates",
+      "log": "B/tdd_green.log",
+      "sha256": "667edda6afe17fd71cb4b780f4faa60d13eafa706bdc976406b2556a87562510"
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:build_and_solve q bounds and capacity",
+        "solve.py:build_and_solve experimental regimes and group limits",
+        "solve.py:build_and_solve FWIT epsilon row"
+      ],
+      "tests": [
+        "B/public_tdd.py:check domains/capacity/FWIT/regimes",
+        "B/public_tdd.py:five epsilon candidates"
+      ],
+      "result": "pass"
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl segment binaries and local coordinates",
+        "solve.py:build_and_solve layer1 deficit equations and exact clip disjunction",
+        "solve.py:build_and_solve layer2 FOPT/FWIT equalities"
+      ],
+      "tests": [
+        "B/public_tdd.py:check independently evaluates all public functions at returned points"
+      ],
+      "result": "pass"
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main argparse epsilon/output",
+        "solve.py:Model.solve maximizes FOPT with scipy.optimize.milp",
+        "solve.py:build_and_solve output JSON and solver gap"
+      ],
+      "tests": [
+        "B/public_tdd.py:subprocess interface and output contract for P1-P5"
+      ],
+      "result": "pass"
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "tests": [
+        "B/tdd_red.log",
+        "B/tdd_green.log",
+        "independent public check on each reported solution"
+      ],
+      "result": "pass"
+    }
+  },
+  "candidate_results": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "R": 420.0000000000801,
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "R": 480.00000000003087,
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "R": 539.9999999999817,
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "R": 599.9999999999326,
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "R": 622.9276733874675,
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "solver_gap": 1.4774682897279362e-12,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    }
+  ],
+  "interpretation": "The reported solver gap concerns only the formulated MILP, not a physical reservoir optimum."
+}

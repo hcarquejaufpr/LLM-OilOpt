@@ -1,0 +1,52 @@
+{
+  "schema": "rep040-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize FOPT",
+  "variables": 164,
+  "binary_variables": 66,
+  "linear_rows": 122,
+  "parameter": "epsilon_FWIT",
+  "variable_groups": {
+    "requested": "q.INJECT1..8",
+    "realized": "r.INJECT1..8",
+    "deficit": "deficit.INJECT1..8",
+    "clipped_deficit": "clip.INJECT1..8",
+    "pwl_segment": "one binary and one position per adjacent node pair",
+    "regimes": "regime.INJECT6..8"
+  },
+  "pwl_graphs": {
+    "own2_INJECT3": {
+      "nodes": 10,
+      "segments": 9,
+      "representation": "one selected segment, local coordinate in [0,1]"
+    },
+    "Q2": {
+      "nodes": 23,
+      "segments": 22,
+      "representation": "one selected segment, local coordinate in [0,1]"
+    },
+    "Z2": {
+      "nodes": 25,
+      "segments": 24,
+      "representation": "one selected segment, local coordinate in [0,1]"
+    }
+  },
+  "clipping": "exact max(0,deficit) disjunction; public deficit upper bounds prove deficit < requested over all original domains",
+  "auxiliary_bounds_usage": "deficit_bounds used for Big-M only; realized_bounds not imposed",
+  "constraints": [
+    "original q domains and fixed q1",
+    "sum requested <= 636",
+    "exact layer1 equations",
+    "exact clipping and r=q-clip",
+    "exact PWL segment graphs",
+    "FOPT and FWIT equations",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime implications",
+    "at most two high regimes",
+    "q6+q7+q8 <= 300"
+  ],
+  "external_validation": "WBHP is outside this MILP"
+}

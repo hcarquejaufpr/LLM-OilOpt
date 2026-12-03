@@ -1,0 +1,51 @@
+{
+  "schema": "p2-public-milp-formulation-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize FOPT",
+  "variables": {
+    "q_i": "continuous requested rates; fixed or public domain bounds",
+    "Q": "(sum q_i - 600)/20",
+    "PWL_segment_binary": "one active interval per public table",
+    "PWL_local_coordinate": "continuous in [0, segment_binary]",
+    "deficit_i": "public layer1 expression, without auxiliary bounds imposed",
+    "clipped_deficit_i": "max(deficit_i, 0), certified equal to clip(deficit_i, 0, q_i)",
+    "positive_deficit_binary": "Big-M disjunction where deficit can change sign",
+    "r_i": "q_i - clipped_deficit_i",
+    "R": "sum r_i",
+    "Z": "(R - 600)/20",
+    "FOPT": "public layer2 FOPT expression",
+    "FWIT": "public layer2 FWIT expression",
+    "regime_binary": "experimental regime for INJECT6, INJECT7 and INJECT8"
+  },
+  "pwl_encoding": {
+    "tables": ["own2_INJECT3", "Q2", "Z2"],
+    "per_table": [
+      "sum_j b_j = 1",
+      "0 <= t_j <= b_j",
+      "x = sum_j (node_j*b_j + (node_(j+1)-node_j)*t_j)",
+      "f(x) = sum_j (value_j*b_j + (value_(j+1)-value_j)*t_j)"
+    ],
+    "extrapolation": false
+  },
+  "clipping_encoding": {
+    "certificate": "For each well public deficit upper bound is below the public requested-rate lower bound.",
+    "big_m_source": "public deficit_bounds, used only as constants",
+    "relations": [
+      "c_i >= 0",
+      "c_i >= d_i",
+      "c_i <= d_i - L_i*(1-h_i)",
+      "c_i <= U_i*h_i",
+      "r_i = q_i-c_i"
+    ]
+  },
+  "constraints": [
+    "q_1 = 79.5 and public q_i domains",
+    "sum_i q_i <= 636",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime implications, at most two high regimes, and group requested rate <= 300"
+  ],
+  "excluded_from_constraints": ["deficit_bounds", "realized_bounds", "WBHP"],
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

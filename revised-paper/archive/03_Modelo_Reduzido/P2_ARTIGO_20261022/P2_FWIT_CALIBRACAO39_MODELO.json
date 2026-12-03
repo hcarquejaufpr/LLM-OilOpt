@@ -1,0 +1,46 @@
+{
+  "schema": "p2-fwit-calibration39-v1",
+  "status": "CALIBRATION_PROVENANCE_MATERIALIZED_NOT_E4_VALIDATED",
+  "family": "total_real_linear",
+  "feature_names": [
+    "intercept",
+    "rtotal"
+  ],
+  "coefficients": [
+    2159920.1360259526,
+    71968.45075279454
+  ],
+  "fit_n": 39,
+  "development_n": 12,
+  "fit_split": "calibration",
+  "development_split": "P2-E3; development only; not an independent test",
+  "p2_e2_used": false,
+  "reserved_sets_used": false,
+  "coordinate_system": "rtotal=(sum(realized)-600)/20",
+  "metrics_calibration_loo": {
+    "n": 39,
+    "MAE": 31.847896731166074,
+    "RMSE": 55.92990124980864,
+    "max_abs": 260.38191827293485,
+    "bias": 1.3731037959074363e-10
+  },
+  "metrics_e3_oracle": {
+    "n": 12,
+    "MAE": 145.51679819166506,
+    "RMSE": 205.29503795490206,
+    "max_abs": 450.7644884311594,
+    "bias": -92.84928683335117
+  },
+  "metrics_e3_end_to_end": {
+    "n": 12,
+    "MAE": 11745.53515876104,
+    "RMSE": 12234.977833937803,
+    "max_abs": 17044.148137264885,
+    "bias": 11745.53515876104
+  },
+  "source": {
+    "purpose": "provenance of coefficients used for reported calibration-39/E3 metrics",
+    "optimization_reference": "P2_CAMADA2_MODELOS.json refit-51 coefficients",
+    "script": "camada2_reservoir.py::fit"
+  }
+}

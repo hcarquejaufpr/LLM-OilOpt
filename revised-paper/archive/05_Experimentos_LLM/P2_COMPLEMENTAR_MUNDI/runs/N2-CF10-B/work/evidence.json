@@ -1,0 +1,147 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "red_green_tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "File /work/solve.py absent; subprocess returned status 2 before implementation."
+    },
+    "intermediate_red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "Reported realized rates failed the public clipping check; corrected the indicator inequality."
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS",
+      "candidates_checked": 5,
+      "post_change_rerun": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:build: q domains and requested_capacity",
+        "solve.py:build: experimental regime and group rows"
+      ],
+      "tests": [
+        "B/public_tdd.py:check: domains, capacity, regimes, cardinality, group"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl: exact adjacent-node interpolation",
+        "solve.py:build: deficit, clipping, FOPT and FWIT",
+        "solve.py:interpolate: output evaluation"
+      ],
+      "tests": [
+        "B/public_tdd.py:check: realized, FOPT, FWIT"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main: --epsilon and --output",
+        "solve.py:build: FWIT_epsilon and objective",
+        "solve.py:main: JSON fields and regimes"
+      ],
+      "tests": [
+        "B/public_tdd.py:__main__: five epsilon candidates",
+        "B/public_tdd.py:check: output contract"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md: formulation, bounds justification, extension",
+        "model.json: explicit MILP reference export",
+        "evidence.json: requirement trace and red/green outcomes"
+      ],
+      "tests": [
+        "B/public_tdd.py: green run"
+      ]
+    }
+  },
+  "candidate_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.4121869998,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "solver_gap": 3.8820227574306616e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.8107550004,
+      "solver_gap": 2.6090423923696505e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9620500376,
+      "FWIT": 2242453.546605056,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_check": "pass"
+    }
+  ],
+  "model_export": {
+    "file": "model.json",
+    "reference_policy": "P4",
+    "variables": 155,
+    "constraints": 110,
+    "parameter_row": "FWIT_epsilon"
+  },
+  "additional_check": {
+    "command": "python3 solve.py --epsilon 0 --output /work/infeasible_check.json",
+    "outcome": "status=infeasible with all required output keys and null solution fields; temporary result removed"
+  }
+}

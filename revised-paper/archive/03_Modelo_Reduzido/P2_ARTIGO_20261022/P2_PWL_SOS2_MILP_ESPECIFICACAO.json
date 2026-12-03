@@ -1,0 +1,656 @@
+{
+  "schema": "p2-pwl-sos2-milp-spec-v1",
+  "status": "PWL_SOS2_SPECIFICATION_GENERATED_NOT_SOLVED",
+  "architecture": "requested -> realized -> FOPT/FWIT",
+  "e3_status": "development_only",
+  "e4_status": "closed",
+  "new_opm_simulation": false,
+  "new_solver_run": false,
+  "new_llm_run": false,
+  "e4_protocol": {
+    "status": "PREPARED_AND_DOCUMENTALLY_FROZEN_NOT_EXECUTED",
+    "cases": [
+      "P2R01",
+      "P2R02",
+      "P2R03",
+      "P2R04",
+      "P2R05",
+      "P2R06",
+      "P2R07",
+      "P2R08"
+    ],
+    "excluded_reserved_cases": [
+      "C037",
+      "C038",
+      "C039",
+      "C040",
+      "C041",
+      "C042",
+      "C043",
+      "C044"
+    ],
+    "no_tuning_selection_or_refit": true,
+    "wbph_420_bar": "external_physical_validation_only",
+    "acceptance_tolerances": {
+      "realized_requested_sm3_d": 1e-08,
+      "R_sum_realized_model_sm3_d": 1e-08,
+      "R_sum_realized_export_sm3_d": 1e-06
+    }
+  },
+  "numerical_tolerances": {
+    "domain_membership": 1e-09,
+    "solver_feasibility_candidate": 1e-08,
+    "reporting_rounding": 1e-06
+  },
+  "decision_variables": {
+    "fixed": {
+      "INJECT1": 79.5
+    },
+    "domains": {
+      "INJECT2": [
+        34.5,
+        79.5
+      ],
+      "INJECT3": [
+        59.5,
+        140.25
+      ],
+      "INJECT4": [
+        34.5,
+        79.5
+      ],
+      "INJECT5": [
+        34.5,
+        79.5
+      ],
+      "INJECT6": [
+        59.5,
+        118.35
+      ],
+      "INJECT7": [
+        59.5,
+        147.0
+      ],
+      "INJECT8": [
+        59.5,
+        112.5
+      ]
+    },
+    "capacity_requested": 636.0
+  },
+  "derived_domains": {
+    "Q_requested": [
+      421.0,
+      636.0
+    ],
+    "R_realized": [
+      398.29821987597,
+      636.0
+    ],
+    "Z": [
+      -10.085089006201,
+      1.8
+    ],
+    "derivation": "interval bounds from refit-51 Layer 1 deficits, intersected with R<=Q<=636; conservative because cross-well correlations are ignored",
+    "realized_by_well": {
+      "INJECT1": [
+        77.256679936542,
+        79.5
+      ],
+      "INJECT2": [
+        34.5,
+        79.5
+      ],
+      "INJECT3": [
+        55.658454715645,
+        140.229811872818
+      ],
+      "INJECT4": [
+        34.5,
+        79.5
+      ],
+      "INJECT5": [
+        34.5,
+        79.5
+      ],
+      "INJECT6": [
+        53.91706726276,
+        118.35
+      ],
+      "INJECT7": [
+        54.355202699385,
+        147.0
+      ],
+      "INJECT8": [
+        53.610815261638,
+        112.5
+      ]
+    }
+  },
+  "pwl_functions": [
+    {
+      "name": "own2_INJECT3",
+      "argument": "own_INJECT3",
+      "nodes": [
+        -1.025,
+        -0.5763888888888999,
+        -0.1277777777777999,
+        0.3208333333333499,
+        0.7694444444444499,
+        1.2180555555555501,
+        1.66666666666665,
+        2.1152777777778,
+        2.5638888888888998,
+        3.0125
+      ],
+      "values": [
+        1.050625,
+        0.332224151235,
+        0.016327160494,
+        0.102934027778,
+        0.592044753086,
+        1.48365933642,
+        2.777777777778,
+        4.474400077161,
+        6.573526234568,
+        9.07515625
+      ],
+      "max_step_requested_sm3_d": 10.0
+    },
+    {
+      "name": "Q2",
+      "argument": "Q",
+      "nodes": [
+        -8.95,
+        -8.461363636364,
+        -7.972727272727,
+        -7.484090909091,
+        -6.995454545455,
+        -6.506818181818,
+        -6.018181818182,
+        -5.529545454545,
+        -5.040909090909,
+        -4.552272727273,
+        -4.063636363636,
+        -3.575,
+        -3.086363636364,
+        -2.597727272727,
+        -2.109090909091,
+        -1.620454545455,
+        -1.131818181818,
+        -0.643181818182,
+        -0.154545454545,
+        0.334090909091,
+        0.822727272727,
+        1.311363636364,
+        1.8
+      ],
+      "values": [
+        80.1025,
+        71.594674586783,
+        63.564380165285,
+        56.011616735539,
+        48.936384297527,
+        42.338682851237,
+        36.218512396696,
+        30.575872933879,
+        25.410764462809,
+        20.723186983474,
+        16.513140495865,
+        12.780625,
+        9.52564049587,
+        6.74818698347,
+        4.44826446281,
+        2.625872933886,
+        1.281012396694,
+        0.41368285124,
+        0.023884297521,
+        0.111616735537,
+        0.676880165289,
+        1.719674586778,
+        3.24
+      ],
+      "max_step_normalized": 0.5
+    },
+    {
+      "name": "Z2",
+      "argument": "Z",
+      "nodes": [
+        -10.085089006201,
+        -9.589876964276,
+        -9.094664922351,
+        -8.599452880426,
+        -8.104240838501,
+        -7.609028796576,
+        -7.113816754651,
+        -6.618604712726,
+        -6.123392670801,
+        -5.628180628876,
+        -5.132968586951,
+        -4.637756545026,
+        -4.1425445031,
+        -3.647332461175,
+        -3.15212041925,
+        -2.656908377325,
+        -2.1616963354,
+        -1.666484293475,
+        -1.17127225155,
+        -0.676060209625,
+        -0.1808481677,
+        0.314363874225,
+        0.80957591615,
+        1.304787958075,
+        1.8
+      ],
+      "values": [
+        101.709020262996,
+        91.965740189951,
+        82.712930049842,
+        73.950589842667,
+        65.678719568427,
+        57.897319227123,
+        50.606388818753,
+        43.805928343319,
+        37.495937800819,
+        31.676417191255,
+        26.347366514626,
+        21.508785770931,
+        17.160674960164,
+        13.303034082341,
+        9.935863137453,
+        7.0591621255,
+        4.672931046482,
+        2.777169900399,
+        1.371878687251,
+        0.457057407038,
+        0.03270605976,
+        0.098824645418,
+        0.65541316401,
+        1.702471615538,
+        3.24
+      ],
+      "max_step_normalized": 0.5
+    }
+  ],
+  "pwl_error_bounds": {
+    "own2_INJECT3_normalized_squared_units": 0.050312982253,
+    "Q2_normalized_squared_units": 0.059691373967,
+    "Z2_normalized_squared_units": 0.061308741617,
+    "method": "max(h^2/4) for linear interpolation of x^2 on each interval",
+    "FOPT_Z2_absolute_upper_bound_Sm3": 10.283754532362,
+    "note": "component bounds; full cascade error still requires deterministic evaluation of the encoded PWL model"
+  },
+  "layer1_requested_to_realized": {
+    "model_source": "P2_CAMADA1_MODELOS.json refit-51 coefficients",
+    "terms": {
+      "INJECT1": [
+        {
+          "feature": "intercept",
+          "coefficient": 1.1713666838726333
+        },
+        {
+          "feature": "Q",
+          "coefficient": 0.595529655325077
+        }
+      ],
+      "INJECT2": [],
+      "INJECT3": [
+        {
+          "feature": "intercept",
+          "coefficient": -0.015303143431095477
+        },
+        {
+          "feature": "own",
+          "coefficient": 0.19911165548663023
+        },
+        {
+          "feature": "Q",
+          "coefficient": -0.006664634656562543
+        },
+        {
+          "feature": "own2",
+          "coefficient": 0.17884392421295806
+        },
+        {
+          "feature": "Q2",
+          "coefficient": 0.019654062343378798
+        }
+      ],
+      "INJECT4": [],
+      "INJECT5": [],
+      "INJECT6": [
+        {
+          "feature": "intercept",
+          "coefficient": 1.237674360935837
+        },
+        {
+          "feature": "own",
+          "coefficient": 2.0895406180704765
+        },
+        {
+          "feature": "Q",
+          "coefficient": 0.1880912450856571
+        }
+      ],
+      "INJECT7": [
+        {
+          "feature": "intercept",
+          "coefficient": 0.5982398897849602
+        },
+        {
+          "feature": "own",
+          "coefficient": 1.3233182936757202
+        },
+        {
+          "feature": "Q",
+          "coefficient": -0.012674986258828236
+        }
+      ],
+      "INJECT8": [
+        {
+          "feature": "intercept",
+          "coefficient": 1.6365876680135958
+        },
+        {
+          "feature": "own",
+          "coefficient": 2.450483665840999
+        },
+        {
+          "feature": "Q",
+          "coefficient": 0.15031172964269102
+        }
+      ]
+    },
+    "clip": {
+      "INJECT1": {
+        "deficit_bounds": [
+          -4.158623731287,
+          2.243320063458
+        ],
+        "realized_bounds": [
+          77.256679936542,
+          79.5
+        ],
+        "big_m": 79.5,
+        "big_m_audit": {
+          "valid_for": "all clip disjunction inequalities over the stated q and deficit intervals",
+          "construction": "max(abs(deficit_lower), abs(deficit_upper), requested_upper, 1)",
+          "tightening_opportunity": "replace by regime-specific constants only when the solver encoding is fixed and separately audited"
+        },
+        "binaries": [
+          "clip_low_INJECT1",
+          "clip_mid_INJECT1",
+          "clip_high_INJECT1"
+        ],
+        "semantic_definition": "realized_INJECT1=requested_INJECT1-clip(deficit_INJECT1,0,requested_INJECT1)"
+      },
+      "INJECT2": {
+        "deficit_bounds": [
+          0.0,
+          0.0
+        ],
+        "realized_bounds": [
+          34.5,
+          79.5
+        ],
+        "big_m": 79.5,
+        "big_m_audit": {
+          "valid_for": "all clip disjunction inequalities over the stated q and deficit intervals",
+          "construction": "max(abs(deficit_lower), abs(deficit_upper), requested_upper, 1)",
+          "tightening_opportunity": "replace by regime-specific constants only when the solver encoding is fixed and separately audited"
+        },
+        "binaries": [
+          "clip_low_INJECT2",
+          "clip_mid_INJECT2",
+          "clip_high_INJECT2"
+        ],
+        "semantic_definition": "realized_INJECT2=requested_INJECT2-clip(deficit_INJECT2,0,requested_INJECT2)"
+      },
+      "INJECT3": {
+        "deficit_bounds": [
+          0.020188127182,
+          3.841545284355
+        ],
+        "realized_bounds": [
+          55.658454715645,
+          140.229811872818
+        ],
+        "big_m": 140.25,
+        "big_m_audit": {
+          "valid_for": "all clip disjunction inequalities over the stated q and deficit intervals",
+          "construction": "max(abs(deficit_lower), abs(deficit_upper), requested_upper, 1)",
+          "tightening_opportunity": "replace by regime-specific constants only when the solver encoding is fixed and separately audited"
+        },
+        "binaries": [
+          "clip_low_INJECT3",
+          "clip_mid_INJECT3",
+          "clip_high_INJECT3"
+        ],
+        "semantic_definition": "realized_INJECT3=requested_INJECT3-clip(deficit_INJECT3,0,requested_INJECT3)"
+      },
+      "INJECT4": {
+        "deficit_bounds": [
+          0.0,
+          0.0
+        ],
+        "realized_bounds": [
+          34.5,
+          79.5
+        ],
+        "big_m": 79.5,
+        "big_m_audit": {
+          "valid_for": "all clip disjunction inequalities over the stated q and deficit intervals",
+          "construction": "max(abs(deficit_lower), abs(deficit_upper), requested_upper, 1)",
+          "tightening_opportunity": "replace by regime-specific constants only when the solver encoding is fixed and separately audited"
+        },
+        "binaries": [
+          "clip_low_INJECT4",
+          "clip_mid_INJECT4",
+          "clip_high_INJECT4"
+        ],
+        "semantic_definition": "realized_INJECT4=requested_INJECT4-clip(deficit_INJECT4,0,requested_INJECT4)"
+      },
+      "INJECT5": {
+        "deficit_bounds": [
+          0.0,
+          0.0
+        ],
+        "realized_bounds": [
+          34.5,
+          79.5
+        ],
+        "big_m": 79.5,
+        "big_m_audit": {
+          "valid_for": "all clip disjunction inequalities over the stated q and deficit intervals",
+          "construction": "max(abs(deficit_lower), abs(deficit_upper), requested_upper, 1)",
+          "tightening_opportunity": "replace by regime-specific constants only when the solver encoding is fixed and separately audited"
+        },
+        "binaries": [
+          "clip_low_INJECT5",
+          "clip_mid_INJECT5",
+          "clip_high_INJECT5"
+        ],
+        "semantic_definition": "realized_INJECT5=requested_INJECT5-clip(deficit_INJECT5,0,requested_INJECT5)"
+      },
+      "INJECT6": {
+        "deficit_bounds": [
+          -2.587521416103,
+          5.58293273724
+        ],
+        "realized_bounds": [
+          53.91706726276,
+          118.35
+        ],
+        "big_m": 118.35,
+        "big_m_audit": {
+          "valid_for": "all clip disjunction inequalities over the stated q and deficit intervals",
+          "construction": "max(abs(deficit_lower), abs(deficit_upper), requested_upper, 1)",
+          "tightening_opportunity": "replace by regime-specific constants only when the solver encoding is fixed and separately audited"
+        },
+        "binaries": [
+          "clip_low_INJECT6",
+          "clip_mid_INJECT6",
+          "clip_high_INJECT6"
+        ],
+        "semantic_definition": "realized_INJECT6=requested_INJECT6-clip(deficit_INJECT6,0,requested_INJECT6)"
+      },
+      "INJECT7": {
+        "deficit_bounds": [
+          -0.780976336499,
+          5.144797300615
+        ],
+        "realized_bounds": [
+          54.355202699385,
+          147.0
+        ],
+        "big_m": 147.0,
+        "big_m_audit": {
+          "valid_for": "all clip disjunction inequalities over the stated q and deficit intervals",
+          "construction": "max(abs(deficit_lower), abs(deficit_upper), requested_upper, 1)",
+          "tightening_opportunity": "replace by regime-specific constants only when the solver encoding is fixed and separately audited"
+        },
+        "binaries": [
+          "clip_low_INJECT7",
+          "clip_mid_INJECT7",
+          "clip_high_INJECT7"
+        ],
+        "semantic_definition": "realized_INJECT7=requested_INJECT7-clip(deficit_INJECT7,0,requested_INJECT7)"
+      },
+      "INJECT8": {
+        "deficit_bounds": [
+          -2.220448069776,
+          5.889184738362
+        ],
+        "realized_bounds": [
+          53.610815261638,
+          112.5
+        ],
+        "big_m": 112.5,
+        "big_m_audit": {
+          "valid_for": "all clip disjunction inequalities over the stated q and deficit intervals",
+          "construction": "max(abs(deficit_lower), abs(deficit_upper), requested_upper, 1)",
+          "tightening_opportunity": "replace by regime-specific constants only when the solver encoding is fixed and separately audited"
+        },
+        "binaries": [
+          "clip_low_INJECT8",
+          "clip_mid_INJECT8",
+          "clip_high_INJECT8"
+        ],
+        "semantic_definition": "realized_INJECT8=requested_INJECT8-clip(deficit_INJECT8,0,requested_INJECT8)"
+      }
+    },
+    "clip_formulation": {
+      "auxiliary": "c_i=clip(deficit_i,0,q_i); realized_i=q_i-c_i",
+      "regimes": {
+        "low": "c_i=0 and deficit_i<=0",
+        "mid": "c_i=deficit_i and 0<=deficit_i<=q_i",
+        "high": "c_i=q_i and deficit_i>=q_i"
+      },
+      "selector": "y_low_i+y_mid_i+y_high_i=1; each implication expanded with recorded big-M"
+    },
+    "sos2_rule": "one shared adjacent lambda family per PWL function"
+  },
+  "layer2_realized_to_response": {
+    "FOPT": {
+      "model_source": "P2_CAMADA2_MODELOS.json refit-51 coefficients",
+      "linear_features": [
+        "intercept",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "rtotal2"
+      ],
+      "coefficients": [
+        501555.5938340376,
+        -14719.837617462217,
+        235.1707114443161,
+        1599.6347095184774,
+        318.9085949158334,
+        570.0842702497193,
+        1606.473270241966,
+        1703.0746679149643,
+        1783.656679566027,
+        -167.73716538798362
+      ],
+      "quadratic_term": "Z2"
+    },
+    "FWIT": {
+      "model_source": "P2_CAMADA2_MODELOS.json refit-51 coefficients",
+      "calibration39_provenance": [
+        2159920.1360259526,
+        71968.45075279454
+      ],
+      "linear_features": [
+        "intercept",
+        "rtotal"
+      ],
+      "coefficients": [
+        2159936.0100392425,
+        71980.73309472566
+      ]
+    }
+  },
+  "milp_components": {
+    "continuous_variables": [
+      "q_i",
+      "Q",
+      "deficit_i",
+      "realized_i",
+      "R",
+      "Z",
+      "lambda_function_node"
+    ],
+    "binary_variables": "clip_low_i, clip_mid_i, clip_high_i; exactly one active regime per well",
+    "sos2_constraints": "adjacency on each lambda family; same q/R variables feed both responses",
+    "objective": "maximize FOPT",
+    "epsilon_constraint": "FWIT <= epsilon; use the candidate budgets recorded in epsilon_candidates after protocol freeze",
+    "epsilon_candidates": [
+      {
+        "target_R": 420.0,
+        "epsilon_FWIT": 1512109.412187,
+        "source": "refit-51 FWIT continuous model; candidate budget only"
+      },
+      {
+        "target_R": 480.0,
+        "epsilon_FWIT": 1728051.611471,
+        "source": "refit-51 FWIT continuous model; candidate budget only"
+      },
+      {
+        "target_R": 540.0,
+        "epsilon_FWIT": 1943993.810755,
+        "source": "refit-51 FWIT continuous model; candidate budget only"
+      },
+      {
+        "target_R": 600.0,
+        "epsilon_FWIT": 2159936.010039,
+        "source": "refit-51 FWIT continuous model; candidate budget only"
+      },
+      {
+        "target_R": 636.0,
+        "epsilon_FWIT": 2289501.32961,
+        "source": "refit-51 FWIT continuous model; candidate budget only"
+      }
+    ]
+  },
+  "error_accounting": {
+    "continuous_vs_opm": "reported by calibration/E3 metrics; E3 is not independent",
+    "pwl_representation": "PWL continuous function value minus original continuous function value",
+    "total_policy_error": "OPM policy result minus MILP-PWL predicted result; requires future OPM validation"
+  },
+  "provenance": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "source_hashes": {
+      "P2_CAMADA1_MODELOS.json": "6407cfbce1f1c6ad1ba04ea3435ecedc7fcd8c8ad9d9fe90a8b630bdadc259a9",
+      "P2_CAMADA2_MODELOS.json": "8e0492cff7bbe3fc206db241321f7704f6ce641276bd5c53e80d79f1da62df9c",
+      "P2_FWIT_CALIBRACAO39_MODELO.json": "fb062ea3e44e50ce72d26c4b68defcf04d6de1dd5b3be62cc8342b642c9874c9"
+    },
+    "reserved_sets_used": false,
+    "selection_reopened": false
+  }
+}

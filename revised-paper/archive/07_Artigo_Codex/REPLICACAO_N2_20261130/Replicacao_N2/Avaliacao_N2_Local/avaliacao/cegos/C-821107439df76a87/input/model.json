@@ -1,0 +1,39 @@
+{
+  "model": "P2 public v3 exact MILP",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q_i": "continuous, public fixed/domain bounds",
+    "d_i": "continuous, unbounded auxiliary defined by layer1 equality",
+    "c_i": "continuous clipped deficit, derived auxiliary bounds",
+    "b_i": "binary positive-deficit selector",
+    "r_i": "continuous, unbounded auxiliary defined by r_i=q_i-c_i",
+    "Q, R, Z, FOPT": "continuous, defined by public equalities",
+    "pwl_segment": "binary, exactly one segment per PWL function",
+    "pwl_fraction": "continuous in [0,1], at most active segment binary",
+    "regime_i": "binary for experimental INJECT6, INJECT7, INJECT8"
+  },
+  "public_constraints": [
+    "q_INJECT1=79.5 and all other published q domains",
+    "sum(q_i)<=636",
+    "Q=(sum(q_i)-600)/20",
+    "d_i=published layer1 expression using exact PWL own2_INJECT3 and Q2",
+    "r_i=q_i-clip(d_i,0,q_i), exactly reduced to q_i-max(0,d_i) by published valid bounds",
+    "R=sum(r_i); Z=(R-600)/20",
+    "FOPT=published layer2 expression using exact PWL Z2",
+    "FWIT=published affine layer2 expression; FWIT<=epsilon_FWIT"
+  ],
+  "experimental_constraints": [
+    "sum(q_i for INJECT6..8)<=300",
+    "sum(regime_i for INJECT6..8)<=2",
+    "regime_i=0 implies q_i<=90; regime_i=1 implies q_i>=90; equality allowed in both"
+  ],
+  "pwl_formulation": "For each adjacent pair of public nodes, one binary s_j and fraction t_j: sum(s)=1, 0<=t_j<=s_j, x=sum(x_j*s_j+delta_x_j*t_j), v=sum(v_j*s_j+delta_v_j*t_j).",
+  "clip_formulation": "L_i=min(0,deficit_lower_i)-1e-6; U_i=max(0,deficit_upper_i)+1e-6; c_i>=0; c_i>=d_i; c_i<=d_i-L_i*(1-b_i); c_i<=U_i*b_i; r_i=q_i-c_i.",
+  "bounds_role": "deficit_bounds derive valid Big-M constants only; realized_bounds are not imposed; the derived bound on c_i cannot remove any point from the public graph.",
+  "external_only": ["WBHP_limit_bar=420"],
+  "output_contract": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes when experimental_extension is present"]
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "FAIL: solve.py did not exist; subprocess returned exit status 2"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build / q bounds, requested_capacity, regime rows"
+      ],
+      "tests": [
+        "B/public_tdd.py:check / fixed, domains, capacity, cardinality, group, regimes"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Builder.pwl / exact ordered-segment interpolation",
+        "solve.py:build / deficit, clipping, realized, layer2",
+        "solve.py:evaluate / public output function"
+      ],
+      "tests": [
+        "B/public_tdd.py:check / deficit clipping and FOPT/FWIT recomputation"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main / epsilon argument, MILP optimization, JSON output"
+      ],
+      "tests": [
+        "B/public_tdd.py:__main__ / five epsilon candidates, output fields and epsilon feasibility"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md / full mathematical formulation",
+        "model.json / generated variable, row and objective coefficients"
+      ],
+      "tests": [
+        "B/public_tdd.py red/green cycle recorded here"
+      ]
+    }
+  },
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "model_counts": {
+    "variables": 147,
+    "binary_variables": 60,
+    "rows": 156
+  },
+  "solver": {
+    "library": "scipy.optimize.milp",
+    "backend": "HiGHS"
+  },
+  "cases": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "public_check": "pass",
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "R": 420.00000000008015,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "public_check": "pass",
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "R": 480.0000000000309,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "public_check": "pass",
+      "status": "optimal",
+      "solver_gap": 1.304521196184825e-16,
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999818,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "public_check": "pass",
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999326,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "public_check": "pass",
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    }
+  ]
+}

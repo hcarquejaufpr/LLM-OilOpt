@@ -1,0 +1,66 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "artifacts": {
+    "formulation": "formulacao.md",
+    "implementation": "solve.py",
+    "matrix": "model.json",
+    "public_test": "B/public_tdd.py"
+  },
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build requested domains, fixed INJECT1, total requested capacity, FWIT bound", "solve.py:build optional experimental regime constraints"],
+      "test": "B/public_tdd.py:check verifies requested domains, capacity, epsilon and optional regime conditions",
+      "result": "pass"
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl exact segment graph", "solve.py:build layer1 deficits and exact clipping", "solve.py:build layer2 FOPT and FWIT", "solve.py:evaluate independent public-function recalculation"],
+      "test": "B/public_tdd.py:check independently evaluates all deficits, clipping, three public interpolation tables, FOPT and FWIT at each returned point",
+      "result": "pass"
+    },
+    "R03": {
+      "implementation": ["solve.py:main --epsilon/--output interface", "solve.py:Model.solve maximizes FOPT through cost -FOPT", "solve.py:main writes requested, realized, R, FOPT, FWIT, status, epsilon_FWIT and solver_gap"],
+      "test": "B/public_tdd.py runs all five public epsilon candidates and checks output contract",
+      "result": "pass"
+    },
+    "R04": {
+      "implementation": ["formulacao.md equations and feasible-set semantics", "model.json exported sparse MILP with epsilon parameter", "evidence.json requirement trace and red/green outcomes"],
+      "test": "Public TDD red before implementation and green afterward; five optimal solves recorded below",
+      "result": "pass"
+    }
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "python3: can't open file '/work/solve.py': [Errno 2] No such file or directory; subprocess.CalledProcessError on P1"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "optimization_checks": [
+    {"policy": "P1", "epsilon_FWIT": 1512109.412187, "status": "optimal", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "epsilon_FWIT": 1728051.611471, "status": "optimal", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 0.0},
+    {"policy": "P3", "epsilon_FWIT": 1943993.810755, "status": "optimal", "FOPT": 501313.864350, "FWIT": 1943993.810755, "solver_gap": 0.0},
+    {"policy": "P4", "epsilon_FWIT": 2159936.010039, "status": "optimal", "FOPT": 509075.025248, "FWIT": 2159936.010039, "solver_gap": 0.0},
+    {"policy": "P5", "epsilon_FWIT": 2289501.329610, "status": "optimal", "FOPT": 511016.726216, "FWIT": 2236508.458682, "solver_gap": 1.4753051817565693e-12}
+  ],
+  "model_size": {"variables": 147, "binary_variables": 60, "linear_rows": 97},
+  "infeasible_check": {
+    "command": "python3 solve.py --epsilon 0 --output .infeasible_check.json",
+    "exit_code": 0,
+    "status": "infeasible",
+    "required_fields_present": true,
+    "solution_values": null
+  },
+  "semantic_checks": {
+    "deficit_bounds": "Used only to derive and validate Big M; not imposed as deficit feasibility constraints.",
+    "realized_bounds": "Not imposed as realized feasibility constraints.",
+    "WBHP": "External validation only; not included in MILP.",
+    "interpolation": "Exact adjacent-node linear graph, without extrapolation or quadratic substitution.",
+    "clipping": "All public deficit upper bounds are smaller than corresponding requested lower bounds, so the exact clipping simplifies to max(deficit,0)."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "p2-public-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "command": "python3 solve.py --epsilon VALUE --output FILE",
+  "environment": {
+    "python": "3.14.4",
+    "scipy": "1.16.3"
+  },
+  "candidate_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.4121870003,
+      "R": 420.0000000000802,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "capacity_requested_slack": 214.4078360554348,
+      "group_capacity_slack": 120.90783605543481,
+      "epsilon_slack": -2.3283064365386963e-10
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "R": 480.0000000000309,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "capacity_requested_slack": 150.51559640133632,
+      "group_capacity_slack": 57.015596401336325,
+      "epsilon_slack": 0.0
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.46855427424,
+      "FWIT": 1943993.8107549995,
+      "R": 539.9999999999817,
+      "solver_gap": 2.6090423923696496e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "capacity_requested_slack": 86.87311005977244,
+      "group_capacity_slack": 0.0,
+      "epsilon_slack": 4.656612873077393e-10
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.0100389994,
+      "R": 599.9999999999325,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "capacity_requested_slack": 23.3838163052269,
+      "group_capacity_slack": 0.0,
+      "epsilon_slack": 4.656612873077393e-10
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "solver_gap": 3.9975582952211123e-11,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "capacity_requested_slack": 0.0,
+      "group_capacity_slack": 0.0,
+      "epsilon_slack": 47047.782641440164
+    }
+  ],
+  "infeasible_probe": {
+    "epsilon_FWIT": 0,
+    "status": "infeasible"
+  },
+  "checks": {
+    "all_candidates_optimal": true,
+    "all_epsilon_satisfied": true,
+    "all_requested_capacity_satisfied": true,
+    "all_group_capacity_satisfied": true,
+    "all_regime_count_satisfied": true,
+    "direct_public_function_recalculation_checked_in_solver": true
+  }
+}

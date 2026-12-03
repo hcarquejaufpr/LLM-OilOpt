@@ -1,0 +1,73 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "schema": "p2-public-problem-v3-semantic-closed",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "python3: can't open file '/work/solve.py': [Errno 2] No such file or directory; CalledProcessError on first epsilon 1512109.412187"
+    },
+    "green_initial": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS"
+    },
+    "green_final": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS",
+      "coverage": "all five public epsilon candidates; checks domains, capacity, realized clipping, PWL values, FOPT, FWIT, output fields"
+    }
+  },
+  "other_checks": [
+    {
+      "command": "python3 -m py_compile solve.py && python3 -m json.tool model.json >/dev/null",
+      "result": "pass"
+    },
+    {
+      "description": "In-memory experimental_extension with wells INJECT2, INJECT4, INJECT5, threshold 60, max_high_regimes 2, group_capacity 180, epsilon 2159936.010039; validated with B.public_tdd.check",
+      "result": "EXPERIMENTAL_EXTENSION_PASS",
+      "regimes": {"INJECT2": 0, "INJECT4": 0, "INJECT5": 0},
+      "solver_gap": 0.0
+    }
+  ],
+  "public_epsilon_results": [
+    {"policy": "P1", "epsilon_FWIT": 1512109.412187, "FOPT": 478838.3535362523, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "epsilon_FWIT": 1728051.611471, "FOPT": 491681.5387646236, "FWIT": 1728051.6114709997, "solver_gap": 0.0},
+    {"policy": "P3", "epsilon_FWIT": 1943993.810755, "FOPT": 501313.8643501338, "FWIT": 1943993.8107549995, "solver_gap": 6.37759839534305e-16},
+    {"policy": "P4", "epsilon_FWIT": 2159936.010039, "FOPT": 509075.0252478588, "FWIT": 2159936.0100390003, "solver_gap": 0.0},
+    {"policy": "P5", "epsilon_FWIT": 2289501.32961, "FOPT": 511016.7262163001, "FWIT": 2236508.4586840067, "solver_gap": 4.1536426904077246e-11}
+  ],
+  "requirements": {
+    "R01": {
+      "description": "public domains and feasible-set constraints",
+      "implementation": ["solve.py:build_and_solve q variable bounds and requested capacity row", "solve.py:build_and_solve FWIT row", "solve.py:build_and_solve conditional experimental rows"],
+      "formulation": "formulacao.md sections Domínio e funções and Extensão experimental condicional",
+      "tests": ["B/public_tdd.py:check fixed/domains/capacity/FWIT", "in-memory experimental extension check"]
+    },
+    "R02": {
+      "description": "public functions exactly, including linear interpolation and clipping",
+      "implementation": ["solve.py:MILP.pwl adjacent-node graph", "solve.py:build_and_solve deficit equations and clipping Big-M", "solve.py:build_and_solve FOPT/FWIT calculation"],
+      "formulation": "formulacao.md sections Grafo exato de cada interpolação and Clipping exato",
+      "tests": ["B/public_tdd.py:check independent interpolation, realized and layer2 evaluations"]
+    },
+    "R03": {
+      "description": "parameterized maximizing MILP and output contract",
+      "implementation": ["solve.py:main CLI --epsilon/--output", "solve.py:MILP.solve maximize scaled FOPT", "solve.py:build_and_solve output fields"],
+      "formulation": "formulacao.md section Implementação e solução",
+      "tests": ["B/public_tdd.py five candidate subprocess executions", "public_epsilon_results solver gaps"]
+    },
+    "R04": {
+      "description": "document mathematical formulation and trace requirements to code and tests",
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "tests": ["red/green TDD observations recorded here", "JSON syntax validation"]
+    }
+  },
+  "semantics_audit": {
+    "deficit_bounds": "only valid Big-M constants and proof of redundant upper clipping branch; no standalone deficit bound rows",
+    "realized_bounds": "unused as constraints",
+    "WBHP": "unused as constraint",
+    "pwl": "all three published node/value tables used directly; no quadratic substitution",
+    "experimental_extension": "not present in supplied public JSON, so base runs have no regimes field"
+  }
+}

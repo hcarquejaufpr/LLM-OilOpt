@@ -1,0 +1,137 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "inputs": {
+    "public_problem": "shared/problema_p2_public.json",
+    "sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "public_test": "B/public_tdd.py"
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "failed because solve.py did not exist",
+      "observed_error": "can't open file .../work/solve.py: [Errno 2] No such file or directory"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "stderr": ""
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:construct q domains and capacity",
+        "solve.py:construct experimental regimes and group capacity",
+        "solve.py:construct FWIT epsilon row"
+      ],
+      "tests": [
+        "B/public_tdd.py:check domains, requested capacity, regime cardinality/threshold/group, FWIT bound"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:MILP.pwl adjacent-node interpolation",
+        "solve.py:construct layer1 deficit equalities and exact clipping",
+        "solve.py:construct R, Z, FOPT, FWIT equalities"
+      ],
+      "tests": [
+        "B/public_tdd.py:check independent public interpolation, clipping, FOPT, FWIT and R evaluation"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main --epsilon/--output interface",
+        "solve.py:MILP.solve maximize FOPT with relative gap target 1e-9",
+        "solve.py:main JSON output including regimes"
+      ],
+      "tests": [
+        "B/public_tdd.py:five epsilon candidates and output field checks"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md mathematical equations and semantics",
+        "model.json machine-readable model description",
+        "evidence.json TDD record and requirement trace"
+      ],
+      "tests": [
+        "public input SHA-256 and instantiated MILP size recorded here"
+      ]
+    }
+  },
+  "model_size": {
+    "variables": 172,
+    "binary_variables": 66,
+    "linear_rows": 133
+  },
+  "policy_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.0100390003,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9619746651,
+      "FWIT": 2242453.54696496,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    }
+  ],
+  "interpretation": "solver_gap concerns the formulated MILP only; no physical validation was run"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "complementary-mathematical-audit-v1",
+  "frozen_at": "2026-11-29T13:25:17.283626-03:00",
+  "validation_all_pass": true,
+  "validated_fixtures": 16,
+  "experimental_candidates_evaluated_before_freeze": 0,
+  "global_PASS_allowed": false,
+  "principal_promotion_automatic": false,
+  "code_and_protocol": {
+    "extract.py": "c3ef42e2d68a2cb2bbc7bca1e6989b528b2894495d045129fb55c5b05e719472",
+    "evaluate.py": "7f0fa4307b8c5242c931fc1b297856f1233d7a3ea06f68035e48f23a8aaf0330",
+    "validate.py": "3a5363c922dc88086f7205d744d71c1108867ab52c38a8416c858402affc2f8b",
+    "test_isolation.py": "0baaf17293c92d930ae458d9169e6ca29cf5cf8e3a6c40337a88547647a178ae",
+    "CRITERIOS_CONGELADOS.md": "0b39df23b6803b1e21b6b2aa6511d0388a67c3290f6046d2deef5ff8c8c4eabb",
+    "VALIDATION.json": "8ba55746b10ba7a3bdbeea6f3eba97e56a3ff5d6c2773df6cf5b919131c3a27a",
+    "ISOLATION_VALIDATION.json": "96fa21d6ea9d31f891ce1a4e5247b154b2fd680aa39d0bb6c9a62d759e0f9b37",
+    "../../P2_V3_20261023/evaluator_private/RESOLVER_REFERENCIA_V3.py": "fdbcfe8c1c25eef1da73fef306448cf98a5f4d0cdcc2e41564fe044035f33593",
+    "../../P2_V3_20261023/shared/problema_p2_public.json": "2cae56516db45e8e17778371d69b1ff41e63ec9b23cd46ba1133157a51fa72e6",
+    "../N1/shared/problema_p2_public.json": "1027c732290fabfab0dfe9fe2586ebf93b55d0a378aecd15e2e5b1d1c12e5e22",
+    "../N2/shared/problema_p2_public.json": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b"
+  },
+  "budgets": {
+    "milp_default_seconds": 0.5,
+    "objective_difference_seconds": 1.0,
+    "actual_objective_optimization_seconds": 5.0,
+    "capture_seconds": 45,
+    "unique_captures_per_supported_case": 5,
+    "probe_cap": 38,
+    "threads": 1,
+    "recommended_parallel_cases": 2
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43"
+  },
+  "limitations": [
+    "First captured SciPy call and affine-local mapping are not independently verified by this extractor",
+    "FAIL diagnostics require mapping/finality/public recomputation and principal tolerances before M1 promotion",
+    "P5 graph coverage plus five FWIT budgets is not global equivalence for arbitrary epsilon-dependent programs",
+    "No witness/timeouts are INSUFFICIENT, never PASS",
+    "Capacity may be implicitly enforced by PWL support; absent syntax alone is not an error",
+    "Positive scaling and auxiliary hypograph objectives are admitted; objective FAIL needs a proven optimization counterexample"
+  ]
+}

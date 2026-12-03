@@ -1,0 +1,332 @@
+{
+  "scope": "Post-hoc complementary historical evaluator; original and strict protocols preserved",
+  "summary": [
+    {
+      "level": "N0",
+      "pairs": 8,
+      "A_PASS": 7,
+      "A_n": 8,
+      "A_rate": 0.875,
+      "B_PASS": 8,
+      "B_n": 8,
+      "B_rate": 1.0,
+      "B_minus_A_percentage_points": 12.5,
+      "both_PASS": 7,
+      "A_only_PASS": 0,
+      "B_only_PASS": 1,
+      "both_FAIL": 0,
+      "discordant_pairs": 1,
+      "McNemar_exact_two_sided": 1.0,
+      "public_interface_indicator": {
+        "A_PASS": 7,
+        "B_PASS": 8,
+        "A_only": 0,
+        "B_only": 1,
+        "p_exploratory": 1.0,
+        "not_formal_M2": true
+      }
+    },
+    {
+      "level": "N1",
+      "pairs": 16,
+      "A_PASS": 12,
+      "A_n": 16,
+      "A_rate": 0.75,
+      "B_PASS": 10,
+      "B_n": 16,
+      "B_rate": 0.625,
+      "B_minus_A_percentage_points": -12.5,
+      "both_PASS": 6,
+      "A_only_PASS": 6,
+      "B_only_PASS": 4,
+      "both_FAIL": 0,
+      "discordant_pairs": 10,
+      "McNemar_exact_two_sided": 0.75390625,
+      "public_interface_indicator": {
+        "A_PASS": 16,
+        "B_PASS": 16,
+        "A_only": 0,
+        "B_only": 0,
+        "p_exploratory": 1.0,
+        "not_formal_M2": true
+      }
+    },
+    {
+      "level": "N2",
+      "pairs": 16,
+      "A_PASS": 8,
+      "A_n": 16,
+      "A_rate": 0.5,
+      "B_PASS": 12,
+      "B_n": 16,
+      "B_rate": 0.75,
+      "B_minus_A_percentage_points": 25.0,
+      "both_PASS": 6,
+      "A_only_PASS": 2,
+      "B_only_PASS": 6,
+      "both_FAIL": 2,
+      "discordant_pairs": 8,
+      "McNemar_exact_two_sided": 0.2890625,
+      "public_interface_indicator": {
+        "A_PASS": 15,
+        "B_PASS": 16,
+        "A_only": 0,
+        "B_only": 1,
+        "p_exploratory": 1.0,
+        "not_formal_M2": true
+      }
+    }
+  ],
+  "discordant_pairs": [
+    {
+      "level": "N0",
+      "pair": 2,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N1",
+      "pair": 1,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N1",
+      "pair": 3,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N1",
+      "pair": 4,
+      "A": "PASS",
+      "B": "FAIL"
+    },
+    {
+      "level": "N1",
+      "pair": 5,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N1",
+      "pair": 7,
+      "A": "PASS",
+      "B": "FAIL"
+    },
+    {
+      "level": "N1",
+      "pair": 8,
+      "A": "PASS",
+      "B": "FAIL"
+    },
+    {
+      "level": "N1",
+      "pair": 9,
+      "A": "PASS",
+      "B": "FAIL"
+    },
+    {
+      "level": "N1",
+      "pair": 11,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N1",
+      "pair": 15,
+      "A": "PASS",
+      "B": "FAIL"
+    },
+    {
+      "level": "N1",
+      "pair": 16,
+      "A": "PASS",
+      "B": "FAIL"
+    },
+    {
+      "level": "N2",
+      "pair": 2,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N2",
+      "pair": 3,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N2",
+      "pair": 5,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N2",
+      "pair": 7,
+      "A": "PASS",
+      "B": "FAIL"
+    },
+    {
+      "level": "N2",
+      "pair": 12,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N2",
+      "pair": 13,
+      "A": "FAIL",
+      "B": "PASS"
+    },
+    {
+      "level": "N2",
+      "pair": 14,
+      "A": "PASS",
+      "B": "FAIL"
+    },
+    {
+      "level": "N2",
+      "pair": 16,
+      "A": "FAIL",
+      "B": "PASS"
+    }
+  ],
+  "interaction": {
+    "statistic_B_minus_A_N2_minus_N1": 0.375,
+    "percentage_points": 37.5,
+    "permutation_p_two_sided": 0.238,
+    "n_resamples": 99999,
+    "seed": 20261128,
+    "assumption": "Exchangeability of paired B-A differences across levels; exploratory, not guaranteed causal randomization test",
+    "scipy": "1.16.3",
+    "N1_A_to_N2_A_percentage_points": -25.0,
+    "N1_B_to_N2_B_percentage_points": 12.5
+  },
+  "criterion_failures_overlapping_not_causal": {
+    "N0_A": {
+      "C20": 1
+    },
+    "N0_B": {},
+    "N1_A": {
+      "C22": 3,
+      "C21": 1
+    },
+    "N1_B": {
+      "C21": 3,
+      "C22": 1,
+      "C02": 3
+    },
+    "N2_A": {
+      "C21": 1,
+      "C20": 1,
+      "C22": 3,
+      "C26": 4,
+      "C27": 4,
+      "C28": 4,
+      "C29": 4
+    },
+    "N2_B": {
+      "C02": 1,
+      "C22": 2,
+      "C21": 1
+    }
+  },
+  "operational_incident": {
+    "level": "N2",
+    "condition": "A",
+    "pair": 9,
+    "type": "usage_limit_operational_collection_incident",
+    "historical_label_preserved": "PASS",
+    "quota_is_not_automatic_mathematical_failure": true,
+    "no_session_repeated": true,
+    "included_in_planned_denominator": true
+  },
+  "N0_frozen_M1_M4": {
+    "conditions": {
+      "A": {
+        "n": 8,
+        "M1_semantic_pass": 7,
+        "M2_all_execution_pass": 7,
+        "M2_mean_policies_execution_pass": 4.375,
+        "M2_all_numeric_reference_pass": 7,
+        "M3_n": 7,
+        "M3_median_FOPT_MAE": 6.111804395914078e-09,
+        "M3_median_FOPT_RMSE": 1.3432910702465221e-08,
+        "M3_median_FWIT_MAE": 4.1727907955646516e-07,
+        "M3_median_q_max_abs_error": 8.161165965248074e-09,
+        "M3_median_r_max_abs_error": 7.738421459180245e-09,
+        "M4_ranking_pass": 7,
+        "M4_tradeoff_pass": 7
+      },
+      "B": {
+        "n": 8,
+        "M1_semantic_pass": 8,
+        "M2_all_execution_pass": 8,
+        "M2_mean_policies_execution_pass": 5.0,
+        "M2_all_numeric_reference_pass": 8,
+        "M3_n": 8,
+        "M3_median_FOPT_MAE": 6.1583705246448515e-09,
+        "M3_median_FOPT_RMSE": 1.3412552717506338e-08,
+        "M3_median_FWIT_MAE": 4.1727907955646516e-07,
+        "M3_median_q_max_abs_error": 8.161165965248074e-09,
+        "M3_median_r_max_abs_error": 7.738421459180245e-09,
+        "M4_ranking_pass": 8,
+        "M4_tradeoff_pass": 8
+      }
+    },
+    "paired_inference": {
+      "M1_exact_mcnemar": {
+        "discordant_pairs": 1,
+        "two_sided_p": 1.0
+      },
+      "M2_exact_mcnemar": {
+        "discordant_pairs": 1,
+        "two_sided_p": 1.0
+      },
+      "M3_FOPT_MAE_sign_test": {
+        "n_nonzero": 7,
+        "positive": 3,
+        "negative": 4,
+        "two_sided_p": 1.0,
+        "median_delta": -6.984919309616105e-11
+      },
+      "M3_FWIT_MAE_sign_test": {
+        "n_nonzero": 6,
+        "positive": 5,
+        "negative": 1,
+        "two_sided_p": 0.21875,
+        "median_delta": 2.9802322387695312e-08
+      },
+      "M3_q_max_sign_test": {
+        "n_nonzero": 4,
+        "positive": 3,
+        "negative": 1,
+        "two_sided_p": 0.625,
+        "median_delta": 1.9895196601282805e-13
+      },
+      "M3_r_max_sign_test": {
+        "n_nonzero": 6,
+        "positive": 4,
+        "negative": 2,
+        "two_sided_p": 0.6875,
+        "median_delta": 8.526512829121202e-14
+      },
+      "interpretation_guardrail": "n=8 pairs; inferential results are exploratory. Report effect sizes and paired discordances, not superiority claims."
+    }
+  },
+  "N1_N2_formal_M2_M3_M4": "NOT_AVAILABLE",
+  "strict_primary": {
+    "FAIL": 5,
+    "PENDING": 59,
+    "unchanged": true
+  },
+  "map_integrity": {
+    "N1_N2_commitment_verified": true,
+    "N0_original_private_hash_verified": true
+  },
+  "source_checks_count": 497,
+  "all_source_checks_match": true,
+  "no_candidate_evaluations_performed": true
+}

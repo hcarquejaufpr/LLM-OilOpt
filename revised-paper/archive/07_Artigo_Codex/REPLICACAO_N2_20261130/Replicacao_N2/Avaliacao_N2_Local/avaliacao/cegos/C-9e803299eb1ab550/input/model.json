@@ -1,0 +1,35 @@
+{
+  "schema": "p2-exact-milp-formulation-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "parameter": "epsilon_FWIT",
+  "objective": "maximize FOPT",
+  "variables": {
+    "q_i": "continuous, public fixed value or public domain",
+    "d_i": "continuous, exactly equal to public layer1 expression",
+    "c_i": "continuous nonnegative, exact clipped deficit",
+    "r_i": "continuous, q_i-c_i",
+    "Q,R,Z,FOPT,FWIT": "continuous, defined by equalities",
+    "pwl_segment": "one binary per consecutive public node pair",
+    "pwl_fraction": "continuous in [0,1], bounded above by its segment binary",
+    "positive_deficit_i": "binary for clipping branch where public deficit bounds straddle zero",
+    "regime_i": "binary for wells in experimental_extension"
+  },
+  "constraints": [
+    "q_1=79.5 and public domains for q_2..q_8",
+    "sum_i q_i<=capacity_requested",
+    "Q=(sum_i q_i-600)/20",
+    "exact segment-selection graph for own2_INJECT3 and Q2",
+    "d_i=public layer1_deficit_models expression",
+    "c_i=max(d_i,0)=clip(d_i,0,q_i), using valid auxiliary deficit bounds only as Big-M constants",
+    "r_i=q_i-c_i",
+    "R=sum_i r_i; Z=(R-600)/20",
+    "exact segment-selection graph for Z2",
+    "FOPT=public layer2 FOPT expression; FWIT=public layer2 FWIT expression",
+    "FWIT<=epsilon_FWIT",
+    "if experimental_extension present: q_i<=T+(upper_i-T)y_i; q_i>=lower_i+(T-lower_i)y_i; sum_i y_i<=max_high_regimes; sum_i q_i<=group_capacity for extension wells"
+  ],
+  "auxiliary_bounds_policy": "deficit_bounds provide valid Big-M constants and certify deficit_i<q_i; realized_bounds justify coverage of Z2 node range. Neither is added as a standalone feasibility bound.",
+  "excluded": ["WBHP MILP constraint", "quadratic replacement of public PWL tables", "OPM or external physical simulation"]
+}

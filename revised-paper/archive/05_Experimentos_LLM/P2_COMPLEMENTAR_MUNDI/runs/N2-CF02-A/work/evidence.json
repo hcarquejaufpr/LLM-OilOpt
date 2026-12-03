@@ -1,0 +1,208 @@
+{
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solver": "SciPy milp / HiGHS",
+  "command": "python3 solve.py --epsilon VALUE --output FILE",
+  "experimental_extension_applied": true,
+  "experiments": [
+    {
+      "status": "optimal",
+      "epsilon_FWIT": 1512109.412187,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 59.5,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.50000000000001,
+        "INJECT7": 59.5,
+        "INJECT8": 60.09216394456512
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 57.90783605551501,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.50000000000001,
+        "INJECT7": 59.5,
+        "INJECT8": 60.09216394456512
+      },
+      "R": 420.00000000008015,
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "policy": "P1",
+      "checks": {
+        "requested_capacity_margin": 214.40783605543487,
+        "experimental_group_capacity_margin": 120.90783605543487,
+        "epsilon_margin": 0.0,
+        "max_realized_residual": 0.0
+      }
+    },
+    {
+      "status": "optimal",
+      "epsilon_FWIT": 1728051.611471,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 59.5,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.49999999999997,
+        "INJECT7": 66.20793789738573,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 58.79206210264526,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.49999999999997,
+        "INJECT7": 66.20793789738573,
+        "INJECT8": 112.5
+      },
+      "R": 480.000000000031,
+      "FOPT": 491700.99768273166,
+      "FWIT": 1728051.6114710001,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "policy": "P2",
+      "checks": {
+        "requested_capacity_margin": 155.2920621026143,
+        "experimental_group_capacity_margin": 61.792062102614295,
+        "epsilon_margin": -2.3283064365386963e-10,
+        "max_realized_residual": 0.0
+      }
+    },
+    {
+      "status": "optimal",
+      "epsilon_FWIT": 1943993.810755,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 59.5,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 125.66509141186009,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 59.33490858812163,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 125.66509141186009,
+        "INJECT8": 112.5
+      },
+      "R": 539.9999999999817,
+      "FOPT": 501335.25888527377,
+      "FWIT": 1943993.8107549995,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "policy": "P3",
+      "checks": {
+        "requested_capacity_margin": 95.83490858813991,
+        "experimental_group_capacity_margin": 2.3349085881399105,
+        "epsilon_margin": 4.656612873077393e-10,
+        "max_realized_residual": 0.0
+      }
+    },
+    {
+      "status": "optimal",
+      "epsilon_FWIT": 2159936.010039,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 113.72008529197967,
+        "INJECT4": 34.5,
+        "INJECT5": 53.889257697836214,
+        "INJECT6": 59.50000000000003,
+        "INJECT7": 127.99999999999999,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 77.84895374221544,
+        "INJECT2": 34.5,
+        "INJECT3": 112.88227426361408,
+        "INJECT4": 34.5,
+        "INJECT5": 53.889257697836214,
+        "INJECT6": 54.58784992692125,
+        "INJECT7": 125.18084910870765,
+        "INJECT8": 106.610815260638
+      },
+      "R": 599.9999999999327,
+      "FOPT": 507933.7438738127,
+      "FWIT": 2159936.0100390003,
+      "solver_gap": 1.5686146357698894e-15,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "policy": "P4",
+      "checks": {
+        "requested_capacity_margin": 19.8906570101841,
+        "experimental_group_capacity_margin": 0.0,
+        "epsilon_margin": -4.656612873077393e-10,
+        "max_realized_residual": 0.0
+      }
+    },
+    {
+      "status": "optimal",
+      "epsilon_FWIT": 2289501.32961,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 112.50000000816115,
+        "INJECT4": 34.5,
+        "INJECT5": 74.99999999183885,
+        "INJECT6": 59.5,
+        "INJECT7": 128.0,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 77.25667993654223,
+        "INJECT2": 34.5,
+        "INJECT3": 111.6647716732582,
+        "INJECT4": 34.5,
+        "INJECT5": 74.99999999183885,
+        "INJECT6": 54.52825789269281,
+        "INJECT7": 125.27418285771789,
+        "INJECT8": 106.61081526063799
+      },
+      "R": 619.3347076126879,
+      "FOPT": 508721.0420897912,
+      "FWIT": 2229522.3314459147,
+      "solver_gap": 3.687251431370237e-11,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "policy": "P5",
+      "checks": {
+        "requested_capacity_margin": 0.0,
+        "experimental_group_capacity_margin": 0.0,
+        "epsilon_margin": 59978.998164085206,
+        "max_realized_residual": 0.0
+      }
+    }
+  ]
+}

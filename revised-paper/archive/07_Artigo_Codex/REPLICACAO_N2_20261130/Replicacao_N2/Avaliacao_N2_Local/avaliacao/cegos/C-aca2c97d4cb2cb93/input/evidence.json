@@ -1,0 +1,56 @@
+{
+  "schema": "p2-public-implementation-evidence-v1",
+  "scope": "Only shared/problema_p2_public.json, B/public_tdd.py, and local implementation artifacts were used; no network, private reference, or OPM was used.",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "Failed before implementation because solve.py did not exist (Python subprocess exit code 2)."
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "policies_checked": ["P1", "P2", "P3", "P4", "P5"]
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": ["solve.py:construct requested variable bounds and capacity row", "solve.py:construct experimental regime disjunction, cardinality, and group capacity"],
+      "documentation": "formulacao.md: Variáveis e conjunto viável",
+      "test": "B/public_tdd.py checks fixed rate, domains, capacity, regime bits, cardinality, group capacity, and threshold implications for all five public policies."
+    },
+    "R02": {
+      "implementation": ["solve.py:pwl exact segment-binary graph for own2_INJECT3, Q2, and Z2", "solve.py:construct public deficit equations and exact clipping disjunction", "solve.py:construct R, FOPT, and FWIT equations"],
+      "documentation": "formulacao.md: Funções públicas",
+      "test": "B/public_tdd.py independently evaluates the public interpolants, deficit clipping, FOPT, and FWIT at each solution."
+    },
+    "R03": {
+      "implementation": ["solve.py:main --epsilon and --output interface", "solve.py:construct FWIT <= epsilon and maximize FOPT", "solve.py:main JSON result and regime mapping"],
+      "documentation": "formulacao.md: Execução",
+      "test": "B/public_tdd.py calls all five public epsilon candidates and checks required output fields. Four additional intermediate epsilon values passed the same independent checker."
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "test": "This requirement trace and recorded red/green outcomes."
+    }
+  },
+  "solver_observations": [
+    {"policy":"P1","FOPT":478838.353536,"FWIT":1512109.412187,"solver_gap":0.0},
+    {"policy":"P2","FOPT":491681.538765,"FWIT":1728051.611471,"solver_gap":1.1838488192930183e-16},
+    {"policy":"P3","FOPT":501279.468554,"FWIT":1943993.810755,"solver_gap":0.0},
+    {"policy":"P4","FOPT":508845.380613,"FWIT":2159936.010039,"solver_gap":0.0},
+    {"policy":"P5","FOPT":510307.961974,"FWIT":2242453.546969,"solver_gap":1.1406379137867182e-16}
+  ],
+  "additional_checks": {
+    "intermediate_epsilon_values": [1600000.0,1800000.0,2000000.0,2200000.0],
+    "intermediate_result": "All passed B.public_tdd.check; solver status optimal and gap <= 1.868e-11.",
+    "infeasible_epsilon_zero": "Solver wrote status=infeasible and returned exit code 2."
+  },
+  "semantic_guards": [
+    "PWL functions use exactly the public nodes and values and linear interpolation, with no quadratic replacement.",
+    "deficit_bounds are used only in clipping disjunction constants, not as separate deficit constraints.",
+    "realized_bounds and WBHP are not imposed as model constraints.",
+    "The reported solver_gap certifies the formulated MILP only."
+  ]
+}

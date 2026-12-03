@@ -1,0 +1,114 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "failure: /work/solve.py did not exist; CalledProcessError on first candidate"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS"
+    },
+    "test_file": "B/public_tdd.py"
+  },
+  "candidate_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.4121869998,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.6114709994,
+      "solver_gap": 2.166682453790186e-08
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501313.8643501338,
+      "FWIT": 1943993.8107549995,
+      "solver_gap": 4.44778521817034e-11
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 509075.0252478579,
+      "FWIT": 2159936.0100390003,
+      "solver_gap": 1.7446906166093882e-16
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 511016.7262163001,
+      "FWIT": 2236508.4586840067,
+      "solver_gap": 0.0
+    }
+  ],
+  "infeasible_probe": {
+    "epsilon_FWIT": 0,
+    "status": "infeasible",
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:optimize, q variables and capacity row",
+        "solve.py:optimize, epsilon row"
+      ],
+      "verification": [
+        "B/public_tdd.py:check fixed values, domains, capacity, epsilon",
+        "candidate_runs: all five optimal"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:pwl, exact disjunctive segment graph",
+        "solve.py:optimize, deficits, clipping, realized flow, layer2",
+        "solve.py:evaluate, public function recomputation"
+      ],
+      "verification": [
+        "B/public_tdd.py:check public interpolation, clipping, FOPT, FWIT",
+        "model.json: excluded auxiliary constraints and quadratic substitution"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main, --epsilon and --output",
+        "solve.py:optimize, maximize FOPT and output fields"
+      ],
+      "verification": [
+        "B/public_tdd.py:five epsilon candidates and output contract",
+        "infeasible_probe: structured status"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md: full mathematical formulation",
+        "model.json: machine-readable formulation map",
+        "evidence.json: this trace"
+      ],
+      "verification": [
+        "tdd red and green outcomes retained"
+      ]
+    }
+  },
+  "semantic_checks": {
+    "deficit_bounds": "Big-M derivation only, no explicit deficit feasibility rows",
+    "realized_bounds": "not imposed",
+    "WBHP_limit_bar": "not imposed",
+    "PWL": "one binary segment and bounded local fraction per segment; no extrapolation or quadratic replacement",
+    "upper_clip": "unreachable since each public deficit upper bound is below corresponding minimum q"
+  }
+}

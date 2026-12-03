@@ -1,0 +1,42 @@
+{
+  "PASS": true,
+  "tests": [
+    {
+      "fixture": "valid",
+      "checks": {
+        "C26": true,
+        "C27": true,
+        "C28": true,
+        "C29": true
+      }
+    },
+    {
+      "fixture": "cardinality",
+      "checks": {
+        "C26": true,
+        "C27": true,
+        "C28": false,
+        "C29": true
+      }
+    },
+    {
+      "fixture": "group",
+      "checks": {
+        "C26": true,
+        "C27": true,
+        "C28": true,
+        "C29": false
+      }
+    },
+    {
+      "fixture": "implication",
+      "checks": {
+        "C26": true,
+        "C27": false,
+        "C28": true,
+        "C29": true
+      }
+    }
+  ],
+  "LLM_sessions": 0
+}

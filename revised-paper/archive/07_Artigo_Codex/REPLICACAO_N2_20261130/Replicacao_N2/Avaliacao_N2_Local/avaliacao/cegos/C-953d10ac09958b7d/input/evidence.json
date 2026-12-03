@@ -1,0 +1,123 @@
+{
+  "schema": "p2-public-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "validation": "Independent direct evaluation of the public PWL functions, deficits, clipping, FOPT and FWIT; domain and experimental constraints checked on each solution.",
+  "policies": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "R": 420.0000000000801,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "direct_evaluation_errors": {
+        "realized_max_abs": 1.0658141036401503e-13,
+        "R_abs": 5.684341886080802e-14,
+        "FOPT_abs": 0.0,
+        "FWIT_abs": 4.656612873077393e-10
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "R": 480.00000000003087,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "direct_evaluation_errors": {
+        "realized_max_abs": 2.1316282072803006e-14,
+        "R_abs": 5.684341886080802e-14,
+        "FOPT_abs": 5.820766091346741e-11,
+        "FWIT_abs": 0.0
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999817,
+      "solver_gap": 2.6090423923696496e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "direct_evaluation_errors": {
+        "realized_max_abs": 5.684341886080802e-14,
+        "R_abs": 0.0,
+        "FOPT_abs": 5.820766091346741e-11,
+        "FWIT_abs": 4.656612873077393e-10
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999326,
+      "solver_gap": 3.580414319746667e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "direct_evaluation_errors": {
+        "realized_max_abs": 5.684341886080802e-14,
+        "R_abs": 1.1368683772161603e-13,
+        "FOPT_abs": 0.0,
+        "FWIT_abs": 4.656612873077393e-10
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.96197391127,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "direct_evaluation_errors": {
+        "realized_max_abs": 0.0,
+        "R_abs": 0.0,
+        "FOPT_abs": 5.820766091346741e-11,
+        "FWIT_abs": 0.0
+      }
+    }
+  ],
+  "infeasible_probe": {
+    "epsilon_FWIT": 0,
+    "status": "infeasible"
+  },
+  "cli_probe": {
+    "policy": "P3",
+    "returncode": 0,
+    "status": "optimal",
+    "direct_evaluation_errors": {
+      "realized_max_abs": 5.684341886080802e-14,
+      "R_abs": 0.0,
+      "FOPT_abs": 5.820766091346741e-11,
+      "FWIT_abs": 4.656612873077393e-10
+    }
+  },
+  "max_direct_evaluation_error": 4.656612873077393e-10
+}

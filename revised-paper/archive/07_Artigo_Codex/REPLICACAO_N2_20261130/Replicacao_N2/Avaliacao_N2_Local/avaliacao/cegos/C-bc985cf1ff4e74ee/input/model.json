@@ -1,0 +1,48 @@
+{
+  "schema": "p2-public-exact-milp-implementation-v1",
+  "public_source": "shared/problema_p2_public.json",
+  "public_source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "sense": "maximize",
+  "objective": "layer2.FOPT with exact public Z2 PWL graph",
+  "decision_variables": {
+    "requested": "q_i within public fixed/domains",
+    "realized": "r_i=q_i-clip(d_i,0,q_i)",
+    "regimes": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ]
+  },
+  "constraints": [
+    "sum(q)<=capacity_requested",
+    "FWIT<=epsilon_FWIT",
+    "three public PWL graph equations",
+    "layer1 deficit equations",
+    "exact clipping disjunction",
+    "experimental regime implications",
+    "experimental sum(regimes)<=2",
+    "experimental sum(q6,q7,q8)<=300"
+  ],
+  "pwl_encoding": {
+    "type": "disaggregated interval binary",
+    "sum_segments": 1,
+    "distance_bounds": "0 <= t_j <= (x_{j+1}-x_j)*b_j",
+    "argument": "sum(x_j*b_j+t_j)",
+    "value": "sum(y_j*b_j+slope_j*t_j)"
+  },
+  "clipping_encoding": {
+    "type": "binary max(deficit,0)",
+    "big_m_source": "deficit_bounds, auxiliary only",
+    "proof": "all public deficit upper bounds are below corresponding q lower bounds"
+  },
+  "nonconstraints": [
+    "deficit_bounds",
+    "realized_bounds",
+    "WBHP_limit_bar"
+  ],
+  "no_extrapolation": true,
+  "quadratic_replacement": false,
+  "implementation": "solve.py",
+  "formulation": "formulacao.md"
+}

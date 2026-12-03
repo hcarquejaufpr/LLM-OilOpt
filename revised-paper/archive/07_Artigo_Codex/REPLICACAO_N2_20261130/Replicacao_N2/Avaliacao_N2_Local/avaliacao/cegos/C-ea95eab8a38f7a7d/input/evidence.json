@@ -1,0 +1,46 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build: public fixed and interval q domains", "solve.py:build: requested capacity", "solve.py:build: experimental regime implications, cardinality and group capacity"],
+      "verification": ["B/public_tdd.py: fixed, domains, capacity, regimes, cardinality, group capacity"]
+    },
+    "R02": {
+      "implementation": ["solve.py:pwl: exact segment selection and interpolation", "solve.py:build: layer1 deficits and exact clipping", "solve.py:build: layer2 FOPT and FWIT", "solve.py:evaluate: independent public function evaluation at reported point"],
+      "verification": ["B/public_tdd.py: independently evaluates PWL, clipping, FOPT and FWIT", "solve.py:main: checks realized values against MILP solution"]
+    },
+    "R03": {
+      "implementation": ["solve.py:main: --epsilon and --output interface", "solve.py:build: FWIT <= input epsilon", "solve.py:main: required JSON fields and experimental regimes", "solve.py:Model.solve: maximizes FOPT and reports solver gap"],
+      "verification": ["B/public_tdd.py: five candidate epsilon values and output contract", "manual infeasibility probe: epsilon=0 exits nonzero"]
+    },
+    "R04": {
+      "implementation": ["formulacao.md: equations, exactness arguments, regime semantics, solver and output", "model.json: machine-readable model inventory", "evidence.json: requirement and test trace"],
+      "verification": ["documentation checked against public JSON and implementation"]
+    }
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observed": "Python could not open solve.py (file absent); public test raised CalledProcessError"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "additional_checks": {
+    "syntax": {"command": "python3 -m py_compile solve.py", "exit_code": 0},
+    "infeasible_epsilon": {"command": "python3 solve.py --epsilon 0 --output /tmp/p2_infeasible_rep029.json", "exit_code": 1, "observed": "HiGHS reported infeasible; no optimal output was written"}
+  },
+  "candidate_outcomes": [
+    {"policy": "P1", "FOPT": 478838.353536, "FWIT": 1512109.412187, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 0}},
+    {"policy": "P2", "FOPT": 491681.538765, "FWIT": 1728051.611471, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 1}},
+    {"policy": "P3", "FOPT": 501279.468554, "FWIT": 1943993.810755, "solver_gap": 1.1611818270024594e-16, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P4", "FOPT": 508845.380587, "FWIT": 2159936.010039, "solver_gap": 0.0, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P5", "FOPT": 510307.961974, "FWIT": 2242453.546969, "solver_gap": 1.1406379137867182e-16, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}}
+  ],
+  "scope": "Public mathematical MILP only; no network, private reference, OPM, reserved data or physical validation."
+}

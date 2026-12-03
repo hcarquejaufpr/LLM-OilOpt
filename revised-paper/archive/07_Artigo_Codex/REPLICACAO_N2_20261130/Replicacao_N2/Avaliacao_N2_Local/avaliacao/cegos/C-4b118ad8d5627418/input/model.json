@@ -1,0 +1,34 @@
+{
+  "schema": "p2-public-milp-formulation-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": {"sense": "maximize", "expression": "layer2.FOPT", "implementation": "negative linear cost; intercept restored in output"},
+  "variables": {
+    "requested": "q_i continuous, public fixed value/domains",
+    "normalized": "Q, own_INJECT3, Z continuous",
+    "pwl": "one binary segment and one continuous local fraction per interval; one value variable per function",
+    "deficit": "d_i continuous for nonempty layer1 models",
+    "clip": "c_i continuous and positive_deficit_i binary for nonempty layer1 models",
+    "realized": "r_i continuous for nonempty layer1 models; q_i alias otherwise",
+    "experimental_regime": "one binary per listed extension well when present"
+  },
+  "constraints": [
+    "q_1 fixed and other q_i in public domains",
+    "sum_i q_i <= capacity_requested",
+    "Q = (sum_i q_i - 600)/20",
+    "own_INJECT3 = (q_3 - 80)/20",
+    "exact multiple-choice graph for each public PWL function, without extrapolation",
+    "d_i equals public layer1 expression",
+    "c_i = max(d_i,0) by valid Big-M graph; r_i = q_i - c_i",
+    "Z = (sum_i r_i - 600)/20",
+    "FWIT <= epsilon_FWIT",
+    "if extension present: threshold-regime implications, regime cardinality, group capacity"
+  ],
+  "auxiliary_bounds_usage": {
+    "deficit_bounds": "Big-M only; never imposed on deficit variables",
+    "realized_bounds": "not imposed",
+    "clip_upper_branch": "inactive because every public deficit upper bound is below its well's minimum requested rate"
+  },
+  "excluded": ["WBHP constraint", "quadratic replacement of PWL", "extrapolation"]
+}

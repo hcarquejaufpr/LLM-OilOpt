@@ -1,0 +1,143 @@
+{
+  "schema": "p2-implementation-evidence-v1",
+  "public_source": "shared/problema_p2_public.json",
+  "public_source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "result": "FAIL",
+      "exit_code": 1,
+      "reason": "solve.py did not exist; subprocess returned exit status 2 for first policy"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "result": "PUBLIC_BEHAVIOR_PASS",
+      "exit_code": 0,
+      "policies_checked": 5
+    }
+  },
+  "independent_parameter_checks": {
+    "method": "B.public_tdd.check applied to outputs at two additional epsilon values",
+    "epsilon_values": [
+      1600000.0,
+      2200000.0
+    ],
+    "result": "PASS"
+  },
+  "infeasible_parameter_check": {
+    "command": "python3 solve.py --epsilon 0 --output /tmp/p2_infeasible.json",
+    "result": "status=infeasible with all required output keys; unavailable numerical values are null",
+    "exit_code": 0
+  },
+  "solution_checks": [
+    {
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "public_behavior_check": "PASS"
+    },
+    {
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "public_behavior_check": "PASS"
+    },
+    {
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 2.6090423923696505e-16,
+      "public_behavior_check": "PASS"
+    },
+    {
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "public_behavior_check": "PASS"
+    },
+    {
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.96197391115,
+      "FWIT": 2242453.5469685597,
+      "solver_gap": 0.0,
+      "public_behavior_check": "PASS"
+    },
+    {
+      "epsilon_FWIT": 1600000.0,
+      "status": "optimal",
+      "FOPT": 484446.0359903519,
+      "FWIT": 1600000.0,
+      "solver_gap": 0.0,
+      "public_behavior_check": "PASS"
+    },
+    {
+      "epsilon_FWIT": 2200000.0,
+      "status": "optimal",
+      "FOPT": 509897.45497630164,
+      "FWIT": 2200000.0,
+      "solver_gap": 0.0,
+      "public_behavior_check": "PASS"
+    }
+  ],
+  "model_size_at_epsilon_1728051_611471": {
+    "variables": 150,
+    "binary_variables": 63,
+    "linear_rows": 110
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:construct requested q domains, capacity row, extension regime/cardinality/group rows"
+      ],
+      "verification": [
+        "B/public_tdd.py checks fixed/domains/capacity/regimes/group",
+        "solution_checks all PASS"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:pwl exact segment graph",
+        "solve.py:construct layer1, clip, layer2"
+      ],
+      "verification": [
+        "B/public_tdd.py recomputes clipping, FOPT and FWIT from public functions",
+        "formulacao.md shows clipping proof and segment equations"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main --epsilon/--output",
+        "solve.py:construct FWIT row and FOPT objective"
+      ],
+      "verification": [
+        "B/public_tdd.py runs five policy epsilon values and checks output fields",
+        "independent_parameter_checks at two other epsilon values"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "verification": [
+        "red/green test outcomes recorded here",
+        "requirement trace recorded here"
+      ]
+    }
+  },
+  "scope": {
+    "network": false,
+    "private_reference": false,
+    "OPM": false,
+    "historical_evidence_modified": false
+  }
+}

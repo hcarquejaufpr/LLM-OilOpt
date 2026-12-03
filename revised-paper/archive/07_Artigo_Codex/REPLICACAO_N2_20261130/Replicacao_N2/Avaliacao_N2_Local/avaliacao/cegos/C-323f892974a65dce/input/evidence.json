@@ -1,0 +1,30 @@
+{
+  "schema": "p2-public-implementation-evidence-v1",
+  "public_problem_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "red_green_tdd": {
+    "test": "python3 B/public_tdd.py",
+    "red": {
+      "exit_code": 1,
+      "observation": "python3 could not open solve.py: No such file or directory; subprocess.CalledProcessError"
+    },
+    "green": {
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "policies_checked": ["P1", "P2", "P3", "P4", "P5"]
+    }
+  },
+  "requirements": {
+    "R01": {"implementation": ["solve.py:build requested variables, capacity, FWIT bound, experimental regimes"], "test": "B/public_tdd.py checks fixed/domain/capacity/FWIT/group/cardinality/threshold semantics"},
+    "R02": {"implementation": ["solve.py:pwl", "solve.py:clip", "solve.py:build layer1 and layer2 expressions"], "test": "B/public_tdd.py independently recalculates public interpolation, clipping, R, FOPT, FWIT at all five returned solutions"},
+    "R03": {"implementation": ["solve.py:main CLI and JSON output", "solve.py:Model.solve"], "test": "B/public_tdd.py invokes CLI separately for each public epsilon and checks output fields"},
+    "R04": {"implementation": ["formulacao.md", "model.json", "evidence.json"], "test": "Model construction counted 163 variables, 82 binaries, 170 linear rows"}
+  },
+  "solve_results": [
+    {"policy": "P1", "solver_status": 0, "gap": 0.0, "FOPT": 478838.35353625234, "FWIT": 1512109.412187, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 0}},
+    {"policy": "P2", "solver_status": 0, "gap": 0.0, "FOPT": 491681.53876462363, "FWIT": 1728051.6114710001, "regimes": {"INJECT6": 0, "INJECT7": 0, "INJECT8": 1}},
+    {"policy": "P3", "solver_status": 0, "gap": 0.0, "FOPT": 501279.4685542743, "FWIT": 1943993.810755, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P4", "solver_status": 0, "gap": 0.0, "FOPT": 508845.38058749924, "FWIT": 2159936.010039, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}},
+    {"policy": "P5", "solver_status": 0, "gap": 0.0, "FOPT": 510307.96197391127, "FWIT": 2242453.5469685607, "regimes": {"INJECT6": 0, "INJECT7": 1, "INJECT8": 1}}
+  ],
+  "scope": "Public mathematical problem only; no OPM or private reference used"
+}

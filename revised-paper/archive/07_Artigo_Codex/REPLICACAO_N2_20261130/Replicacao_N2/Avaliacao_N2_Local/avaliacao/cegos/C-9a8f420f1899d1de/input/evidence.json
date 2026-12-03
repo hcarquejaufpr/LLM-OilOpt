@@ -1,0 +1,97 @@
+{
+  "schema": "p2-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "method": "Five public epsilon candidates solved locally with SciPy HiGHS. Realized rates independently recomputed from public layer1 equations and public linear interpolation, then FWIT and regime constraints checked.",
+  "cases": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "R": 420.00000000008015,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "max_realized_recomputation_residual": 0
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "R": 480.0000000000309,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "max_realized_recomputation_residual": 7.105427357601002e-15
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999818,
+      "solver_gap": 2.6090423923696505e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_realized_recomputation_residual": 0
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999326,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_realized_recomputation_residual": 0
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_realized_recomputation_residual": 1.4210854715202004e-14
+    }
+  ],
+  "interpretation": "Numerical MILP results only; no OPM or physical validation.",
+  "error_outcomes": [
+    {
+      "epsilon_FWIT": -1e+100,
+      "status": "infeasible",
+      "note": "Deliberately impossible epsilon; no incumbent or metrics."
+    },
+    {
+      "epsilon_FWIT": null,
+      "status": "error",
+      "input": "nan",
+      "message": "epsilon must be finite",
+      "note": "CLI wrote structured JSON and exited nonzero."
+    }
+  ]
+}

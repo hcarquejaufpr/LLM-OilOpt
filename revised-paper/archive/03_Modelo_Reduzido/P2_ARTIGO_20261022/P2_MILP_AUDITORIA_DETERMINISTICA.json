@@ -1,0 +1,104 @@
+{
+  "status": "DETERMINISTIC_MILP_PREPARATION_AUDIT_PASS_NOT_SOLVED",
+  "scope": "local specification audit only; no solver, OPM, LLM, refit or tuning",
+  "points_checked": 1200,
+  "sos2": {
+    "own2_INJECT3": {
+      "nodes": 10,
+      "strictly_increasing": true,
+      "convex_weights": true,
+      "adjacent_support": true,
+      "max_midpoint_interpolation_error": 0.05031298225344072
+    },
+    "Q2": {
+      "nodes": 23,
+      "strictly_increasing": true,
+      "convex_weights": true,
+      "adjacent_support": true,
+      "max_midpoint_interpolation_error": 0.059691373967410755
+    },
+    "Z2": {
+      "nodes": 25,
+      "strictly_increasing": true,
+      "convex_weights": true,
+      "adjacent_support": true,
+      "max_midpoint_interpolation_error": 0.0613087416171183
+    }
+  },
+  "clip_big_m": {
+    "INJECT1": {
+      "finite_big_m": true,
+      "covers_all_clip_inequalities": false,
+      "required_big_m_conservative": 83.658623731287,
+      "registered_big_m": 79.5,
+      "three_regimes_documented": true
+    },
+    "INJECT2": {
+      "finite_big_m": true,
+      "covers_all_clip_inequalities": true,
+      "required_big_m_conservative": 79.5,
+      "registered_big_m": 79.5,
+      "three_regimes_documented": true
+    },
+    "INJECT3": {
+      "finite_big_m": true,
+      "covers_all_clip_inequalities": true,
+      "required_big_m_conservative": 140.25,
+      "registered_big_m": 140.25,
+      "three_regimes_documented": true
+    },
+    "INJECT4": {
+      "finite_big_m": true,
+      "covers_all_clip_inequalities": true,
+      "required_big_m_conservative": 79.5,
+      "registered_big_m": 79.5,
+      "three_regimes_documented": true
+    },
+    "INJECT5": {
+      "finite_big_m": true,
+      "covers_all_clip_inequalities": true,
+      "required_big_m_conservative": 79.5,
+      "registered_big_m": 79.5,
+      "three_regimes_documented": true
+    },
+    "INJECT6": {
+      "finite_big_m": true,
+      "covers_all_clip_inequalities": false,
+      "required_big_m_conservative": 120.937521416103,
+      "registered_big_m": 118.35,
+      "three_regimes_documented": true
+    },
+    "INJECT7": {
+      "finite_big_m": true,
+      "covers_all_clip_inequalities": false,
+      "required_big_m_conservative": 147.780976336499,
+      "registered_big_m": 147.0,
+      "three_regimes_documented": true
+    },
+    "INJECT8": {
+      "finite_big_m": true,
+      "covers_all_clip_inequalities": false,
+      "required_big_m_conservative": 114.720448069776,
+      "registered_big_m": 112.5,
+      "three_regimes_documented": true
+    }
+  },
+  "epsilon_grid": {
+    "strictly_increasing_targets": true,
+    "nondecreasing_budgets": true,
+    "source_recorded": true
+  },
+  "max_abs_continuous_minus_pwl": {
+    "Layer1_realized": 0.010171038268609323,
+    "FOPT": 12.05033105838811,
+    "FWIT": 36.60593954566866
+  },
+  "criteria": {
+    "domains_and_capacity": "PASS",
+    "sos2": "PASS",
+    "clip_big_m": "FAIL",
+    "epsilon_grid": "PASS",
+    "continuous_vs_pwl_deterministic": "PASS"
+  },
+  "solver_status": "NOT_SOLVED"
+}

@@ -1,0 +1,16 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "schema": "p2-exact-milp-implementation-v1",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "sense": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "continuous_variables": ["q_i", "r_i", "deficit_i", "Q", "own_INJECT3", "R", "Z", "FOPT", "FWIT", "PWL values", "PWL segment fractions"],
+  "binary_variables": ["PWL segment selectors", "positive deficit selectors", "experimental regime selectors"],
+  "pwl_encoding": "one selected adjacent-node segment, with local fraction 0 <= t_j <= b_j",
+  "clip_encoding": "two branches certified equivalent to q_i - clip(deficit_i, 0, q_i) because public upper deficit bounds are below all corresponding q_i lower bounds",
+  "auxiliary_bounds_usage": "deficit_bounds derive Big-M only; realized_bounds are not imposed",
+  "constraints": ["public requested domains", "sum requested <= capacity_requested", "public layer1 identities", "exact clip graph", "public layer2 identities", "FWIT <= epsilon_FWIT", "experimental regime and group restrictions"],
+  "excluded_constraints": ["WBHP", "deficit_bounds as feasible-set limits", "realized_bounds as feasible-set limits"],
+  "output_fields": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes"]
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "15",
+    "taskset",
+    "-c",
+    "0",
+    "mpirun",
+    "-np",
+    "1",
+    "${OPM_ROOT}/bin/flow",
+    "EGG_MODEL_ECL.DATA"
+  ],
+  "exit_code": 0,
+  "duration_s": 67.1332733631134
+}

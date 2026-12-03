@@ -1,0 +1,250 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solver": "SciPy milp / HiGHS",
+  "scipy_version": "1.16.3",
+  "policies": [
+    {
+      "policy": "P1",
+      "status": "optimal",
+      "epsilon_FWIT": 1512109.412187,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 59.5,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 59.5,
+        "INJECT8": 60.09216394456516
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 57.90783605551505,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 59.5,
+        "INJECT8": 60.09216394456516
+      },
+      "R": 420.0000000000801,
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "independent_check": {
+        "max_reported_realized_residual": 3.552713678800501e-14,
+        "R_residual": 5.684341886080802e-14,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 0.0,
+        "max_public_constraint_violation": 0,
+        "Q": -8.920391802771741,
+        "Z": -8.999999999995993,
+        "max_deficit_upper_clip_margin": -34.5
+      }
+    },
+    {
+      "policy": "P2",
+      "status": "optimal",
+      "epsilon_FWIT": 1728051.611471,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 59.5,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 70.98440359866368,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 58.84785704607612,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 70.91011471065256,
+        "INJECT8": 107.74202824330224
+      },
+      "R": 480.00000000003087,
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 3.5515464578790546e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "independent_check": {
+        "max_reported_realized_residual": 0.0,
+        "R_residual": 5.684341886080802e-14,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 0.0,
+        "max_public_constraint_violation": 0,
+        "Q": -5.725779820066816,
+        "Z": -5.999999999998454,
+        "max_deficit_upper_clip_margin": -34.5
+      }
+    },
+    {
+      "policy": "P3",
+      "status": "optimal",
+      "epsilon_FWIT": 1943993.810755,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 66.12688994022758,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 128.0,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 66.04272695987193,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 124.19355540684573,
+        "INJECT8": 107.26371763326415
+      },
+      "R": 539.9999999999817,
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "independent_check": {
+        "max_reported_realized_residual": 0.0,
+        "R_residual": 1.1368683772161603e-13,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "max_public_constraint_violation": 0,
+        "Q": -2.543655502988622,
+        "Z": -3.0000000000009095,
+        "max_deficit_upper_clip_margin": -34.5
+      }
+    },
+    {
+      "policy": "P4",
+      "status": "optimal",
+      "epsilon_FWIT": 2159936.010039,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 129.61618369477327,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 128.0,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 77.95296773976406,
+        "INJECT2": 34.5,
+        "INJECT3": 128.02668220166453,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 124.23379170314188,
+        "INJECT8": 106.78655835536222
+      },
+      "R": 599.9999999999326,
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "independent_check": {
+        "max_reported_realized_residual": 5.684341886080802e-14,
+        "R_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "max_public_constraint_violation": 0,
+        "Q": 0.6308091847386663,
+        "Z": -3.370814738445915e-12,
+        "max_deficit_upper_clip_margin": -34.5
+      }
+    },
+    {
+      "policy": "P5",
+      "status": "optimal",
+      "epsilon_FWIT": 2289501.32961,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 140.25,
+        "INJECT4": 34.5,
+        "INJECT5": 47.25,
+        "INJECT6": 59.5,
+        "INJECT7": 147.0,
+        "INJECT8": 93.5
+      },
+      "realized": {
+        "INJECT1": 77.25667993654223,
+        "INJECT2": 34.5,
+        "INJECT3": 137.99075990507114,
+        "INJECT4": 34.5,
+        "INJECT5": 47.25,
+        "INJECT6": 59.5,
+        "INJECT7": 141.99145880166728,
+        "INJECT8": 89.93877474418689
+      },
+      "R": 622.9276733874675,
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "solver_gap": 1.4774682897279362e-12,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "independent_check": {
+        "max_reported_realized_residual": 0.0,
+        "R_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "max_public_constraint_violation": 0,
+        "Q": 1.8,
+        "Z": 1.1463836693733753,
+        "max_deficit_upper_clip_margin": -34.5
+      }
+    }
+  ],
+  "max_independent_residual_or_violation": 5.820766091346741e-11,
+  "verification": "Direct public function evaluation, including linear interpolation and clipping, from returned requested rates. The MILP solution is also checked against all public constraints.",
+  "infeasibility_probe": {
+    "status": "infeasible",
+    "epsilon_FWIT": 0.0,
+    "requested": null,
+    "realized": null,
+    "R": null,
+    "FOPT": null,
+    "FWIT": null,
+    "solver_gap": null,
+    "regimes": null,
+    "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+  },
+  "implementation_sha256": "c9d90c79c7d9a6fcc7aefd3d990200874a0154b79cc8c251f40c2f0f5df8dd5b",
+  "formulation_sha256": "179fb7f2f037170162d15e6c83027254a82b7b84bcfef74dae0e85793dc76978",
+  "model_sha256": "cc1ac4822826166adbfe214a28d522aafac62e4d5e745b0a3cfc2eb40403ad46"
+}

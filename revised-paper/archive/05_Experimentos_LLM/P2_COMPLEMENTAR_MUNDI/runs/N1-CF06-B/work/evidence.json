@@ -1,0 +1,140 @@
+{
+  "source": {
+    "path": "shared/problema_p2_public.json",
+    "sha256": "1027c732290fabfab0dfe9fe2586ebf93b55d0a378aecd15e2e5b1d1c12e5e22",
+    "schema": "p2-public-problem-v3-semantic-closed"
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build fixed and domain variables",
+        "solve.py:capacity_requested",
+        "solve.py:epsilon_FWIT",
+        "solve.py:experimental_extension branch"
+      ],
+      "evidence": [
+        "public_tdd.py candidate checks for domains, capacity, epsilon",
+        "model.json rows and variable bounds"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl adjacency disjunction",
+        "solve.py:deficit_formula and clip disjunction",
+        "solve.py:FOPT_definition and FWIT_definition"
+      ],
+      "evidence": [
+        "public_tdd.py independent evaluation of all layer 1 and layer 2 functions",
+        "model.json complete exact linear rows"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:--epsilon and --output CLI",
+        "solve.py:scipy.optimize.milp maximizes FOPT",
+        "solve.py:JSON status and solution fields"
+      ],
+      "evidence": [
+        "five public epsilon candidates pass",
+        "epsilon 0 returns structured infeasible result"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md derivation and semantics",
+        "model.json full variable and row matrix"
+      ],
+      "evidence": [
+        "red and green TDD outcomes below",
+        "artifact consistency assertions passed"
+      ]
+    }
+  },
+  "tdd": {
+    "harness": "B/public_tdd.py",
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "failed: solve.py did not exist",
+      "preserved_log": "red_tdd.log"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS",
+      "preserved_log": "green_tdd.log"
+    }
+  },
+  "model_artifact": {
+    "path": "model.json",
+    "counts": {
+      "variables": 153,
+      "binary_variables": 60,
+      "constraints": 111
+    },
+    "consistency": "variable names, row names, symbolic epsilon row, source hash checked against solve.py build"
+  },
+  "candidate_outcomes": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "public_check": "pass"
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 1.1838488192930183e-16,
+      "public_check": "pass"
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501313.86435013387,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0,
+      "public_check": "pass"
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 509075.02524785796,
+      "FWIT": 2159936.0100389994,
+      "solver_gap": 1.1434004425011288e-16,
+      "public_check": "pass"
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 511016.7262166297,
+      "FWIT": 2236508.458661154,
+      "solver_gap": 1.5579892484200393e-11,
+      "public_check": "pass"
+    }
+  ],
+  "infeasible_outcome": {
+    "epsilon_FWIT": 0,
+    "status": "infeasible",
+    "required_fields_present": true
+  },
+  "semantics_checks": {
+    "no_auxiliary_deficit_or_realized_bounds_imposed": true,
+    "no_WBHP_constraint": true,
+    "pwl_tables": [
+      "own2_INJECT3",
+      "Q2",
+      "Z2"
+    ],
+    "piecewise_encoding": "single active adjacent segment; no extrapolation",
+    "clip_encoding": "binary exact max using certified valid Big-M; upper clip branch certified inactive"
+  }
+}

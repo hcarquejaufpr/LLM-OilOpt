@@ -1,0 +1,33 @@
+{
+  "schema": "p2-exact-milp-model-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize",
+  "objective": "FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q": "requested flow; public fixed value and domains",
+    "r": "realized flow, r_i = q_i - clipped_deficit_i",
+    "pwl_lambda": "nonnegative convex weights, one per public node",
+    "pwl_segment": "binary indicators selecting one adjacent-node segment",
+    "positive_branch": "binary for max(deficit, 0)",
+    "below_requested": "binary for min(positive_deficit, requested)",
+    "regime": "experimental binary for wells 6, 7 and 8"
+  },
+  "exact_graphs": ["own2_INJECT3", "Q2", "Z2"],
+  "constraints": [
+    "public requested domains and fixed q_1",
+    "sum(q) <= capacity_requested",
+    "public linear layer-1 deficit equations with exact PWL values",
+    "two-stage exact clipping and r_i = q_i - clip(deficit_i, 0, q_i)",
+    "public linear layer-2 equations with exact Z2 PWL value",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime threshold, cardinality and group capacity"
+  ],
+  "auxiliary_bounds": {
+    "deficit_bounds": "Big-M coefficients only; no independent bounds on deficit variables",
+    "realized_bounds": "validation of Z2 argument coverage only; no independent bounds on realized variables"
+  },
+  "excluded_constraint": "WBHP is external validation only"
+}

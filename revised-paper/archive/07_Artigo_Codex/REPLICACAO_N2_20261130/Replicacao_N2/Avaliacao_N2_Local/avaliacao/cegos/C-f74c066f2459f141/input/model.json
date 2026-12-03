@@ -1,0 +1,109 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "schema": "p2-public-problem-v3-semantic-closed",
+  "objective": "maximize FOPT",
+  "variables": {
+    "q": "continuous requested rates, original domains",
+    "d": "continuous layer-1 deficits",
+    "t": "continuous clipped deficits",
+    "r": "continuous realized rates",
+    "Q": "normalized requested total",
+    "Z": "normalized realized total",
+    "R": "realized total",
+    "pwl_lambda": "continuous convex weights at public nodes",
+    "pwl_segment": "binary adjacent interval selectors",
+    "positive_deficit": "binary clipping selectors",
+    "regimes": "binary experimental selectors for INJECT6, INJECT7, INJECT8"
+  },
+  "equalities": [
+    "q_INJECT1 = 79.5",
+    "Q = (sum(q)-600)/20",
+    "d_i = published layer1 model using exact public PWL interpolation",
+    "r_i = q_i - max(d_i,0), equivalent to published clipping on the full domain",
+    "R = sum(r)",
+    "Z = (R-600)/20",
+    "FOPT = published layer2 FOPT",
+    "FWIT = published layer2 FWIT"
+  ],
+  "inequalities": [
+    "original q domains",
+    "sum(q) <= 636",
+    "FWIT <= epsilon_FWIT",
+    "published experimental regime and group constraints"
+  ],
+  "pwl_graph": {
+    "functions": [
+      "own2_INJECT3",
+      "Q2",
+      "Z2"
+    ],
+    "formulation": "convex node weights with one selected adjacent segment; no extrapolation"
+  },
+  "clipping": {
+    "formulation": "binary max(d,0) graph using published deficit bounds solely as Big-M constants",
+    "upper_clip_redundancy_check": {
+      "INJECT1": {
+        "deficit_upper": 2.243320064458,
+        "minimum_q": 79.5
+      },
+      "INJECT2": {
+        "deficit_upper": 0.0,
+        "minimum_q": 34.5
+      },
+      "INJECT3": {
+        "deficit_upper": 3.841545285355,
+        "minimum_q": 59.5
+      },
+      "INJECT4": {
+        "deficit_upper": 0.0,
+        "minimum_q": 34.5
+      },
+      "INJECT5": {
+        "deficit_upper": 0.0,
+        "minimum_q": 34.5
+      },
+      "INJECT6": {
+        "deficit_upper": 5.58293273824,
+        "minimum_q": 59.5
+      },
+      "INJECT7": {
+        "deficit_upper": 5.144797301615,
+        "minimum_q": 59.5
+      },
+      "INJECT8": {
+        "deficit_upper": 5.889184739362,
+        "minimum_q": 59.5
+      }
+    }
+  },
+  "experimental_extension": {
+    "wells": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "regime_threshold": 90,
+    "group_capacity": 300,
+    "max_high_regimes": 2,
+    "semantics": "Each well has binary regime y. When y=0 its requested rate is at most 90; when y=1 it is at least 90. Both regimes are allowed at equality. At most two high regimes; total requested rate of these three wells at most 300. All original domains remain in effect. These are experimental mathematical restrictions, without new physical validation."
+  },
+  "excluded_from_feasibility": [
+    "deficit_bounds",
+    "realized_bounds",
+    "WBHP"
+  ],
+  "solver": "scipy.optimize.milp / HiGHS",
+  "relative_gap_target": 1e-09,
+  "output_schema": [
+    "status",
+    "epsilon_FWIT",
+    "requested",
+    "realized",
+    "R",
+    "FOPT",
+    "FWIT",
+    "solver_gap",
+    "regimes"
+  ]
+}

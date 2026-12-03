@@ -1,0 +1,46 @@
+{
+  "schema": "p2-exact-milp-v1",
+  "data_source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize",
+  "objective": "FOPT",
+  "variables": {
+    "q_i": "continuous, public fixed value or domain",
+    "Q": "continuous, (sum(q)-600)/20",
+    "own_INJECT3": "continuous, (q_3-80)/20",
+    "pwl_output": "continuous for each of own2_INJECT3, Q2, Z2",
+    "pwl_segment_j": "binary for each segment of each public table",
+    "pwl_fraction_j": "continuous, 0 <= fraction_j <= segment_j",
+    "deficit_i": "continuous, public layer1 formula; no imposed deficit bounds",
+    "positive_deficit_i": "binary for clipping branch",
+    "clip_i": "continuous, max(deficit_i,0)",
+    "r_i": "continuous, q_i-clip_i; no imposed realized bounds",
+    "R": "continuous, sum(r_i)",
+    "Z": "continuous, (R-600)/20",
+    "FOPT": "continuous, public layer2 formula",
+    "regime_i": "binary, only for optional experimental_extension"
+  },
+  "constraints": [
+    "q_1 = 79.5 and public bounds on q_2..q_8",
+    "sum(q_i) <= capacity_requested",
+    "20 Q = sum(q_i)-600",
+    "20 own_INJECT3 = q_3-80",
+    "for each PWL table: sum(segment_j)=1; 0<=fraction_j<=segment_j; argument=sum(nodes_j segment_j + delta_nodes_j fraction_j); output=sum(values_j segment_j + delta_values_j fraction_j)",
+    "deficit_i = intercept_i + own_i coefficient_i + Q coefficient_i + INJECT3 PWL terms where specified",
+    "clip_i>=0; clip_i>=deficit_i; clip_i<=(U_i+1e-7) positive_deficit_i; clip_i<=deficit_i-(L_i-1e-7)(1-positive_deficit_i)",
+    "r_i=q_i-clip_i",
+    "R=sum(r_i); 20 Z=R-600",
+    "FOPT=intercept+sum(beta_i(r_i-80)/20)+beta_Z2 PWL_Z2(Z)",
+    "gamma_Z Z <= epsilon_FWIT-gamma_0",
+    "optional experimental_extension: threshold indicators, max_high_regimes, group_capacity"
+  ],
+  "big_m_source": "deficit_bounds are used only to derive M; upper clipping is impossible because each deficit upper bound is below its q lower bound",
+  "excluded_public_metadata": [
+    "deficit_bounds as feasibility constraints",
+    "realized_bounds as feasibility constraints",
+    "WBHP_limit_bar as MILP constraint"
+  ],
+  "pwl_extrapolation": false,
+  "quadratic_substitution": false
+}

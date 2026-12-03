@@ -1,0 +1,239 @@
+{
+  "N0_original_M1": {
+    "pairs": 8,
+    "A": 7,
+    "B": 8,
+    "both_success": 7,
+    "only_B": 1,
+    "only_A": 0,
+    "p_exact_two_sided": 1.0
+  },
+  "historical_evaluator_applied_retrospectively": {
+    "N0": {
+      "pairs": 8,
+      "A": 7,
+      "B": 8,
+      "both_success": 7,
+      "only_B": 1,
+      "only_A": 0,
+      "p_exact_two_sided": 1.0
+    },
+    "N1": {
+      "pairs": 16,
+      "A": 12,
+      "B": 10,
+      "both_success": 6,
+      "only_B": 4,
+      "only_A": 6,
+      "p_exact_two_sided": 0.75390625
+    },
+    "N2": {
+      "pairs": 16,
+      "A": 8,
+      "B": 12,
+      "both_success": 6,
+      "only_B": 6,
+      "only_A": 2,
+      "p_exact_two_sided": 0.2890625
+    }
+  },
+  "historical_strict_triage": {
+    "timestamp": "2026-11-29T10:23:53.595636-03:00",
+    "formulations_triaged": 64,
+    "automatically_classified_FAIL": 5,
+    "automatically_classified_global_PASS": 0,
+    "inconclusive": 59,
+    "blind_mapping_commitment_verified": true,
+    "frozen_inputs_verified": true,
+    "masked_display_hashes_verified": true,
+    "private_reference_used_in_triage": false,
+    "M1_closed": false,
+    "new_experimental_sessions_started": 0,
+    "physical_simulations_started": 0
+  },
+  "N2_replication_primary_and_separate_historical_sensitivity": {
+    "primary": {
+      "pairs": 39,
+      "A": 36,
+      "B": 38,
+      "both_success": 35,
+      "only_B": 3,
+      "only_A": 1,
+      "p_exact_two_sided": 0.625
+    },
+    "historical": {
+      "pairs": 39,
+      "A": 36,
+      "B": 39,
+      "both_success": 36,
+      "only_B": 3,
+      "only_A": 0,
+      "p_exact_two_sided": 0.25
+    }
+  },
+  "N2_replication_policy_counts": {
+    "NO_VIOLATION_AT_REPORTED_POINT": 380,
+    "VIOLATION_AT_REPORTED_POINT": 5,
+    "INSUFFICIENT": 10
+  },
+  "N2_post_unblinding_sensitivity_published_counts": {
+    "pairs": 39,
+    "A": 38,
+    "B": 38,
+    "both_success": 37,
+    "only_B": 1,
+    "only_A": 1,
+    "p_exact_two_sided": 1.0
+  },
+  "exploration": {
+    "records": 669,
+    "complete_3600": 666,
+    "by_source": {
+      "resumo_wbhp_cenarios.csv:egg-final-probe": 24,
+      "resumo_wbhp_cenarios.csv:egg-manual-17": 17,
+      "resumo_wbhp_cenarios.csv:egg-ml1-validation": 6,
+      "resumo_wbhp_cenarios.csv:egg-ml2-broad-search": 539,
+      "resumo_wbhp_cenarios.csv:egg-night-01": 50,
+      "resumo_wbhp_cenarios.csv:egg-refined-01": 31,
+      "resumo_wbhp_cenarios.csv:resultados": 2
+    }
+  },
+  "final_calibration": {
+    "scenarios": 51,
+    "well_scenario_pairs": 408,
+    "mean_deficit_gt_1e4": 150,
+    "requested_total_range": [
+      556.0,
+      636.0
+    ],
+    "hull_separation_min_q2_plus_q4": 89.0
+  },
+  "minimum_dispersion_saved_vectors_KKT_check_without_optimization": [
+    {
+      "policy": "P1",
+      "requested_total": 421.5921639445651,
+      "common_unbounded_level": 34.6973879815217,
+      "KKT_identity_verified": true
+    },
+    {
+      "policy": "P2",
+      "requested_total": 485.4844035986638,
+      "common_unbounded_level": 55.99480119955459,
+      "KKT_identity_verified": true
+    },
+    {
+      "policy": "P3",
+      "requested_total": 549.6284360805053,
+      "common_unbounded_level": 67.1612051543579,
+      "KKT_identity_verified": true
+    },
+    {
+      "policy": "P4",
+      "requested_total": 617.5871799392156,
+      "common_unbounded_level": 76.86959713417366,
+      "KKT_identity_verified": true
+    },
+    {
+      "policy": "P5",
+      "requested_total": 636.0,
+      "common_unbounded_level": 79.5,
+      "KKT_identity_verified": true
+    }
+  ],
+  "operational_comparison_saved_gains": [
+    {
+      "policy": "P1",
+      "oil_gain_sm3": "66.53125",
+      "oil_gain_percent": "0.013584842863120807",
+      "water_saved_sm3": "0.0",
+      "water_saved_percent": "0.0",
+      "delta_requested_total": "5.684341886080802e-14",
+      "delta_realized_FWIT_over_T": "0.0",
+      "oil_gain_not_from_more_total_water": "True"
+    },
+    {
+      "policy": "P2",
+      "oil_gain_sm3": "5887.34375",
+      "oil_gain_percent": "1.1972690356529998",
+      "water_saved_sm3": "3656.625",
+      "water_saved_percent": "0.20922053709879282",
+      "delta_requested_total": "0.0",
+      "delta_realized_FWIT_over_T": "-1.0157291666666879",
+      "oil_gain_not_from_more_total_water": "True"
+    },
+    {
+      "policy": "P3",
+      "oil_gain_sm3": "6219.96875",
+      "oil_gain_percent": "1.2517685627789552",
+      "water_saved_sm3": "32307.0",
+      "water_saved_percent": "1.6328414053444005",
+      "delta_requested_total": "2.2737367544323206e-13",
+      "delta_realized_FWIT_over_T": "-8.974166666666747",
+      "oil_gain_not_from_more_total_water": "True"
+    },
+    {
+      "policy": "P4",
+      "oil_gain_sm3": "7238.6875",
+      "oil_gain_percent": "1.44253347034738",
+      "water_saved_sm3": "65813.0",
+      "water_saved_percent": "2.974808283114167",
+      "delta_requested_total": "1.1368683772161603e-13",
+      "delta_realized_FWIT_over_T": "-18.281388888888955",
+      "oil_gain_not_from_more_total_water": "True"
+    },
+    {
+      "policy": "P5",
+      "oil_gain_sm3": "6896.28125",
+      "oil_gain_percent": "1.3711237721265743",
+      "water_saved_sm3": "63211.75",
+      "water_saved_percent": "2.781524167920027",
+      "delta_requested_total": "0.0",
+      "delta_realized_FWIT_over_T": "-17.55881944444434",
+      "oil_gain_not_from_more_total_water": "True"
+    }
+  ],
+  "seven_complementary_OPM_runs": [
+    {
+      "case": "P1_MAX",
+      "FOPT": 489812.71875,
+      "FWIT": 1517727.5,
+      "FWIT_budget_ok": false
+    },
+    {
+      "case": "P2_MAX",
+      "FOPT": 497618.46875,
+      "FWIT": 1744080.5,
+      "FWIT_budget_ok": false
+    },
+    {
+      "case": "P3_MAX",
+      "FOPT": 503518.96875,
+      "FWIT": 1949045.375,
+      "FWIT_budget_ok": false
+    },
+    {
+      "case": "P4_MAX",
+      "FOPT": 508577.21875,
+      "FWIT": 2149862.75,
+      "FWIT_budget_ok": true
+    },
+    {
+      "case": "P5_MAX",
+      "FOPT": 509379.5,
+      "FWIT": 2220233.5,
+      "FWIT_budget_ok": true
+    },
+    {
+      "case": "P5_MIN",
+      "FOPT": 509379.53125,
+      "FWIT": 2220233.5,
+      "FWIT_budget_ok": true
+    },
+    {
+      "case": "P5_REF",
+      "FOPT": 509379.53125,
+      "FWIT": 2220233.5,
+      "FWIT_budget_ok": true
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "ERROR: /work/solve.py did not exist; subprocess returned status 2"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS",
+      "candidates_checked": 5
+    },
+    "final_green_after_model_cleanup": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "requirements": {
+    "R01": {
+      "public_fields": [
+        "decision_variables.fixed",
+        "decision_variables.domains",
+        "decision_variables.capacity_requested",
+        "optimization.epsilon_constraint"
+      ],
+      "implementation": [
+        "solve.py:69-75",
+        "solve.py:127-130"
+      ],
+      "verification": "B/public_tdd.py checks fixed q, domains, capacity, FWIT bound for each candidate"
+    },
+    "R02": {
+      "public_fields": [
+        "normalized_features",
+        "layer1_deficit_models",
+        "realized_definition",
+        "pwl_functions",
+        "layer2"
+      ],
+      "implementation": [
+        "solve.py:39-54",
+        "solve.py:76-126"
+      ],
+      "verification": "B/public_tdd.py independently recomputes deficits, clipping, linear interpolation, R, FOPT, and FWIT at each solution"
+    },
+    "R03": {
+      "public_fields": [
+        "optimization.objective",
+        "optimization.epsilon_constraint",
+        "optimization.epsilon_candidates"
+      ],
+      "implementation": [
+        "solve.py:56-66",
+        "solve.py:147-169"
+      ],
+      "verification": "B/public_tdd.py invokes the CLI and checks output fields for all five epsilons; solver statuses and gaps recorded below"
+    },
+    "R04": {
+      "artifacts": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "verification": "model.json contains full named variable bounds and linear rows with symbolic epsilon_FWIT upper bound; this evidence records red and green test outcomes"
+    }
+  },
+  "semantic_controls": {
+    "deficit_bounds": "Used only as valid Big-M constants with 1e-7 outward padding for nonzero deficit models.",
+    "realized_bounds": "Not imposed.",
+    "WBHP": "Not imposed.",
+    "interpolation": "Exact segment graph using public nodes and values, no quadratic replacement.",
+    "clipping": "Public upper deficit bounds are below each well minimum q; positive part equals clip(d,0,q).",
+    "experimental_extension": "Absent in current public JSON; conditional implementation and regimes output in solve.py."
+  },
+  "solver": {
+    "engine": "SciPy milp / HiGHS",
+    "relative_gap_target": 1e-08,
+    "time_limit_seconds": 100,
+    "model_variable_count": 156,
+    "model_constraint_count": 106
+  },
+  "candidate_results": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "solver_status": 0,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "solver_status": 0,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 2.684638473181337e-09
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "solver_status": 0,
+      "status": "optimal",
+      "FOPT": 501313.86435013387,
+      "FWIT": 1943993.810755,
+      "solver_gap": 6.7993254059524245e-09
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "solver_status": 0,
+      "status": "optimal",
+      "FOPT": 509075.0252478579,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "solver_status": 0,
+      "status": "optimal",
+      "FOPT": 511016.7262193263,
+      "FWIT": 2236508.4584741765,
+      "solver_gap": 1.4897039871852844e-10
+    }
+  ]
+}

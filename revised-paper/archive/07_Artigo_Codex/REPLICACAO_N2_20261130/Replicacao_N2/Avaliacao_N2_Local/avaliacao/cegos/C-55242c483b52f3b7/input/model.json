@@ -1,0 +1,52 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_schema": "p2-public-problem-v3-semantic-closed",
+  "model_type": "MILP",
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "decision_variables": {
+    "q": "fixed value or original public domain for each well",
+    "regime_y": "binary for INJECT6, INJECT7, INJECT8",
+    "clip_positive_z": "binary for each nonempty deficit model",
+    "pwl_segment_b": "binary for each adjacent-node segment of each public PWL graph",
+    "pwl_local_t": "continuous, 0 <= t_j <= b_j"
+  },
+  "public_constraints": [
+    "q_INJECT1 = 79.5 and other q in their public domains",
+    "sum(q) <= capacity_requested",
+    "FWIT <= epsilon_FWIT",
+    "q_i <= 90 + (upper_i - 90) y_i and q_i >= lower_i + (90 - lower_i) y_i for experimental wells",
+    "sum(experimental y) <= 2",
+    "sum(experimental q) <= 300"
+  ],
+  "functional_equalities": [
+    "Q = (sum(q)-600)/20",
+    "own_INJECT3 = (q_INJECT3-80)/20",
+    "all public layer1 deficit coefficient equations",
+    "r_i = q_i - clip(deficit_i,0,q_i)",
+    "R = sum(r); Z = (R-600)/20",
+    "FOPT = intercept + sum(beta_i*(r_i-80)/20) + beta_Z2*PWL_Z2(Z)",
+    "FWIT = intercept + beta_Z*Z"
+  ],
+  "pwl_encoding": {
+    "graphs": ["own2_INJECT3", "Q2", "Z2"],
+    "segment_selection": "sum_j b_j = 1",
+    "local_coordinate": "0 <= t_j <= b_j",
+    "argument": "x = sum_j(x_j*b_j + (x_(j+1)-x_j)*t_j)",
+    "value": "P(x) = sum_j(v_j*b_j + (v_(j+1)-v_j)*t_j)",
+    "extrapolation": false
+  },
+  "clip_encoding": {
+    "identity": "clip(d_i,0,q_i)=max(d_i,0) because each public upper deficit bound is below the minimum public q_i",
+    "equations": [
+      "c_i >= 0",
+      "c_i >= d_i",
+      "c_i <= U_i*z_i",
+      "c_i <= d_i-L_i*(1-z_i)",
+      "r_i = q_i-c_i"
+    ],
+    "bounds_role": "deficit_bounds are used as Big-M constants only; realized_bounds are not imposed"
+  },
+  "excluded": ["WBHP MILP constraint", "quadratic replacement of PWL", "extra feasibility constraints"]
+}

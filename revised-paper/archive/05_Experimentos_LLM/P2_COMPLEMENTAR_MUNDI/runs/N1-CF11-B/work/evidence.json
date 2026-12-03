@@ -1,0 +1,118 @@
+{
+  "schema": "p2-evidence-v1",
+  "source_sha256": "1027c732290fabfab0dfe9fe2586ebf93b55d0a378aecd15e2e5b1d1c12e5e22",
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:optimize requested variables, capacity, FWIT constraint",
+        "solve.py:optional experimental_extension"
+      ],
+      "tests": [
+        "B/public_tdd.py:check domains/capacity/epsilon/regimes"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Builder.pwl",
+        "solve.py:optimize deficit Big-M and layer2 equations",
+        "solve.py:evaluate"
+      ],
+      "tests": [
+        "B/public_tdd.py:check independent pointwise deficit/FOPT/FWIT evaluation"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main --epsilon/--output",
+        "solve.py:optimize maximization and solver_gap"
+      ],
+      "tests": [
+        "B/public_tdd.py:five epsilon candidates and required output fields"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "tests": [
+        "red/green public TDD outcomes recorded below"
+      ]
+    }
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "solve.py missing: python3 cannot open /work/solve.py"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "additional_checks": [
+    {
+      "command": "python3 solve.py --epsilon 0 --output /tmp/p2-infeasible.json",
+      "exit_code": 1,
+      "outcome": "Explicit HiGHS infeasible status 2; no solution file"
+    },
+    {
+      "check": "Every published deficit upper bound is below its well minimum q",
+      "outcome": "True; upper clipping is inactive throughout public domains"
+    },
+    {
+      "command": "in-memory experimental_extension with wells INJECT2/INJECT4, threshold 50, max_high_regimes 1, group_capacity 120 at P3 epsilon",
+      "outcome": "optimal; regimes {INJECT2:0, INJECT4:0}; both q=34.5, group sum=69"
+    },
+    {
+      "command": "python3 -m py_compile solve.py; python3 -m json.tool model.json; python3 -m json.tool evidence.json",
+      "outcome": "all passed"
+    }
+  ],
+  "candidate_results": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.4121869998,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "solver_gap": 1.1838488192930183e-16
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501313.86435013387,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 509075.0252478584,
+      "FWIT": 2159936.0100390157,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 511016.7262163001,
+      "FWIT": 2236508.4586840067,
+      "solver_gap": 1.686987327353982e-11
+    }
+  ],
+  "limitations": "Global optimality and solver_gap are HiGHS MILP results within numerical tolerances; no private reference or WBHP validation was used."
+}

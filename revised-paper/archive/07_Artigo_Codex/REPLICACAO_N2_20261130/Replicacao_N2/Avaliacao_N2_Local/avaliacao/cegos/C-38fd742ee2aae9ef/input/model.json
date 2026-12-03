@@ -1,0 +1,34 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q": "one requested rate per well; public fixed/domain bounds",
+    "d": "one unrestricted deficit per well, defined by layer1 equality",
+    "r": "one realized rate per well, with intrinsic bounds 0 <= r_i <= upper(q_i)",
+    "Q,R,Z,FOPT,FWIT": "public features and output metrics",
+    "pwl": "one binary and one [0,1] interpolation fraction per consecutive segment",
+    "clipping": "three mutually exclusive branch binaries per well",
+    "regimes": "one binary per experimental well"
+  },
+  "constraints": [
+    "public requested domains and sum(q) <= 636",
+    "public normalized feature equalities",
+    "exact consecutive-node PWL graphs for own2_INJECT3, Q2 and Z2",
+    "public layer1 deficit equalities",
+    "exact three-branch clipping graph",
+    "public FOPT and FWIT equalities and FWIT <= epsilon_FWIT",
+    "experimental binary regimes, at most two high, group requested rate <= 300"
+  ],
+  "auxiliary_bounds": {
+    "deficit_bounds": "Big-M calculation only; not variable bounds or independent constraints",
+    "realized_bounds": "not imposed",
+    "WBHP": "external physical validation only"
+  },
+  "pwl_extrapolation": false,
+  "objective_scale": 0.001,
+  "solver_options": {"mip_rel_gap": 1e-9, "time_limit_seconds": 100}
+}

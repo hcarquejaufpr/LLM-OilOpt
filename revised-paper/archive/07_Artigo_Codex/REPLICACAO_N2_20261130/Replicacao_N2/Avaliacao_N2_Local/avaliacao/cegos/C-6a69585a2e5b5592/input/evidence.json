@@ -1,0 +1,220 @@
+{
+  "schema": "p2-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "scipy_version": "1.16.3",
+  "model_variables": 184,
+  "model_binary_variables": 82,
+  "model_linear_rows": 182,
+  "cases": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_gap": 0.0,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 59.5,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 59.5,
+        "INJECT8": 60.092163944565186
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 57.90783605551502,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 59.5,
+        "INJECT8": 60.092163944565186
+      },
+      "R": 420.0000000000802,
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "validation": {
+        "max_realized_residual": 7.105427357601002e-15,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 2.3283064365386963e-10,
+        "capacity_requested_slack": 214.4078360554348
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_gap": 0.0,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 59.500000000000014,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 70.98440359866373,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 58.847857046076136,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 70.9101147106526,
+        "INJECT8": 107.74202824330224
+      },
+      "R": 480.000000000031,
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "validation": {
+        "max_realized_residual": 0.0,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 2.3283064365386963e-10,
+        "capacity_requested_slack": 150.51559640133627
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_gap": 0.0,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 66.12688994022758,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 128.0,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 66.0427269598719,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 124.19355540684576,
+        "INJECT8": 107.26371763326415
+      },
+      "R": 539.9999999999818,
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "validation": {
+        "max_realized_residual": 2.842170943040401e-14,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "capacity_requested_slack": 86.87311005977244
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_gap": 1.6535198113946488e-10,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 129.61618369477335,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 128.0,
+        "INJECT8": 112.5
+      },
+      "realized": {
+        "INJECT1": 77.95296773976405,
+        "INJECT2": 34.5,
+        "INJECT3": 128.02668220166464,
+        "INJECT4": 34.5,
+        "INJECT5": 34.5,
+        "INJECT6": 59.5,
+        "INJECT7": 124.2337917031418,
+        "INJECT8": 106.78655835536222
+      },
+      "R": 599.9999999999327,
+      "FOPT": 508845.38058749924,
+      "FWIT": 2159936.010039,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "validation": {
+        "max_realized_residual": 2.842170943040401e-14,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 4.656612873077393e-10,
+        "capacity_requested_slack": 23.383816305226674
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_gap": 0.0,
+      "requested": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.5,
+        "INJECT3": 140.25,
+        "INJECT4": 34.5,
+        "INJECT5": 47.25,
+        "INJECT6": 59.5,
+        "INJECT7": 147.0,
+        "INJECT8": 93.5
+      },
+      "realized": {
+        "INJECT1": 77.25667993654223,
+        "INJECT2": 34.5,
+        "INJECT3": 137.99075990507114,
+        "INJECT4": 34.5,
+        "INJECT5": 47.25,
+        "INJECT6": 59.5,
+        "INJECT7": 141.99145880166728,
+        "INJECT8": 89.93877474418689
+      },
+      "R": 622.9276733874675,
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685593,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "validation": {
+        "max_realized_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 4.656612873077393e-10,
+        "capacity_requested_slack": 0.0
+      }
+    }
+  ],
+  "solver_options": {
+    "mip_rel_gap": 1e-09,
+    "mip_feasibility_tolerance": 1e-09
+  }
+}

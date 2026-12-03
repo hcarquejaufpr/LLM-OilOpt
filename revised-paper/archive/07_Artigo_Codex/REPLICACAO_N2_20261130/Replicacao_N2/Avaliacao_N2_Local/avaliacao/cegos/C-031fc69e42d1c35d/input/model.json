@@ -1,0 +1,46 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "parameter": "epsilon_FWIT",
+  "sense": "maximize",
+  "objective": "FOPT",
+  "variables": {
+    "q": "requested rates; fixed or bounded by decision_variables",
+    "d": "affine deficit expressions using Q, own and exact PWL terms",
+    "c": "max(d,0), equivalent to clip(d,0,q) on public domains",
+    "r": "q-c",
+    "Q": "(sum(q)-600)/20",
+    "R": "sum(r)",
+    "Z": "(R-600)/20",
+    "FOPT": "public layer2 FOPT expression",
+    "FWIT": "public layer2 FWIT expression",
+    "regime_y": "binary for each experimental_extension well",
+    "pwl_s": "one binary per adjacent node pair",
+    "pwl_t": "continuous segment fraction, zero on inactive segments"
+  },
+  "constraints": [
+    "q1 fixed and q2..q8 in public domains",
+    "sum(q) <= capacity_requested",
+    "public feature and deficit equations",
+    "exact segment-disaggregated PWL graphs for own2_INJECT3, Q2, Z2",
+    "exact clipping using public deficit bounds solely as Big-M constants",
+    "r=q-c and R=sum(r)",
+    "public FOPT and FWIT equations",
+    "FWIT <= epsilon_FWIT",
+    "experimental regime implications, cardinality, and group capacity"
+  ],
+  "pwl_encoding": {
+    "sum_s": 1,
+    "fraction_bounds": "0 <= t_j <= s_j",
+    "argument": "sum_j (x_j*s_j + (x_(j+1)-x_j)*t_j)",
+    "value": "sum_j (v_j*s_j + (v_(j+1)-v_j)*t_j)"
+  },
+  "clip_encoding": {
+    "equivalence_basis": "for each well, valid public U_i < minimum q_i",
+    "inequalities": ["c>=d", "c>=0", "c<=U*b", "c<=d-L*(1-b)"],
+    "auxiliary_bounds_are_separate_constraints": false
+  },
+  "excluded": ["WBHP", "physical simulation", "quadratic substitution", "deficit bound rows", "realized bound rows"],
+  "solver": "SciPy milp / HiGHS"
+}

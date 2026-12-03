@@ -1,0 +1,155 @@
+{
+  "schema": "p2-public-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "command": "python3 solve.py --epsilon VALUE --output FILE",
+  "python_version": "3.14.4",
+  "scipy_version": "1.16.3",
+  "validation": "independent evaluation of public PWL segments, deficits, clipping, FOPT, FWIT, requested domains, capacity, epsilon and experimental regimes",
+  "policies": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "R": 420.0000000000802,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "max_abs_check": 2.3283064365386963e-10,
+      "checks": {
+        "q1_fixed": 0.0,
+        "requested_domain_violation": 0.0,
+        "requested_capacity_violation": 0,
+        "epsilon_violation": 0,
+        "realized_definition_residual": 2.1316282072803006e-14,
+        "R_residual": 0.0,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 2.3283064365386963e-10,
+        "regime_violation": 0,
+        "group_capacity_violation": 0,
+        "high_count_violation": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "R": 480.000000000031,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "max_abs_check": 2.3283064365386963e-10,
+      "checks": {
+        "q1_fixed": 0.0,
+        "requested_domain_violation": 0.0,
+        "requested_capacity_violation": 0,
+        "epsilon_violation": 0,
+        "realized_definition_residual": 0.0,
+        "R_residual": 0.0,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 2.3283064365386963e-10,
+        "regime_violation": 0,
+        "group_capacity_violation": 0,
+        "high_count_violation": 0
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999818,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_abs_check": 0.0,
+      "checks": {
+        "q1_fixed": 0.0,
+        "requested_domain_violation": 0.0,
+        "requested_capacity_violation": 0,
+        "epsilon_violation": 0,
+        "realized_definition_residual": 0.0,
+        "R_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "regime_violation": 0,
+        "group_capacity_violation": 0,
+        "high_count_violation": 0
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 508845.3805874993,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999336,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_abs_check": 3.725290298461914e-09,
+      "checks": {
+        "q1_fixed": 0.0,
+        "requested_domain_violation": 0.0,
+        "requested_capacity_violation": 0,
+        "epsilon_violation": 0,
+        "realized_definition_residual": 1.4210854715202004e-14,
+        "R_residual": 0.0,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 3.725290298461914e-09,
+        "regime_violation": 0,
+        "group_capacity_violation": 0,
+        "high_count_violation": 0
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874676,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_abs_check": 4.656612873077393e-10,
+      "checks": {
+        "q1_fixed": 0.0,
+        "requested_domain_violation": 1.3073986337985843e-12,
+        "requested_capacity_violation": 0,
+        "epsilon_violation": 0,
+        "realized_definition_residual": 2.842170943040401e-14,
+        "R_residual": 0.0,
+        "FOPT_residual": 5.820766091346741e-11,
+        "FWIT_residual": 4.656612873077393e-10,
+        "regime_violation": 0,
+        "group_capacity_violation": 0,
+        "high_count_violation": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "schema": "p2-exact-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation_sha256": "93c1bb649e03ffc9a6b1b61d0d95cb71e2b129d49e764f4d303c70e284d5930f",
+  "environment": {
+    "python": "3.14.4",
+    "scipy": "1.16.3",
+    "solver": "HiGHS via scipy.optimize.milp"
+  },
+  "policies": [
+    {
+      "policy": "P1",
+      "solution": {
+        "status": "optimal",
+        "epsilon_FWIT": 1512109.412187,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 59.5,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 59.5,
+          "INJECT8": 60.09216394456514
+        },
+        "realized": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 57.90783605551501,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 59.5,
+          "INJECT8": 60.09216394456514
+        },
+        "R": 420.00000000008015,
+        "FOPT": 478838.3535362523,
+        "FWIT": 1512109.412187,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 0
+        }
+      },
+      "validation": {
+        "max_realized_residual": 0.0,
+        "R_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "requested_capacity_slack": 214.40783605543487,
+        "group_capacity_slack": 120.90783605543487,
+        "epsilon_slack": 0.0
+      }
+    },
+    {
+      "policy": "P2",
+      "solution": {
+        "status": "optimal",
+        "epsilon_FWIT": 1728051.611471,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 59.5,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 70.98440359866369,
+          "INJECT8": 112.5
+        },
+        "realized": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 58.84785704607612,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 70.91011471065258,
+          "INJECT8": 107.74202824330224
+        },
+        "R": 480.0000000000309,
+        "FOPT": 491681.5387646236,
+        "FWIT": 1728051.611471,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 1
+        }
+      },
+      "validation": {
+        "max_realized_residual": 0.0,
+        "R_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "requested_capacity_slack": 150.51559640133632,
+        "group_capacity_slack": 57.015596401336325,
+        "epsilon_slack": 0.0
+      }
+    },
+    {
+      "policy": "P3",
+      "solution": {
+        "status": "optimal",
+        "epsilon_FWIT": 1943993.810755,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 66.12688994022758,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 128.0,
+          "INJECT8": 112.5
+        },
+        "realized": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 66.04272695987193,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 124.19355540684573,
+          "INJECT8": 107.26371763326415
+        },
+        "R": 539.9999999999818,
+        "FOPT": 501279.4685542743,
+        "FWIT": 1943993.810755,
+        "solver_gap": 2.6090423923696505e-16,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      "validation": {
+        "max_realized_residual": 0.0,
+        "R_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "requested_capacity_slack": 86.87311005977244,
+        "group_capacity_slack": 0.0,
+        "epsilon_slack": 0.0
+      }
+    },
+    {
+      "policy": "P4",
+      "solution": {
+        "status": "optimal",
+        "epsilon_FWIT": 2159936.010039,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 129.61618369477344,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 128.0,
+          "INJECT8": 112.5
+        },
+        "realized": {
+          "INJECT1": 77.95296773976405,
+          "INJECT2": 34.5,
+          "INJECT3": 128.0266822016647,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 124.23379170314182,
+          "INJECT8": 106.78655835536222
+        },
+        "R": 599.9999999999328,
+        "FOPT": 508845.3805874992,
+        "FWIT": 2159936.010039001,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      "validation": {
+        "max_realized_residual": 0.0,
+        "R_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "requested_capacity_slack": 23.38381630522656,
+        "group_capacity_slack": 0.0,
+        "epsilon_slack": -9.313225746154785e-10
+      }
+    },
+    {
+      "policy": "P5",
+      "solution": {
+        "status": "optimal",
+        "epsilon_FWIT": 2289501.32961,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 140.25,
+          "INJECT4": 34.5,
+          "INJECT5": 47.25,
+          "INJECT6": 59.5,
+          "INJECT7": 147.0,
+          "INJECT8": 93.5
+        },
+        "realized": {
+          "INJECT1": 77.25667993654223,
+          "INJECT2": 34.5,
+          "INJECT3": 137.99075990507114,
+          "INJECT4": 34.5,
+          "INJECT5": 47.25,
+          "INJECT6": 59.5,
+          "INJECT7": 141.99145880166728,
+          "INJECT8": 89.93877474418689
+        },
+        "R": 622.9276733874675,
+        "FOPT": 510307.9619739112,
+        "FWIT": 2242453.5469685597,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      "validation": {
+        "max_realized_residual": 0.0,
+        "R_residual": 0.0,
+        "FOPT_residual": 0.0,
+        "FWIT_residual": 0.0,
+        "requested_capacity_slack": 0.0,
+        "group_capacity_slack": 0.0,
+        "epsilon_slack": 47047.782641440164
+      }
+    }
+  ],
+  "infeasible_probe": {
+    "epsilon_FWIT": 0,
+    "result": {
+      "status": "infeasible",
+      "epsilon_FWIT": 0,
+      "requested": null,
+      "realized": null,
+      "R": null,
+      "FOPT": null,
+      "FWIT": null,
+      "solver_gap": null,
+      "regimes": null
+    }
+  },
+  "notes": [
+    "All policy solutions independently recomputed from public functions by solve.py.",
+    "No OPM, private reference, network, or physical simulation was used."
+  ]
+}

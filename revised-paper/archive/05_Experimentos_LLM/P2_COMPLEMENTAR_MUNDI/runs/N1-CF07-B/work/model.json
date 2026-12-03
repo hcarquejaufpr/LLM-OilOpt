@@ -1,0 +1,61 @@
+{
+  "schema": "p2-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize",
+  "objective": "FOPT = intercept + sum_i beta_i*(r_i-80)/20 + beta_Z2*PWL_Z2(Z)",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q_i": "continuous with public fixed value or domain",
+    "r_i,d_i,Q,R,Z,own_3": "continuous, defined by equations",
+    "t_i": "continuous nonnegative positive deficit for nonzero deficit models",
+    "h_i": "binary clipping branch for nonzero deficit models",
+    "lambda_fj": "nonnegative node weight for each PWL function f",
+    "segment_fk": "binary active segment for each PWL function f",
+    "y_i": "binary regime only if experimental_extension exists"
+  },
+  "base_constraints": [
+    "q_1=79.5; q_2..q_8 in public domains",
+    "sum_i q_i<=capacity_requested",
+    "Q=(sum_i q_i-600)/20; own_3=(q_3-80)/20",
+    "d_i=public layer1 expression with PWL own2_INJECT3 and Q2 where specified",
+    "r_i=q_i-max(d_i,0), represented by exact binary clipping",
+    "R=sum_i r_i; Z=(R-600)/20",
+    "FWIT=intercept+beta_Z*Z<=epsilon_FWIT"
+  ],
+  "pwl_encoding": {
+    "functions": ["own2_INJECT3", "Q2", "Z2"],
+    "constraints": [
+      "sum_k segment_k=1",
+      "sum_j lambda_j=1",
+      "x=sum_j node_j*lambda_j",
+      "value=sum_j value_j*lambda_j",
+      "lambda_j<=segment_(j-1)+segment_j, with absent indices zero"
+    ],
+    "extrapolation": false
+  },
+  "clipping_encoding": {
+    "bounds_usage": "public deficit_bounds used only as valid Big-M constants; not independent constraints",
+    "proof": "every published upper deficit bound is less than its well's minimum q, hence clip(d,0,q)=max(d,0)",
+    "constraints": [
+      "t_i>=0",
+      "t_i>=d_i",
+      "t_i<=d_i-L_i*(1-h_i)",
+      "t_i<=U_i*h_i",
+      "r_i=q_i-t_i"
+    ]
+  },
+  "conditional_experimental_extension": [
+    "q_i<=T+(u_i-T)*y_i",
+    "q_i>=l_i+(T-l_i)*y_i",
+    "sum_i y_i<=max_high_regimes",
+    "sum_i q_i over extension wells<=group_capacity"
+  ],
+  "excluded_from_feasible_set": [
+    "standalone deficit_bounds restrictions",
+    "standalone realized_bounds restrictions",
+    "WBHP"
+  ],
+  "output": ["status", "epsilon_FWIT", "requested", "realized", "R", "FOPT", "FWIT", "solver_gap", "regimes if applicable"]
+}

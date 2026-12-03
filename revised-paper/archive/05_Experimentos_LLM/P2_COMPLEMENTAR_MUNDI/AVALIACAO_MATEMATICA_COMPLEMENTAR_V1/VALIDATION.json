@@ -1,0 +1,125 @@
+{
+  "tests": [
+    {
+      "fixture": "correct_reference",
+      "expected_failure": null,
+      "detected": [],
+      "validation_pass": true
+    },
+    {
+      "fixture": "correct_auxiliary_M",
+      "expected_failure": null,
+      "detected": [],
+      "validation_pass": true
+    },
+    {
+      "fixture": "equivalent_objective_scaled",
+      "expected_failure": null,
+      "detected": [],
+      "validation_pass": true
+    },
+    {
+      "fixture": "equivalent_objective_hypograph",
+      "expected_failure": null,
+      "detected": [],
+      "validation_pass": true
+    },
+    {
+      "fixture": "capacity_implicit_in_PWL",
+      "expected_failure": null,
+      "detected": [],
+      "validation_pass": true
+    },
+    {
+      "fixture": "missing_capacity",
+      "expected_failure": "capacity",
+      "detected": [
+        "capacity"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "bad_domain",
+      "expected_failure": "domains",
+      "detected": [
+        "domains"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "missing_clip_equality",
+      "expected_failure": "clipping",
+      "detected": [
+        "clipping",
+        "pwl_sos2"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "missing_adjacency",
+      "expected_failure": "pwl_sos2",
+      "detected": [
+        "clipping",
+        "pwl_sos2"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "insufficient_BigM",
+      "expected_failure": "big_m",
+      "detected": [
+        "big_m"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "wrong_objective",
+      "expected_failure": "objective",
+      "detected": [
+        "objective"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "missing_FWIT",
+      "expected_failure": "fwit",
+      "detected": [
+        "fwit"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "correct_N2",
+      "expected_failure": null,
+      "detected": [],
+      "validation_pass": true
+    },
+    {
+      "fixture": "missing_N2_cardinality",
+      "expected_failure": "n2_cardinality",
+      "detected": [
+        "n2_cardinality"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "missing_N2_group",
+      "expected_failure": "n2_group",
+      "detected": [
+        "n2_group"
+      ],
+      "validation_pass": true
+    },
+    {
+      "fixture": "missing_N2_implication",
+      "expected_failure": "n2_regimes",
+      "detected": [
+        "n2_regimes",
+        "n2_cardinality"
+      ],
+      "validation_pass": true
+    }
+  ],
+  "all_pass": true,
+  "clipping_saturation_mutant_detected": true
+}

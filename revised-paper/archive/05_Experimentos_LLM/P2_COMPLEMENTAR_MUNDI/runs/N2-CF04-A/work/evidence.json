@@ -1,0 +1,293 @@
+{
+  "schema": "p2-experimental-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "model": "model.json",
+  "solver": {
+    "library": "scipy.optimize.milp",
+    "scipy_version": "1.18.1",
+    "python_version": "3.14.4",
+    "requested_relative_mip_gap": 1e-09
+  },
+  "candidate_results": {
+    "P1": {
+      "outcome": {
+        "status": "optimal",
+        "epsilon_FWIT": 1512109.412187,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 59.5,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 59.5,
+          "INJECT8": 60.0921639445651
+        },
+        "realized": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 57.90783605551505,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 59.5,
+          "INJECT8": 60.0921639445651
+        },
+        "R": 420.0000000000801,
+        "FOPT": 478838.35353625234,
+        "FWIT": 1512109.412187,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 0
+        }
+      },
+      "independent_recalculation": {
+        "R": 420.0000000000801,
+        "FOPT": 478838.3535362523,
+        "FWIT": 1512109.4121869998,
+        "maximum_realized_absolute_error": 3.552713678800501e-14,
+        "FOPT_absolute_error": 5.820766091346741e-11,
+        "FWIT_absolute_error": 2.3283064365386963e-10
+      },
+      "feasibility": {
+        "requested_capacity_slack": 214.40783605543493,
+        "experimental_group_capacity_slack": 120.9078360554349,
+        "high_regime_slack": 2,
+        "epsilon_slack": 2.3283064365386963e-10,
+        "domain_and_regime_valid": true
+      }
+    },
+    "P2": {
+      "outcome": {
+        "status": "optimal",
+        "epsilon_FWIT": 1728051.611471,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 59.5,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 70.98440359866359,
+          "INJECT8": 112.5
+        },
+        "realized": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 58.84785704607613,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 70.91011471065248,
+          "INJECT8": 107.7420282433023
+        },
+        "R": 480.00000000003087,
+        "FOPT": 491681.53876462363,
+        "FWIT": 1728051.611471,
+        "solver_gap": 1.1838488192930183e-16,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 1
+        }
+      },
+      "independent_recalculation": {
+        "R": 480.00000000003087,
+        "FOPT": 491681.5387646236,
+        "FWIT": 1728051.6114709997,
+        "maximum_realized_absolute_error": 5.684341886080802e-14,
+        "FOPT_absolute_error": 5.820766091346741e-11,
+        "FWIT_absolute_error": 2.3283064365386963e-10
+      },
+      "feasibility": {
+        "requested_capacity_slack": 150.51559640133644,
+        "experimental_group_capacity_slack": 57.01559640133641,
+        "high_regime_slack": 1,
+        "epsilon_slack": 2.3283064365386963e-10,
+        "domain_and_regime_valid": true
+      }
+    },
+    "P3": {
+      "outcome": {
+        "status": "optimal",
+        "epsilon_FWIT": 1943993.810755,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 66.12688994022751,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 128.0,
+          "INJECT8": 112.5
+        },
+        "realized": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 66.04272695987186,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 124.19355540684579,
+          "INJECT8": 107.26371763326415
+        },
+        "R": 539.9999999999817,
+        "FOPT": 501279.4685542743,
+        "FWIT": 1943993.810755,
+        "solver_gap": 1.1611818270024594e-16,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      "independent_recalculation": {
+        "R": 539.9999999999817,
+        "FOPT": 501279.46855427424,
+        "FWIT": 1943993.8107549995,
+        "maximum_realized_absolute_error": 5.684341886080802e-14,
+        "FOPT_absolute_error": 5.820766091346741e-11,
+        "FWIT_absolute_error": 4.656612873077393e-10
+      },
+      "feasibility": {
+        "requested_capacity_slack": 86.87311005977244,
+        "experimental_group_capacity_slack": 0.0,
+        "high_regime_slack": 0,
+        "epsilon_slack": 4.656612873077393e-10,
+        "domain_and_regime_valid": true
+      }
+    },
+    "P4": {
+      "outcome": {
+        "status": "optimal",
+        "epsilon_FWIT": 2159936.010039,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 129.61618369477304,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 128.0,
+          "INJECT8": 112.5
+        },
+        "realized": {
+          "INJECT1": 77.95296773976406,
+          "INJECT2": 34.5,
+          "INJECT3": 128.02668220166433,
+          "INJECT4": 34.5,
+          "INJECT5": 34.5,
+          "INJECT6": 59.5,
+          "INJECT7": 124.23379170314192,
+          "INJECT8": 106.78655835536222
+        },
+        "R": 599.9999999999326,
+        "FOPT": 508845.3805874992,
+        "FWIT": 2159936.010039,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      "independent_recalculation": {
+        "R": 599.9999999999325,
+        "FOPT": 508845.3805874992,
+        "FWIT": 2159936.0100389994,
+        "maximum_realized_absolute_error": 9.947598300641403e-14,
+        "FOPT_absolute_error": 0.0,
+        "FWIT_absolute_error": 4.656612873077393e-10
+      },
+      "feasibility": {
+        "requested_capacity_slack": 23.3838163052269,
+        "experimental_group_capacity_slack": 0.0,
+        "high_regime_slack": 0,
+        "epsilon_slack": 4.656612873077393e-10,
+        "domain_and_regime_valid": true
+      }
+    },
+    "P5": {
+      "outcome": {
+        "status": "optimal",
+        "epsilon_FWIT": 2289501.32961,
+        "requested": {
+          "INJECT1": 79.5,
+          "INJECT2": 34.5,
+          "INJECT3": 140.25,
+          "INJECT4": 34.5,
+          "INJECT5": 47.25,
+          "INJECT6": 59.5,
+          "INJECT7": 147.0,
+          "INJECT8": 93.5
+        },
+        "realized": {
+          "INJECT1": 77.25667993654223,
+          "INJECT2": 34.5,
+          "INJECT3": 137.99075990507114,
+          "INJECT4": 34.5,
+          "INJECT5": 47.25,
+          "INJECT6": 59.5,
+          "INJECT7": 141.99145880166728,
+          "INJECT8": 89.93877474418689
+        },
+        "R": 622.9276733874675,
+        "FOPT": 510307.9619739112,
+        "FWIT": 2242453.5469685597,
+        "solver_gap": 1.1406379137867182e-16,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      "independent_recalculation": {
+        "R": 622.9276733874675,
+        "FOPT": 510307.9619739112,
+        "FWIT": 2242453.5469685597,
+        "maximum_realized_absolute_error": 0.0,
+        "FOPT_absolute_error": 0.0,
+        "FWIT_absolute_error": 0.0
+      },
+      "feasibility": {
+        "requested_capacity_slack": 0.0,
+        "experimental_group_capacity_slack": 0.0,
+        "high_regime_slack": 0,
+        "epsilon_slack": 47047.782641440164,
+        "domain_and_regime_valid": true
+      }
+    }
+  },
+  "generation_outcomes": [
+    {
+      "step": "initial model.json serialization",
+      "status": "error",
+      "message": "JSON serialization rejected infinite default bounds"
+    },
+    {
+      "step": "model.json serialization after encoding infinite bounds as strings",
+      "status": "success"
+    }
+  ],
+  "verification_method": "Independent evaluation of public affine formulas, clipping, and linear interpolation at the reported requested rates; capacity, epsilon, domains, and regime checks.",
+  "interface_checks": [
+    {
+      "command": "python3 solve.py --epsilon 0 --output /work/infeasible_check.json",
+      "outcome": {
+        "status": "infeasible",
+        "epsilon_FWIT": 0.0,
+        "requested": null,
+        "realized": null,
+        "R": null,
+        "FOPT": null,
+        "FWIT": null,
+        "solver_gap": null,
+        "regimes": null,
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      }
+    }
+  ]
+}

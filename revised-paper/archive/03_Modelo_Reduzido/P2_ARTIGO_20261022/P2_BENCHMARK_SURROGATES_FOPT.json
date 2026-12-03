@@ -1,0 +1,51 @@
+{
+  "status": "SURROGATE_BENCHMARK_DEVELOPMENT_NOT_FROZEN",
+  "calibration_n": 39,
+  "development_validation_n": 12,
+  "p2_e2_used": false,
+  "methodological_basis": [
+    "Babaei & Pan 2016 - RBF vs other surrogates in water injection optimization",
+    "Chen et al. 2020 - RBF surrogate-assisted optimization on Egg Model"
+  ],
+  "selection_note": "E3 remains development. RBF is the principal candidate; polynomial RSM is the baseline. Final decision considers error, stability and later PWL/SOS2 integration.",
+  "candidates": [
+    {
+      "family": "RSM_quadratic_additive",
+      "hyperparameters": {},
+      "LOO": {
+        "MAE": 159.60998158902527,
+        "RMSE": 219.2261520208417,
+        "max_abs": 509.42104684130754,
+        "bias": 27.137866116525867
+      },
+      "E3": {
+        "MAE": 622.1502026586046,
+        "RMSE": 725.5428228378973,
+        "max_abs": 1401.7245286940597,
+        "bias": 622.1502026586046
+      },
+      "complexity": "low",
+      "milp_compatibility": "high_after_PWL"
+    },
+    {
+      "family": "RBF_cubic_standard",
+      "hyperparameters": {
+        "smoothing": 0.0
+      },
+      "LOO": {
+        "MAE": 50019.6067891355,
+        "RMSE": 118232.97692595022,
+        "max_abs": 374476.8996756659,
+        "bias": -40021.73886944235
+      },
+      "E3": {
+        "MAE": 108624.57852773632,
+        "RMSE": 117713.5530530469,
+        "max_abs": 153283.40397334017,
+        "bias": 108624.57852773632
+      },
+      "complexity": "medium",
+      "milp_compatibility": "medium_requires_PWL_or_secondary_surrogate"
+    }
+  ]
+}

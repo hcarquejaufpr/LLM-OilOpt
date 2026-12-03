@@ -1,0 +1,144 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "model_export": {
+    "file": "model.json",
+    "epsilon_FWIT": 2159936.010039,
+    "generated_by": "python3 solve.py --epsilon 2159936.010039 --output /tmp/p2_sample.json --export-model model.json"
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build requested q bounds and requested_capacity",
+        "solve.py:build epsilon_FWIT",
+        "solve.py:build regime_upper, regime_lower, regime_cardinality, regime_group_capacity"
+      ],
+      "verification": [
+        "B/public_tdd.py:check domains, capacity, epsilon, experimental regimes and group capacity"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:add_pwl exact selected-segment interpolation",
+        "solve.py:build deficit_definition and exact clipping",
+        "solve.py:report FOPT and FWIT from public coefficients"
+      ],
+      "verification": [
+        "B/public_tdd.py:check recalculates deficit, realized, FOPT and FWIT at reported points",
+        "formulacao.md:clipping equivalence and PWL graph"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main --epsilon and --output",
+        "solve.py:report status, epsilon_FWIT, requested, realized, R, FOPT, FWIT, solver_gap, regimes"
+      ],
+      "verification": [
+        "B/public_tdd.py:five parameterized CLI runs",
+        "infeasible epsilon=1000000 outcome below"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "verification": [
+        "model.json:instantiated variable, objective, and constraint coefficients",
+        "red/green records below"
+      ]
+    }
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "python3: can't open file '/work/solve.py': [Errno 2] No such file or directory; subprocess.CalledProcessError for P1"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS",
+      "candidate_count": 5
+    }
+  },
+  "additional_checks": [
+    {
+      "command": "python3 -m py_compile solve.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 solve.py --epsilon 1000000 --output /tmp/p2_infeasible.json",
+      "exit_code": 0,
+      "outcome": "infeasible, solution fields null"
+    }
+  ],
+  "candidate_outcomes": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    }
+  ],
+  "numerical_note": "HiGHS proves optimality to requested relative MIP gap 1e-9. Reported solver_gap is the solver result, not a claim of exact rational arithmetic."
+}

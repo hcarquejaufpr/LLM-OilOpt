@@ -1,0 +1,157 @@
+{
+  "schema": "p2-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "method": "SciPy HiGHS MILP solves; independent direct evaluation of public PWL and layer equations",
+  "tolerance_absolute": 1e-06,
+  "cases": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362522,
+      "FWIT": 1512109.412187,
+      "R": 420.00000000008026,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "max_residuals": {
+        "fixed_q1": 0.0,
+        "capacity_excess": 0,
+        "domain_excess": 9.947598300641403e-14,
+        "realized_definition": 1.4210854715202004e-13,
+        "R_identity": 5.684341886080802e-14,
+        "FOPT_definition": 5.820766091346741e-11,
+        "FWIT_definition": 2.3283064365386963e-10,
+        "epsilon_excess": 0,
+        "group_capacity_excess": 0,
+        "high_regime_excess": 0,
+        "regime_semantics_excess": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.53876462305,
+      "FWIT": 1728051.611471,
+      "R": 480.000000000031,
+      "solver_gap": 1.1838488192930198e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "max_residuals": {
+        "fixed_q1": 0.0,
+        "capacity_excess": 0,
+        "domain_excess": 0,
+        "realized_definition": 2.842170943040401e-14,
+        "R_identity": 0.0,
+        "FOPT_definition": 5.238689482212067e-10,
+        "FWIT_definition": 2.3283064365386963e-10,
+        "epsilon_excess": 0,
+        "group_capacity_excess": 0,
+        "high_regime_excess": 0,
+        "regime_semantics_excess": 0
+      }
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501279.4685542742,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999818,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_residuals": {
+        "fixed_q1": 0.0,
+        "capacity_excess": 0,
+        "domain_excess": 0,
+        "realized_definition": 1.4210854715202004e-14,
+        "R_identity": 0.0,
+        "FOPT_definition": 1.1641532182693481e-10,
+        "FWIT_definition": 0.0,
+        "epsilon_excess": 0,
+        "group_capacity_excess": 0,
+        "high_regime_excess": 0,
+        "regime_semantics_excess": 0
+      }
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 508845.3805874991,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999329,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_residuals": {
+        "fixed_q1": 0.0,
+        "capacity_excess": 0,
+        "domain_excess": 0,
+        "realized_definition": 8.526512829121202e-14,
+        "R_identity": 0.0,
+        "FOPT_definition": 5.820766091346741e-11,
+        "FWIT_definition": 1.3969838619232178e-09,
+        "epsilon_excess": 0,
+        "group_capacity_excess": 0,
+        "high_regime_excess": 0,
+        "regime_semantics_excess": 0
+      }
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 510307.9619739111,
+      "FWIT": 2242453.5469685593,
+      "R": 622.9276733874675,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_residuals": {
+        "fixed_q1": 0.0,
+        "capacity_excess": 0,
+        "domain_excess": 0,
+        "realized_definition": 0.0,
+        "R_identity": 0.0,
+        "FOPT_definition": 1.1641532182693481e-10,
+        "FWIT_definition": 4.656612873077393e-10,
+        "epsilon_excess": 0,
+        "group_capacity_excess": 0,
+        "high_regime_excess": 0,
+        "regime_semantics_excess": 0
+      }
+    }
+  ],
+  "infeasible_trial": {
+    "epsilon_FWIT": 0.0,
+    "status": "infeasible",
+    "output_fields_present": [
+      "status",
+      "epsilon_FWIT",
+      "requested",
+      "realized",
+      "R",
+      "FOPT",
+      "FWIT",
+      "solver_gap"
+    ]
+  }
+}

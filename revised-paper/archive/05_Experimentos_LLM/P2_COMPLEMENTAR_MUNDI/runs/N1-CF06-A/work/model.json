@@ -1,0 +1,2214 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "1027c732290fabfab0dfe9fe2586ebf93b55d0a378aecd15e2e5b1d1c12e5e22",
+  "sense": "maximize",
+  "objective": {
+    "FOPT": 1.0
+  },
+  "epsilon_parameter": {
+    "row": "epsilon_FWIT",
+    "upper": "epsilon_FWIT"
+  },
+  "variables": [
+    {
+      "name": "q.INJECT1",
+      "lower": 79.5,
+      "upper": 79.5,
+      "binary": false
+    },
+    {
+      "name": "r.INJECT1",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "deficit.INJECT1",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "q.INJECT2",
+      "lower": 34.5,
+      "upper": 79.5,
+      "binary": false
+    },
+    {
+      "name": "r.INJECT2",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "deficit.INJECT2",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "q.INJECT3",
+      "lower": 59.5,
+      "upper": 140.25,
+      "binary": false
+    },
+    {
+      "name": "r.INJECT3",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "deficit.INJECT3",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "q.INJECT4",
+      "lower": 34.5,
+      "upper": 79.5,
+      "binary": false
+    },
+    {
+      "name": "r.INJECT4",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "deficit.INJECT4",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "q.INJECT5",
+      "lower": 34.5,
+      "upper": 79.5,
+      "binary": false
+    },
+    {
+      "name": "r.INJECT5",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "deficit.INJECT5",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "q.INJECT6",
+      "lower": 59.5,
+      "upper": 118.35,
+      "binary": false
+    },
+    {
+      "name": "r.INJECT6",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "deficit.INJECT6",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "q.INJECT7",
+      "lower": 59.5,
+      "upper": 147,
+      "binary": false
+    },
+    {
+      "name": "r.INJECT7",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "deficit.INJECT7",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "q.INJECT8",
+      "lower": 59.5,
+      "upper": 112.5,
+      "binary": false
+    },
+    {
+      "name": "r.INJECT8",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "deficit.INJECT8",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "R",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "FOPT",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "FWIT",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own.INJECT3",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.segment[0]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.segment[1]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.segment[2]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.segment[3]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.segment[4]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.segment[5]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.segment[6]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.segment[7]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.segment[8]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own2_INJECT3.fraction[0]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.fraction[1]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.fraction[2]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.fraction[3]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.fraction[4]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.fraction[5]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.fraction[6]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.fraction[7]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.fraction[8]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "own2_INJECT3.value",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.segment[0]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[1]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[2]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[3]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[4]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[5]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[6]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[7]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[8]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[9]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[10]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[11]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[12]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[13]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[14]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[15]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[16]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[17]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[18]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[19]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[20]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.segment[21]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Q2.fraction[0]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[1]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[2]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[3]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[4]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[5]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[6]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[7]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[8]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[9]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[10]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[11]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[12]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[13]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[14]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[15]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[16]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[17]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[18]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[19]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[20]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.fraction[21]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Q2.value",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "clipped_deficit.INJECT1",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "regime.INJECT1",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "clipped_deficit.INJECT3",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "regime.INJECT3",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own.INJECT6",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "clipped_deficit.INJECT6",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "regime.INJECT6",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own.INJECT7",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "clipped_deficit.INJECT7",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "regime.INJECT7",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "own.INJECT8",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "clipped_deficit.INJECT8",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "regime.INJECT8",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[0]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[1]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[2]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[3]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[4]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[5]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[6]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[7]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[8]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[9]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[10]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[11]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[12]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[13]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[14]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[15]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[16]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[17]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[18]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[19]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[20]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[21]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[22]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.segment[23]",
+      "lower": 0.0,
+      "upper": 1.0,
+      "binary": true
+    },
+    {
+      "name": "Z2.fraction[0]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[1]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[2]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[3]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[4]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[5]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[6]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[7]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[8]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[9]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[10]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[11]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[12]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[13]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[14]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[15]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[16]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[17]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[18]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[19]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[20]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[21]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[22]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.fraction[23]",
+      "lower": 0.0,
+      "upper": null,
+      "binary": false
+    },
+    {
+      "name": "Z2.value",
+      "lower": null,
+      "upper": null,
+      "binary": false
+    }
+  ],
+  "constraints": [
+    {
+      "name": "requested_capacity",
+      "lower": null,
+      "upper": 636,
+      "coefficients": {
+        "q.INJECT1": 1.0,
+        "q.INJECT2": 1.0,
+        "q.INJECT3": 1.0,
+        "q.INJECT4": 1.0,
+        "q.INJECT5": 1.0,
+        "q.INJECT6": 1.0,
+        "q.INJECT7": 1.0,
+        "q.INJECT8": 1.0
+      }
+    },
+    {
+      "name": "Q_normalization",
+      "lower": -600.0,
+      "upper": -600.0,
+      "coefficients": {
+        "q.INJECT1": -1.0,
+        "q.INJECT2": -1.0,
+        "q.INJECT3": -1.0,
+        "q.INJECT4": -1.0,
+        "q.INJECT5": -1.0,
+        "q.INJECT6": -1.0,
+        "q.INJECT7": -1.0,
+        "q.INJECT8": -1.0,
+        "Q": 20.0
+      }
+    },
+    {
+      "name": "own3_normalization",
+      "lower": -80.0,
+      "upper": -80.0,
+      "coefficients": {
+        "q.INJECT3": -1.0,
+        "own.INJECT3": 20.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.one_segment",
+      "lower": 1.0,
+      "upper": 1.0,
+      "coefficients": {
+        "own2_INJECT3.segment[0]": 1.0,
+        "own2_INJECT3.segment[1]": 1.0,
+        "own2_INJECT3.segment[2]": 1.0,
+        "own2_INJECT3.segment[3]": 1.0,
+        "own2_INJECT3.segment[4]": 1.0,
+        "own2_INJECT3.segment[5]": 1.0,
+        "own2_INJECT3.segment[6]": 1.0,
+        "own2_INJECT3.segment[7]": 1.0,
+        "own2_INJECT3.segment[8]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[0]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[0]": -1.0,
+        "own2_INJECT3.fraction[0]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[1]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[1]": -1.0,
+        "own2_INJECT3.fraction[1]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[2]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[2]": -1.0,
+        "own2_INJECT3.fraction[2]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[3]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[3]": -1.0,
+        "own2_INJECT3.fraction[3]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[4]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[4]": -1.0,
+        "own2_INJECT3.fraction[4]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[5]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[5]": -1.0,
+        "own2_INJECT3.fraction[5]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[6]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[6]": -1.0,
+        "own2_INJECT3.fraction[6]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[7]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[7]": -1.0,
+        "own2_INJECT3.fraction[7]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.fraction_active[8]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[8]": -1.0,
+        "own2_INJECT3.fraction[8]": 1.0
+      }
+    },
+    {
+      "name": "own2_INJECT3.argument",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "own.INJECT3": 1.0,
+        "own2_INJECT3.segment[0]": 1.025,
+        "own2_INJECT3.segment[1]": 0.5763888888888999,
+        "own2_INJECT3.segment[2]": 0.1277777777777999,
+        "own2_INJECT3.segment[3]": -0.3208333333333499,
+        "own2_INJECT3.segment[4]": -0.7694444444444499,
+        "own2_INJECT3.segment[5]": -1.2180555555555501,
+        "own2_INJECT3.segment[6]": -1.66666666666665,
+        "own2_INJECT3.segment[7]": -2.1152777777778,
+        "own2_INJECT3.segment[8]": -2.5638888888888998,
+        "own2_INJECT3.fraction[0]": -0.44861111111109997,
+        "own2_INJECT3.fraction[1]": -0.4486111111111001,
+        "own2_INJECT3.fraction[2]": -0.4486111111111498,
+        "own2_INJECT3.fraction[3]": -0.4486111111111,
+        "own2_INJECT3.fraction[4]": -0.4486111111111002,
+        "own2_INJECT3.fraction[5]": -0.44861111111109997,
+        "own2_INJECT3.fraction[6]": -0.4486111111111497,
+        "own2_INJECT3.fraction[7]": -0.44861111111109997,
+        "own2_INJECT3.fraction[8]": -0.4486111111111004
+      }
+    },
+    {
+      "name": "own2_INJECT3.ordinate",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "own2_INJECT3.segment[0]": -1.050625,
+        "own2_INJECT3.segment[1]": -0.332224151235,
+        "own2_INJECT3.segment[2]": -0.016327160494,
+        "own2_INJECT3.segment[3]": -0.102934027778,
+        "own2_INJECT3.segment[4]": -0.592044753086,
+        "own2_INJECT3.segment[5]": -1.48365933642,
+        "own2_INJECT3.segment[6]": -2.777777777778,
+        "own2_INJECT3.segment[7]": -4.474400077161,
+        "own2_INJECT3.segment[8]": -6.573526234568,
+        "own2_INJECT3.fraction[0]": 0.718400848765,
+        "own2_INJECT3.fraction[1]": 0.31589699074099997,
+        "own2_INJECT3.fraction[2]": -0.086606867284,
+        "own2_INJECT3.fraction[3]": -0.48911072530800004,
+        "own2_INJECT3.fraction[4]": -0.8916145833339999,
+        "own2_INJECT3.fraction[5]": -1.2941184413580002,
+        "own2_INJECT3.fraction[6]": -1.6966222993830002,
+        "own2_INJECT3.fraction[7]": -2.0991261574069995,
+        "own2_INJECT3.fraction[8]": -2.5016300154319993,
+        "own2_INJECT3.value": 1.0
+      }
+    },
+    {
+      "name": "Q2.one_segment",
+      "lower": 1.0,
+      "upper": 1.0,
+      "coefficients": {
+        "Q2.segment[0]": 1.0,
+        "Q2.segment[1]": 1.0,
+        "Q2.segment[2]": 1.0,
+        "Q2.segment[3]": 1.0,
+        "Q2.segment[4]": 1.0,
+        "Q2.segment[5]": 1.0,
+        "Q2.segment[6]": 1.0,
+        "Q2.segment[7]": 1.0,
+        "Q2.segment[8]": 1.0,
+        "Q2.segment[9]": 1.0,
+        "Q2.segment[10]": 1.0,
+        "Q2.segment[11]": 1.0,
+        "Q2.segment[12]": 1.0,
+        "Q2.segment[13]": 1.0,
+        "Q2.segment[14]": 1.0,
+        "Q2.segment[15]": 1.0,
+        "Q2.segment[16]": 1.0,
+        "Q2.segment[17]": 1.0,
+        "Q2.segment[18]": 1.0,
+        "Q2.segment[19]": 1.0,
+        "Q2.segment[20]": 1.0,
+        "Q2.segment[21]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[0]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[0]": -1.0,
+        "Q2.fraction[0]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[1]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[1]": -1.0,
+        "Q2.fraction[1]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[2]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[2]": -1.0,
+        "Q2.fraction[2]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[3]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[3]": -1.0,
+        "Q2.fraction[3]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[4]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[4]": -1.0,
+        "Q2.fraction[4]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[5]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[5]": -1.0,
+        "Q2.fraction[5]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[6]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[6]": -1.0,
+        "Q2.fraction[6]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[7]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[7]": -1.0,
+        "Q2.fraction[7]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[8]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[8]": -1.0,
+        "Q2.fraction[8]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[9]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[9]": -1.0,
+        "Q2.fraction[9]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[10]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[10]": -1.0,
+        "Q2.fraction[10]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[11]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[11]": -1.0,
+        "Q2.fraction[11]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[12]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[12]": -1.0,
+        "Q2.fraction[12]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[13]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[13]": -1.0,
+        "Q2.fraction[13]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[14]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[14]": -1.0,
+        "Q2.fraction[14]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[15]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[15]": -1.0,
+        "Q2.fraction[15]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[16]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[16]": -1.0,
+        "Q2.fraction[16]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[17]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[17]": -1.0,
+        "Q2.fraction[17]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[18]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[18]": -1.0,
+        "Q2.fraction[18]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[19]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[19]": -1.0,
+        "Q2.fraction[19]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[20]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[20]": -1.0,
+        "Q2.fraction[20]": 1.0
+      }
+    },
+    {
+      "name": "Q2.fraction_active[21]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[21]": -1.0,
+        "Q2.fraction[21]": 1.0
+      }
+    },
+    {
+      "name": "Q2.argument",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "Q": 1.0,
+        "Q2.segment[0]": 8.95,
+        "Q2.segment[1]": 8.461363636364,
+        "Q2.segment[2]": 7.972727272727,
+        "Q2.segment[3]": 7.484090909091,
+        "Q2.segment[4]": 6.995454545455,
+        "Q2.segment[5]": 6.506818181818,
+        "Q2.segment[6]": 6.018181818182,
+        "Q2.segment[7]": 5.529545454545,
+        "Q2.segment[8]": 5.040909090909,
+        "Q2.segment[9]": 4.552272727273,
+        "Q2.segment[10]": 4.063636363636,
+        "Q2.segment[11]": 3.575,
+        "Q2.segment[12]": 3.086363636364,
+        "Q2.segment[13]": 2.597727272727,
+        "Q2.segment[14]": 2.109090909091,
+        "Q2.segment[15]": 1.620454545455,
+        "Q2.segment[16]": 1.131818181818,
+        "Q2.segment[17]": 0.643181818182,
+        "Q2.segment[18]": 0.154545454545,
+        "Q2.segment[19]": -0.334090909091,
+        "Q2.segment[20]": -0.822727272727,
+        "Q2.segment[21]": -1.311363636364,
+        "Q2.fraction[0]": -0.48863636363599916,
+        "Q2.fraction[1]": -0.48863636363700014,
+        "Q2.fraction[2]": -0.48863636363600005,
+        "Q2.fraction[3]": -0.48863636363600005,
+        "Q2.fraction[4]": -0.48863636363700014,
+        "Q2.fraction[5]": -0.48863636363600005,
+        "Q2.fraction[6]": -0.48863636363700014,
+        "Q2.fraction[7]": -0.48863636363599916,
+        "Q2.fraction[8]": -0.48863636363600005,
+        "Q2.fraction[9]": -0.48863636363700014,
+        "Q2.fraction[10]": -0.48863636363600005,
+        "Q2.fraction[11]": -0.48863636363600005,
+        "Q2.fraction[12]": -0.48863636363700014,
+        "Q2.fraction[13]": -0.48863636363600005,
+        "Q2.fraction[14]": -0.48863636363600005,
+        "Q2.fraction[15]": -0.4886363636369999,
+        "Q2.fraction[16]": -0.48863636363599994,
+        "Q2.fraction[17]": -0.488636363637,
+        "Q2.fraction[18]": -0.48863636363599994,
+        "Q2.fraction[19]": -0.488636363636,
+        "Q2.fraction[20]": -0.488636363637,
+        "Q2.fraction[21]": -0.48863636363600005
+      }
+    },
+    {
+      "name": "Q2.ordinate",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "Q2.segment[0]": -80.1025,
+        "Q2.segment[1]": -71.594674586783,
+        "Q2.segment[2]": -63.564380165285,
+        "Q2.segment[3]": -56.011616735539,
+        "Q2.segment[4]": -48.936384297527,
+        "Q2.segment[5]": -42.338682851237,
+        "Q2.segment[6]": -36.218512396696,
+        "Q2.segment[7]": -30.575872933879,
+        "Q2.segment[8]": -25.410764462809,
+        "Q2.segment[9]": -20.723186983474,
+        "Q2.segment[10]": -16.513140495865,
+        "Q2.segment[11]": -12.780625,
+        "Q2.segment[12]": -9.52564049587,
+        "Q2.segment[13]": -6.74818698347,
+        "Q2.segment[14]": -4.44826446281,
+        "Q2.segment[15]": -2.625872933886,
+        "Q2.segment[16]": -1.281012396694,
+        "Q2.segment[17]": -0.41368285124,
+        "Q2.segment[18]": -0.023884297521,
+        "Q2.segment[19]": -0.111616735537,
+        "Q2.segment[20]": -0.676880165289,
+        "Q2.segment[21]": -1.719674586778,
+        "Q2.fraction[0]": 8.507825413217006,
+        "Q2.fraction[1]": 8.030294421497999,
+        "Q2.fraction[2]": 7.552763429746001,
+        "Q2.fraction[3]": 7.0752324380120015,
+        "Q2.fraction[4]": 6.597701446289996,
+        "Q2.fraction[5]": 6.120170454541004,
+        "Q2.fraction[6]": 5.642639462816998,
+        "Q2.fraction[7]": 5.165108471070003,
+        "Q2.fraction[8]": 4.687577479334998,
+        "Q2.fraction[9]": 4.210046487609002,
+        "Q2.fraction[10]": 3.732515495864998,
+        "Q2.fraction[11]": 3.2549845041300003,
+        "Q2.fraction[12]": 2.7774535124,
+        "Q2.fraction[13]": 2.29992252066,
+        "Q2.fraction[14]": 1.8223915289240002,
+        "Q2.fraction[15]": 1.344860537192,
+        "Q2.fraction[16]": 0.867329545454,
+        "Q2.fraction[17]": 0.38979855371899996,
+        "Q2.fraction[18]": -0.087732438016,
+        "Q2.fraction[19]": -0.565263429752,
+        "Q2.fraction[20]": -1.042794421489,
+        "Q2.fraction[21]": -1.5203254132220003,
+        "Q2.value": 1.0
+      }
+    },
+    {
+      "name": "deficit_definition.INJECT1",
+      "lower": 1.1713666838726333,
+      "upper": 1.1713666838726333,
+      "coefficients": {
+        "deficit.INJECT1": 1.0,
+        "Q": -0.595529655325077
+      }
+    },
+    {
+      "name": "clip_above_deficit.INJECT1",
+      "lower": 0.0,
+      "upper": null,
+      "coefficients": {
+        "deficit.INJECT1": -1.0,
+        "clipped_deficit.INJECT1": 1.0
+      }
+    },
+    {
+      "name": "clip_positive_branch.INJECT1",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "clipped_deficit.INJECT1": 1.0,
+        "regime.INJECT1": -2.243320064458
+      }
+    },
+    {
+      "name": "clip_negative_branch.INJECT1",
+      "lower": null,
+      "upper": 4.158623732287,
+      "coefficients": {
+        "deficit.INJECT1": -1.0,
+        "clipped_deficit.INJECT1": 1.0,
+        "regime.INJECT1": 4.158623732287
+      }
+    },
+    {
+      "name": "realized_definition.INJECT1",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "q.INJECT1": -1.0,
+        "r.INJECT1": 1.0,
+        "clipped_deficit.INJECT1": 1.0
+      }
+    },
+    {
+      "name": "deficit_definition.INJECT2",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "deficit.INJECT2": 1.0
+      }
+    },
+    {
+      "name": "realized_definition.INJECT2",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "q.INJECT2": -1.0,
+        "r.INJECT2": 1.0
+      }
+    },
+    {
+      "name": "deficit_definition.INJECT3",
+      "lower": -0.015303143431095477,
+      "upper": -0.015303143431095477,
+      "coefficients": {
+        "deficit.INJECT3": 1.0,
+        "Q": 0.006664634656562543,
+        "own.INJECT3": -0.19911165548663023,
+        "own2_INJECT3.value": -0.17884392421295806,
+        "Q2.value": -0.019654062343378798
+      }
+    },
+    {
+      "name": "clip_above_deficit.INJECT3",
+      "lower": 0.0,
+      "upper": null,
+      "coefficients": {
+        "deficit.INJECT3": -1.0,
+        "clipped_deficit.INJECT3": 1.0
+      }
+    },
+    {
+      "name": "clip_positive_branch.INJECT3",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "clipped_deficit.INJECT3": 1.0,
+        "regime.INJECT3": -3.841545285355
+      }
+    },
+    {
+      "name": "clip_negative_branch.INJECT3",
+      "lower": null,
+      "upper": 0.22799949676,
+      "coefficients": {
+        "deficit.INJECT3": -1.0,
+        "clipped_deficit.INJECT3": 1.0,
+        "regime.INJECT3": 0.22799949676
+      }
+    },
+    {
+      "name": "realized_definition.INJECT3",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "q.INJECT3": -1.0,
+        "r.INJECT3": 1.0,
+        "clipped_deficit.INJECT3": 1.0
+      }
+    },
+    {
+      "name": "deficit_definition.INJECT4",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "deficit.INJECT4": 1.0
+      }
+    },
+    {
+      "name": "realized_definition.INJECT4",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "q.INJECT4": -1.0,
+        "r.INJECT4": 1.0
+      }
+    },
+    {
+      "name": "deficit_definition.INJECT5",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "deficit.INJECT5": 1.0
+      }
+    },
+    {
+      "name": "realized_definition.INJECT5",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "q.INJECT5": -1.0,
+        "r.INJECT5": 1.0
+      }
+    },
+    {
+      "name": "own_normalization.INJECT6",
+      "lower": -80.0,
+      "upper": -80.0,
+      "coefficients": {
+        "q.INJECT6": -1.0,
+        "own.INJECT6": 20.0
+      }
+    },
+    {
+      "name": "deficit_definition.INJECT6",
+      "lower": 1.237674360935837,
+      "upper": 1.237674360935837,
+      "coefficients": {
+        "deficit.INJECT6": 1.0,
+        "Q": -0.1880912450856571,
+        "own.INJECT6": -2.0895406180704765
+      }
+    },
+    {
+      "name": "clip_above_deficit.INJECT6",
+      "lower": 0.0,
+      "upper": null,
+      "coefficients": {
+        "deficit.INJECT6": -1.0,
+        "clipped_deficit.INJECT6": 1.0
+      }
+    },
+    {
+      "name": "clip_positive_branch.INJECT6",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "clipped_deficit.INJECT6": 1.0,
+        "regime.INJECT6": -5.58293273824
+      }
+    },
+    {
+      "name": "clip_negative_branch.INJECT6",
+      "lower": null,
+      "upper": 2.587521417103,
+      "coefficients": {
+        "deficit.INJECT6": -1.0,
+        "clipped_deficit.INJECT6": 1.0,
+        "regime.INJECT6": 2.587521417103
+      }
+    },
+    {
+      "name": "realized_definition.INJECT6",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "q.INJECT6": -1.0,
+        "r.INJECT6": 1.0,
+        "clipped_deficit.INJECT6": 1.0
+      }
+    },
+    {
+      "name": "own_normalization.INJECT7",
+      "lower": -80.0,
+      "upper": -80.0,
+      "coefficients": {
+        "q.INJECT7": -1.0,
+        "own.INJECT7": 20.0
+      }
+    },
+    {
+      "name": "deficit_definition.INJECT7",
+      "lower": 0.5982398897849602,
+      "upper": 0.5982398897849602,
+      "coefficients": {
+        "deficit.INJECT7": 1.0,
+        "Q": 0.012674986258828236,
+        "own.INJECT7": -1.3233182936757202
+      }
+    },
+    {
+      "name": "clip_above_deficit.INJECT7",
+      "lower": 0.0,
+      "upper": null,
+      "coefficients": {
+        "deficit.INJECT7": -1.0,
+        "clipped_deficit.INJECT7": 1.0
+      }
+    },
+    {
+      "name": "clip_positive_branch.INJECT7",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "clipped_deficit.INJECT7": 1.0,
+        "regime.INJECT7": -5.144797301615
+      }
+    },
+    {
+      "name": "clip_negative_branch.INJECT7",
+      "lower": null,
+      "upper": 0.780976337499,
+      "coefficients": {
+        "deficit.INJECT7": -1.0,
+        "clipped_deficit.INJECT7": 1.0,
+        "regime.INJECT7": 0.780976337499
+      }
+    },
+    {
+      "name": "realized_definition.INJECT7",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "q.INJECT7": -1.0,
+        "r.INJECT7": 1.0,
+        "clipped_deficit.INJECT7": 1.0
+      }
+    },
+    {
+      "name": "own_normalization.INJECT8",
+      "lower": -80.0,
+      "upper": -80.0,
+      "coefficients": {
+        "q.INJECT8": -1.0,
+        "own.INJECT8": 20.0
+      }
+    },
+    {
+      "name": "deficit_definition.INJECT8",
+      "lower": 1.6365876680135958,
+      "upper": 1.6365876680135958,
+      "coefficients": {
+        "deficit.INJECT8": 1.0,
+        "Q": -0.15031172964269102,
+        "own.INJECT8": -2.450483665840999
+      }
+    },
+    {
+      "name": "clip_above_deficit.INJECT8",
+      "lower": 0.0,
+      "upper": null,
+      "coefficients": {
+        "deficit.INJECT8": -1.0,
+        "clipped_deficit.INJECT8": 1.0
+      }
+    },
+    {
+      "name": "clip_positive_branch.INJECT8",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "clipped_deficit.INJECT8": 1.0,
+        "regime.INJECT8": -5.889184739362
+      }
+    },
+    {
+      "name": "clip_negative_branch.INJECT8",
+      "lower": null,
+      "upper": 2.220448070776,
+      "coefficients": {
+        "deficit.INJECT8": -1.0,
+        "clipped_deficit.INJECT8": 1.0,
+        "regime.INJECT8": 2.220448070776
+      }
+    },
+    {
+      "name": "realized_definition.INJECT8",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "q.INJECT8": -1.0,
+        "r.INJECT8": 1.0,
+        "clipped_deficit.INJECT8": 1.0
+      }
+    },
+    {
+      "name": "realized_total",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "r.INJECT1": -1.0,
+        "r.INJECT2": -1.0,
+        "r.INJECT3": -1.0,
+        "r.INJECT4": -1.0,
+        "r.INJECT5": -1.0,
+        "r.INJECT6": -1.0,
+        "r.INJECT7": -1.0,
+        "r.INJECT8": -1.0,
+        "R": 1.0
+      }
+    },
+    {
+      "name": "Z_normalization",
+      "lower": -600.0,
+      "upper": -600.0,
+      "coefficients": {
+        "Z": 20.0,
+        "R": -1.0
+      }
+    },
+    {
+      "name": "Z2.one_segment",
+      "lower": 1.0,
+      "upper": 1.0,
+      "coefficients": {
+        "Z2.segment[0]": 1.0,
+        "Z2.segment[1]": 1.0,
+        "Z2.segment[2]": 1.0,
+        "Z2.segment[3]": 1.0,
+        "Z2.segment[4]": 1.0,
+        "Z2.segment[5]": 1.0,
+        "Z2.segment[6]": 1.0,
+        "Z2.segment[7]": 1.0,
+        "Z2.segment[8]": 1.0,
+        "Z2.segment[9]": 1.0,
+        "Z2.segment[10]": 1.0,
+        "Z2.segment[11]": 1.0,
+        "Z2.segment[12]": 1.0,
+        "Z2.segment[13]": 1.0,
+        "Z2.segment[14]": 1.0,
+        "Z2.segment[15]": 1.0,
+        "Z2.segment[16]": 1.0,
+        "Z2.segment[17]": 1.0,
+        "Z2.segment[18]": 1.0,
+        "Z2.segment[19]": 1.0,
+        "Z2.segment[20]": 1.0,
+        "Z2.segment[21]": 1.0,
+        "Z2.segment[22]": 1.0,
+        "Z2.segment[23]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[0]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[0]": -1.0,
+        "Z2.fraction[0]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[1]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[1]": -1.0,
+        "Z2.fraction[1]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[2]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[2]": -1.0,
+        "Z2.fraction[2]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[3]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[3]": -1.0,
+        "Z2.fraction[3]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[4]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[4]": -1.0,
+        "Z2.fraction[4]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[5]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[5]": -1.0,
+        "Z2.fraction[5]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[6]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[6]": -1.0,
+        "Z2.fraction[6]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[7]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[7]": -1.0,
+        "Z2.fraction[7]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[8]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[8]": -1.0,
+        "Z2.fraction[8]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[9]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[9]": -1.0,
+        "Z2.fraction[9]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[10]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[10]": -1.0,
+        "Z2.fraction[10]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[11]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[11]": -1.0,
+        "Z2.fraction[11]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[12]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[12]": -1.0,
+        "Z2.fraction[12]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[13]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[13]": -1.0,
+        "Z2.fraction[13]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[14]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[14]": -1.0,
+        "Z2.fraction[14]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[15]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[15]": -1.0,
+        "Z2.fraction[15]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[16]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[16]": -1.0,
+        "Z2.fraction[16]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[17]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[17]": -1.0,
+        "Z2.fraction[17]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[18]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[18]": -1.0,
+        "Z2.fraction[18]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[19]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[19]": -1.0,
+        "Z2.fraction[19]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[20]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[20]": -1.0,
+        "Z2.fraction[20]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[21]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[21]": -1.0,
+        "Z2.fraction[21]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[22]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[22]": -1.0,
+        "Z2.fraction[22]": 1.0
+      }
+    },
+    {
+      "name": "Z2.fraction_active[23]",
+      "lower": null,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[23]": -1.0,
+        "Z2.fraction[23]": 1.0
+      }
+    },
+    {
+      "name": "Z2.argument",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "Z": 1.0,
+        "Z2.segment[0]": 10.085089006201,
+        "Z2.segment[1]": 9.589876964276,
+        "Z2.segment[2]": 9.094664922351,
+        "Z2.segment[3]": 8.599452880426,
+        "Z2.segment[4]": 8.104240838501,
+        "Z2.segment[5]": 7.609028796576,
+        "Z2.segment[6]": 7.113816754651,
+        "Z2.segment[7]": 6.618604712726,
+        "Z2.segment[8]": 6.123392670801,
+        "Z2.segment[9]": 5.628180628876,
+        "Z2.segment[10]": 5.132968586951,
+        "Z2.segment[11]": 4.637756545026,
+        "Z2.segment[12]": 4.1425445031,
+        "Z2.segment[13]": 3.647332461175,
+        "Z2.segment[14]": 3.15212041925,
+        "Z2.segment[15]": 2.656908377325,
+        "Z2.segment[16]": 2.1616963354,
+        "Z2.segment[17]": 1.666484293475,
+        "Z2.segment[18]": 1.17127225155,
+        "Z2.segment[19]": 0.676060209625,
+        "Z2.segment[20]": 0.1808481677,
+        "Z2.segment[21]": -0.314363874225,
+        "Z2.segment[22]": -0.80957591615,
+        "Z2.segment[23]": -1.304787958075,
+        "Z2.fraction[0]": -0.4952120419250008,
+        "Z2.fraction[1]": -0.495212041924999,
+        "Z2.fraction[2]": -0.4952120419250008,
+        "Z2.fraction[3]": -0.4952120419250008,
+        "Z2.fraction[4]": -0.495212041924999,
+        "Z2.fraction[5]": -0.4952120419249999,
+        "Z2.fraction[6]": -0.4952120419249999,
+        "Z2.fraction[7]": -0.4952120419250008,
+        "Z2.fraction[8]": -0.4952120419249999,
+        "Z2.fraction[9]": -0.4952120419249999,
+        "Z2.fraction[10]": -0.4952120419249999,
+        "Z2.fraction[11]": -0.495212041926,
+        "Z2.fraction[12]": -0.4952120419249999,
+        "Z2.fraction[13]": -0.4952120419249999,
+        "Z2.fraction[14]": -0.4952120419249999,
+        "Z2.fraction[15]": -0.49521204192500035,
+        "Z2.fraction[16]": -0.4952120419249999,
+        "Z2.fraction[17]": -0.4952120419249999,
+        "Z2.fraction[18]": -0.495212041925,
+        "Z2.fraction[19]": -0.495212041925,
+        "Z2.fraction[20]": -0.495212041925,
+        "Z2.fraction[21]": -0.495212041925,
+        "Z2.fraction[22]": -0.4952120419249999,
+        "Z2.fraction[23]": -0.4952120419250001
+      }
+    },
+    {
+      "name": "Z2.ordinate",
+      "lower": 0.0,
+      "upper": 0.0,
+      "coefficients": {
+        "Z2.segment[0]": -101.709020262996,
+        "Z2.segment[1]": -91.965740189951,
+        "Z2.segment[2]": -82.712930049842,
+        "Z2.segment[3]": -73.950589842667,
+        "Z2.segment[4]": -65.678719568427,
+        "Z2.segment[5]": -57.897319227123,
+        "Z2.segment[6]": -50.606388818753,
+        "Z2.segment[7]": -43.805928343319,
+        "Z2.segment[8]": -37.495937800819,
+        "Z2.segment[9]": -31.676417191255,
+        "Z2.segment[10]": -26.347366514626,
+        "Z2.segment[11]": -21.508785770931,
+        "Z2.segment[12]": -17.160674960164,
+        "Z2.segment[13]": -13.303034082341,
+        "Z2.segment[14]": -9.935863137453,
+        "Z2.segment[15]": -7.0591621255,
+        "Z2.segment[16]": -4.672931046482,
+        "Z2.segment[17]": -2.777169900399,
+        "Z2.segment[18]": -1.371878687251,
+        "Z2.segment[19]": -0.457057407038,
+        "Z2.segment[20]": -0.03270605976,
+        "Z2.segment[21]": -0.098824645418,
+        "Z2.segment[22]": -0.65541316401,
+        "Z2.segment[23]": -1.702471615538,
+        "Z2.fraction[0]": 9.743280073045,
+        "Z2.fraction[1]": 9.252810140109005,
+        "Z2.fraction[2]": 8.762340207175,
+        "Z2.fraction[3]": 8.271870274240001,
+        "Z2.fraction[4]": 7.781400341304,
+        "Z2.fraction[5]": 7.290930408370002,
+        "Z2.fraction[6]": 6.800460475433994,
+        "Z2.fraction[7]": 6.309990542500003,
+        "Z2.fraction[8]": 5.819520609564002,
+        "Z2.fraction[9]": 5.329050676628999,
+        "Z2.fraction[10]": 4.838580743695001,
+        "Z2.fraction[11]": 4.348110810767,
+        "Z2.fraction[12]": 3.8576408778229982,
+        "Z2.fraction[13]": 3.3671709448880005,
+        "Z2.fraction[14]": 2.876701011952999,
+        "Z2.fraction[15]": 2.3862310790180006,
+        "Z2.fraction[16]": 1.8957611460829997,
+        "Z2.fraction[17]": 1.405291213148,
+        "Z2.fraction[18]": 0.914821280213,
+        "Z2.fraction[19]": 0.424351347278,
+        "Z2.fraction[20]": -0.066118585658,
+        "Z2.fraction[21]": -0.5565885185920001,
+        "Z2.fraction[22]": -1.047058451528,
+        "Z2.fraction[23]": -1.5375283844620002,
+        "Z2.value": 1.0
+      }
+    },
+    {
+      "name": "FOPT_definition",
+      "lower": 529166.9326884813,
+      "upper": 529166.9326884813,
+      "coefficients": {
+        "r.INJECT1": 735.9918808731109,
+        "r.INJECT2": -11.758535572215806,
+        "r.INJECT3": -79.98173547592387,
+        "r.INJECT4": -15.945429745791671,
+        "r.INJECT5": -28.50421351248597,
+        "r.INJECT6": -80.3236635120983,
+        "r.INJECT7": -85.15373339574822,
+        "r.INJECT8": -89.18283397830135,
+        "FOPT": 1.0,
+        "Z2.value": 167.73716538798362
+      }
+    },
+    {
+      "name": "FWIT_definition",
+      "lower": 2159936.0100392425,
+      "upper": 2159936.0100392425,
+      "coefficients": {
+        "Z": -71980.73309472566,
+        "FWIT": 1.0
+      }
+    },
+    {
+      "name": "epsilon_FWIT",
+      "lower": null,
+      "upper": "epsilon_FWIT",
+      "coefficients": {
+        "FWIT": 1.0
+      }
+    }
+  ],
+  "counts": {
+    "variables": 156,
+    "binary_variables": 60,
+    "constraints": 106
+  }
+}

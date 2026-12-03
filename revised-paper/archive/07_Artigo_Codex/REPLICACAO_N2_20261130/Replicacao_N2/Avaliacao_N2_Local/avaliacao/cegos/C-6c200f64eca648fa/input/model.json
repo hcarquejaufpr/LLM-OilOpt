@@ -1,0 +1,67 @@
+{
+  "schema": "p2-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize public FOPT; implementation minimizes -FOPT/1000, omitting only objective constant",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "requested": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "realized": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "regimes": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "pwl_segments": {
+      "own2_INJECT3": 9,
+      "Q2": 22,
+      "Z2": 24
+    },
+    "total": 150,
+    "binary": 63,
+    "constraints": 105
+  },
+  "formulation": {
+    "requested_capacity": "sum(q_i) <= 636",
+    "deficit": "public layer1 affine expression with exact PWL own2_INJECT3 and Q2",
+    "clipping": "c=max(0,d); valid because each public deficit upper bound is below its minimum q; Big-M from deficit_bounds only",
+    "realized": "r_i=q_i-c_i",
+    "pwl": "one active segment; interpolation fraction within active segment; no extrapolation",
+    "FWIT": "public affine function of Z, bounded above by epsilon_FWIT",
+    "FOPT": "public affine function of normalized realized rates and exact PWL Z2",
+    "experimental": "threshold 90 for INJECT6-8, at most two high regimes, group requested capacity 300",
+    "auxiliary_bounds": "deficit_bounds for valid Big-M only; realized_bounds not imposed",
+    "external_WBHP": "excluded from MILP"
+  },
+  "output_fields": [
+    "status",
+    "epsilon_FWIT",
+    "requested",
+    "realized",
+    "R",
+    "FOPT",
+    "FWIT",
+    "solver_gap",
+    "regimes"
+  ]
+}

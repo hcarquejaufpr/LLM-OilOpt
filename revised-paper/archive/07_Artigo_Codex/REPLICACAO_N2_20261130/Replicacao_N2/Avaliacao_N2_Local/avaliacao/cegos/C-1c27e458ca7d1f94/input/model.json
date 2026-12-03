@@ -1,0 +1,38 @@
+{
+  "schema": "p2-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "objective": "maximize layer2.FOPT on realized rates and exact PWL(Z2)",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q": "requested rates, fixed/domain bounds from decision_variables",
+    "d": "layer1 deficits, free variables determined by equalities",
+    "t": "max(d,0), exact binary disjunction",
+    "c": "min(t,q), exact binary disjunction",
+    "r": "q-c, free variables determined by equality",
+    "Q_own_Z": "normalized features determined by equalities",
+    "lambda_segment": "adjacent-node convex combinations for each public PWL graph",
+    "regimes": "binary values for INJECT6, INJECT7, INJECT8"
+  },
+  "constraints": [
+    "q1=79.5 and q2..q8 in public domains",
+    "sum(q)<=636",
+    "d_i=layer1_deficit_models_i(Q,own_i,PWL(own2),PWL(Q2))",
+    "r_i=q_i-min(q_i,max(d_i,0))",
+    "FWIT<=epsilon_FWIT",
+    "q6+q7+q8<=300",
+    "sum(regimes)<=2",
+    "regime y=0 implies q<=90; y=1 implies q>=90"
+  ],
+  "pwl": {
+    "functions": ["own2_INJECT3", "Q2", "Z2"],
+    "representation": "one selected adjacent segment; lambda weights sum to 1; x and value interpolate public nodes; no extrapolation"
+  },
+  "clipping": {
+    "representation": "two exact binary disjunctions per well: t=max(d,0), c=min(t,q)",
+    "big_m": "derived from public deficit_bounds and q domains with 1e-5 numeric margin",
+    "auxiliary_bounds_as_constraints": false
+  },
+  "excluded": ["WBHP constraint", "quadratic replacement of PWL", "reserved data", "OPM simulation"],
+  "output_R": "sum of realized rates"
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build q fixed/domains and capacity row",
+        "solve.py:build FWIT epsilon row",
+        "solve.py:build r equations"
+      ],
+      "tests": [
+        "B/public_tdd.py:check fixed, domains, capacity, realized, FWIT"
+      ],
+      "result": "pass"
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:pwl exact segment interpolation",
+        "solve.py:build layer1 deficit and clip disjunction",
+        "solve.py:build layer2 objective and FWIT",
+        "solve.py:verify independent function evaluation"
+      ],
+      "tests": [
+        "B/public_tdd.py:check independent interpolation, clipping, FOPT, FWIT"
+      ],
+      "result": "pass"
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main --epsilon and --output",
+        "solve.py:main JSON fields and solver gap"
+      ],
+      "tests": [
+        "B/public_tdd.py:five public epsilon candidates",
+        "infeasible epsilon 1000000"
+      ],
+      "result": "pass"
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md:full mathematical formulation and feasible-set argument",
+        "model.json:machine-readable encoding inventory",
+        "evidence.json:trace and test outcomes"
+      ],
+      "tests": [
+        "B/public_tdd.py red/green cycle"
+      ],
+      "result": "pass"
+    }
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observation": "python3: can't open file '/work/solve.py': [Errno 2] No such file or directory"
+    },
+    "green_initial": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    },
+    "green_final": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "candidate_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.3535362523,
+      "FWIT": 1512109.412187,
+      "R": 420.00000000008015,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "R": 480.0000000000309,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501313.86435013387,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999818,
+      "solver_gap": 5.224528605465032e-16
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 509075.0252478579,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999326,
+      "solver_gap": 2.897069931537641e-15
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 511016.7262163001,
+      "FWIT": 2236508.4586840062,
+      "R": 621.2758179453369,
+      "solver_gap": 0.0
+    }
+  ],
+  "infeasible_run": {
+    "epsilon_FWIT": 1000000,
+    "exit_code": 0,
+    "status": "infeasible"
+  },
+  "semantic_checks": {
+    "PWL": "public nodes and values represented by one active segment and its continuous fraction; no quadratic surrogate",
+    "clip": "all public deficit upper bounds are below their respective requested-flow lower bounds, so upper clipping is unreachable",
+    "auxiliary_bounds": "deficit_bounds used only for Big-M; realized_bounds not imposed",
+    "WBHP": "not constrained, external validation only",
+    "experimental_extension": "absent from public v3 input; solver rejects any future extension rather than ignoring it"
+  }
+}

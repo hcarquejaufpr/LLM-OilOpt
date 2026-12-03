@@ -1,0 +1,161 @@
+{
+  "family": "N0",
+  "authorized": true,
+  "requested_total_matching": true,
+  "realized_total_matching_not_guaranteed": true,
+  "new_runs": 4,
+  "reused_runs": 1,
+  "horizon_days": 3600,
+  "WBHP_limit_barsa": 420,
+  "reference": "05_Experimentos_LLM/P2_V3_20261023/evaluator_private/REFERENCIA_P2_PRIVADA_V3.json",
+  "reference_sha256": "bc3892927da9d3b44e46a72933e38b40a57df7fdf986bf464699eaa886a4ed39",
+  "cases": [
+    {
+      "policy": "P1",
+      "action": "SIMULATE_BY_USER_TERMINAL",
+      "optimized_requested_total": 421.59216394456513,
+      "uniform_requested_target": 421.59216394456513,
+      "q": {
+        "INJECT1": 79.5,
+        "INJECT2": 34.6973879815217,
+        "INJECT3": 59.5,
+        "INJECT4": 34.6973879815217,
+        "INJECT5": 34.6973879815217,
+        "INJECT6": 59.5,
+        "INJECT7": 59.5,
+        "INJECT8": 59.5
+      },
+      "free_seven_strictly_equal": false,
+      "all_eight_equal": false,
+      "rule": "minimum-dispersion allocation under original bounds and fixed INJECT1; no oil-optimized adjustment",
+      "reuse_source": null,
+      "model_requested_vs_realized_screen": {
+        "requested_total": 421.5921639445651,
+        "realized_total_model": 420.00000000008015,
+        "FWIT_model": 1512109.412187,
+        "epsilon": 1512109.412187,
+        "model_budget_margin": 0.0,
+        "budget_pass_in_model": true,
+        "not_OPM_validation": true
+      }
+    },
+    {
+      "policy": "P2",
+      "action": "SIMULATE_BY_USER_TERMINAL",
+      "optimized_requested_total": 485.4844035986638,
+      "uniform_requested_target": 485.4844035986638,
+      "q": {
+        "INJECT1": 79.5,
+        "INJECT2": 55.99480119955459,
+        "INJECT3": 59.5,
+        "INJECT4": 55.99480119955459,
+        "INJECT5": 55.99480119955459,
+        "INJECT6": 59.5,
+        "INJECT7": 59.5,
+        "INJECT8": 59.5
+      },
+      "free_seven_strictly_equal": false,
+      "all_eight_equal": false,
+      "rule": "minimum-dispersion allocation under original bounds and fixed INJECT1; no oil-optimized adjustment",
+      "reuse_source": null,
+      "model_requested_vs_realized_screen": {
+        "requested_total": 485.4844035986638,
+        "realized_total_model": 484.8322606447399,
+        "FWIT_model": 1745443.094656547,
+        "epsilon": 1728051.611471,
+        "model_budget_margin": -17391.48318554717,
+        "budget_pass_in_model": false,
+        "not_OPM_validation": true
+      }
+    },
+    {
+      "policy": "P3",
+      "action": "SIMULATE_BY_USER_TERMINAL",
+      "optimized_requested_total": 549.6284360805055,
+      "uniform_requested_target": 549.6284360805055,
+      "q": {
+        "INJECT1": 79.5,
+        "INJECT2": 67.1612051543579,
+        "INJECT3": 67.1612051543579,
+        "INJECT4": 67.1612051543579,
+        "INJECT5": 67.1612051543579,
+        "INJECT6": 67.1612051543579,
+        "INJECT7": 67.1612051543579,
+        "INJECT8": 67.1612051543579
+      },
+      "free_seven_strictly_equal": true,
+      "all_eight_equal": false,
+      "rule": "minimum-dispersion allocation under original bounds and fixed INJECT1; no oil-optimized adjustment",
+      "reuse_source": null,
+      "model_requested_vs_realized_screen": {
+        "requested_total": 549.6284360805053,
+        "realized_total_model": 549.5512741997281,
+        "FWIT_model": 1978369.196699324,
+        "epsilon": 1943993.810755,
+        "model_budget_margin": -34375.38594432408,
+        "budget_pass_in_model": false,
+        "not_OPM_validation": true
+      }
+    },
+    {
+      "policy": "P4",
+      "action": "SIMULATE_BY_USER_TERMINAL",
+      "optimized_requested_total": 617.5871799392157,
+      "uniform_requested_target": 617.5871799392157,
+      "q": {
+        "INJECT1": 79.5,
+        "INJECT2": 76.86959713417366,
+        "INJECT3": 76.86959713417366,
+        "INJECT4": 76.86959713417366,
+        "INJECT5": 76.86959713417366,
+        "INJECT6": 76.86959713417366,
+        "INJECT7": 76.86959713417366,
+        "INJECT8": 76.86959713417366
+      },
+      "free_seven_strictly_equal": true,
+      "all_eight_equal": false,
+      "rule": "minimum-dispersion allocation under original bounds and fixed INJECT1; no oil-optimized adjustment",
+      "reuse_source": null,
+      "model_requested_vs_realized_screen": {
+        "requested_total": 617.5871799392156,
+        "realized_total_model": 613.050926359429,
+        "FWIT_model": 2206906.7723850915,
+        "epsilon": 2159936.010039,
+        "model_budget_margin": -46970.76234609168,
+        "budget_pass_in_model": false,
+        "not_OPM_validation": true
+      }
+    },
+    {
+      "policy": "P5",
+      "action": "REUSE_EXISTING",
+      "optimized_requested_total": 636.0,
+      "uniform_requested_target": 636.0,
+      "q": {
+        "INJECT1": 79.5,
+        "INJECT2": 79.5,
+        "INJECT3": 79.5,
+        "INJECT4": 79.5,
+        "INJECT5": 79.5,
+        "INJECT6": 79.5,
+        "INJECT7": 79.5,
+        "INJECT8": 79.5
+      },
+      "free_seven_strictly_equal": true,
+      "all_eight_equal": true,
+      "rule": "minimum-dispersion allocation under original bounds and fixed INJECT1; no oil-optimized adjustment",
+      "reuse_source": "${OPM_ROOT}/backup_snapshot/resultados/egg-baseline",
+      "model_requested_vs_realized_screen": {
+        "requested_total": 636.0,
+        "realized_total_model": 629.806580715627,
+        "FWIT_model": 2267210.98658714,
+        "epsilon": 2289501.32961,
+        "model_budget_margin": 22290.34302286012,
+        "budget_pass_in_model": true,
+        "not_OPM_validation": true
+      }
+    }
+  ],
+  "launch_mode": "USER_TERMINAL_ONLY",
+  "authorization_record": "AUTORIZACAO.json"
+}

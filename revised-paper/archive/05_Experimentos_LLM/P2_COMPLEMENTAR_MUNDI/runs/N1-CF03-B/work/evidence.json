@@ -1,0 +1,128 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "1027c732290fabfab0dfe9fe2586ebf93b55d0a378aecd15e2e5b1d1c12e5e22",
+  "red_green_tdd": {
+    "test": "python3 B/public_tdd.py",
+    "red": {
+      "exit_code": 1,
+      "observation": "/usr/local/bin/python3: can't open file '/work/solve.py': [Errno 2] No such file or directory"
+    },
+    "green": {
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "stderr": ""
+    }
+  },
+  "candidate_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "R": 420.0000000000801,
+      "solver_gap": 0.0,
+      "exit_code": 0
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "status": "optimal",
+      "FOPT": 491681.5387646236,
+      "FWIT": 1728051.611471,
+      "R": 480.00000000003087,
+      "solver_gap": 1.1838488192930183e-16,
+      "exit_code": 0
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "status": "optimal",
+      "FOPT": 501313.86435013387,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999817,
+      "solver_gap": 0.0,
+      "exit_code": 0
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "status": "optimal",
+      "FOPT": 509075.025247858,
+      "FWIT": 2159936.0100389994,
+      "R": 599.9999999999324,
+      "solver_gap": 0.0,
+      "exit_code": 0
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "status": "optimal",
+      "FOPT": 511016.7262163001,
+      "FWIT": 2236508.4586840067,
+      "R": 621.275817945337,
+      "solver_gap": 9.59068424632065e-10,
+      "exit_code": 0
+    }
+  ],
+  "model_checks": {
+    "variables": 166,
+    "binary": 60,
+    "constraints": 119,
+    "epsilon_parameter_row": 118,
+    "no_experimental_extension_in_current_public_file": true,
+    "deficit_upper_below_requested_lower": true
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:80-88",
+        "solve.py:140-155"
+      ],
+      "tests": [
+        "B/public_tdd.py:10-19",
+        "B/public_tdd.py:37-45"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:45-63",
+        "solve.py:90-143"
+      ],
+      "tests": [
+        "B/public_tdd.py:20-36"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:160-196"
+      ],
+      "tests": [
+        "B/public_tdd.py:7-12",
+        "B/public_tdd.py:47-53"
+      ],
+      "candidate_runs": "candidate_runs"
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "tests": [
+        "red_green_tdd",
+        "model_checks"
+      ]
+    }
+  },
+  "solver": {
+    "library": "scipy.optimize.milp",
+    "backend": "HiGHS",
+    "requested_mip_rel_gap": 1e-09
+  },
+  "experimental_outcomes": {
+    "red_missing_script_error_recorded": true,
+    "green_errors": []
+  }
+}

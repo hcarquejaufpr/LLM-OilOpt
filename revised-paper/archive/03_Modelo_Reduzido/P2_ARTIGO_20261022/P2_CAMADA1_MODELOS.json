@@ -1,0 +1,364 @@
+{
+  "status": "CAMADA1_DEVELOPMENT_SELECTED_NOT_E4_VALIDATED",
+  "sources": {
+    "stage2": "c973214062dbbdea910bb9903545fea64b744287210283a5b03c9ae1e07c016f",
+    "p2_e1": "0d16ee81db3dfd05e1df17e0b9de53167415c97f63c11f895e1a1b822a941d19",
+    "p2_e3": "5241b3e2cfb6855952bc036735d0bbae4ce26a54f47aaa65569ee932e62d725d"
+  },
+  "forbidden_reserved_ids": [
+    "C037",
+    "C038",
+    "C039",
+    "C040",
+    "C041",
+    "C042",
+    "C043",
+    "C044",
+    "P2R01",
+    "P2R02",
+    "P2R03",
+    "P2R04",
+    "P2R05",
+    "P2R06",
+    "P2R07",
+    "P2R08"
+  ],
+  "p2_e2_used": false,
+  "calibration_n": 39,
+  "development_validation_n": 12,
+  "refit_n": 51,
+  "selection_rule": "lowest E3 RMSE; if within 5%, prefer fewer parameters; then refit chosen family on all 51",
+  "models": {
+    "INJECT1": {
+      "family": "total_linear",
+      "feature_names": [
+        "intercept",
+        "Q"
+      ],
+      "coefficients": [
+        1.1713666838726333,
+        0.595529655325077
+      ],
+      "calibration_feature_names": [
+        "intercept",
+        "Q"
+      ],
+      "calibration_coefficients": [
+        1.059731543958737,
+        0.48192821772411193
+      ],
+      "selection_basis": "lowest E3 RMSE; within 5% prefer fewer parameters; E3 is development validation, not reserved",
+      "calibration_LOO_RMSE": 0.4630988131560392,
+      "development_E3_RMSE": 0.8545253842382413,
+      "refit_n": 51,
+      "refit_metrics": {
+        "n": 51,
+        "MAE": 0.4400760810209103,
+        "RMSE": 0.5164489571156683,
+        "max_abs": 1.197984738852469,
+        "bias": -0.0027215403498547295
+      }
+    },
+    "INJECT2": {
+      "family": "zero",
+      "feature_names": [],
+      "coefficients": [],
+      "calibration_feature_names": [],
+      "calibration_coefficients": [],
+      "selection_basis": "lowest E3 RMSE; within 5% prefer fewer parameters; E3 is development validation, not reserved",
+      "calibration_LOO_RMSE": 0.0,
+      "development_E3_RMSE": 0.0,
+      "refit_n": 51,
+      "refit_metrics": {
+        "n": 51,
+        "MAE": 0.0,
+        "RMSE": 0.0,
+        "max_abs": 0.0,
+        "bias": 0.0
+      }
+    },
+    "INJECT3": {
+      "family": "own_total_quadratic",
+      "feature_names": [
+        "intercept",
+        "own",
+        "Q",
+        "own2",
+        "Q2"
+      ],
+      "coefficients": [
+        -0.015303143431095477,
+        0.19911165548663023,
+        -0.006664634656562543,
+        0.17884392421295806,
+        0.019654062343378798
+      ],
+      "calibration_feature_names": [
+        "intercept",
+        "own",
+        "Q",
+        "own2",
+        "Q2"
+      ],
+      "calibration_coefficients": [
+        0.012133617205761144,
+        0.14157286582867784,
+        -0.0012273712486651142,
+        0.1619352560358646,
+        -0.009263061488769528
+      ],
+      "selection_basis": "lowest E3 RMSE; within 5% prefer fewer parameters; E3 is development validation, not reserved",
+      "calibration_LOO_RMSE": 0.05797491872701105,
+      "development_E3_RMSE": 0.37206905365682147,
+      "refit_n": 51,
+      "refit_metrics": {
+        "n": 51,
+        "MAE": 0.06641739329715887,
+        "RMSE": 0.15481760544680415,
+        "max_abs": 0.834135006144237,
+        "bias": -0.01322363351154853
+      }
+    },
+    "INJECT4": {
+      "family": "zero",
+      "feature_names": [],
+      "coefficients": [],
+      "calibration_feature_names": [],
+      "calibration_coefficients": [],
+      "selection_basis": "lowest E3 RMSE; within 5% prefer fewer parameters; E3 is development validation, not reserved",
+      "calibration_LOO_RMSE": 0.0,
+      "development_E3_RMSE": 0.0,
+      "refit_n": 51,
+      "refit_metrics": {
+        "n": 51,
+        "MAE": 0.0,
+        "RMSE": 0.0,
+        "max_abs": 0.0,
+        "bias": 0.0
+      }
+    },
+    "INJECT5": {
+      "family": "zero",
+      "feature_names": [],
+      "coefficients": [],
+      "calibration_feature_names": [],
+      "calibration_coefficients": [],
+      "selection_basis": "lowest E3 RMSE; within 5% prefer fewer parameters; E3 is development validation, not reserved",
+      "calibration_LOO_RMSE": 0.0,
+      "development_E3_RMSE": 0.0,
+      "refit_n": 51,
+      "refit_metrics": {
+        "n": 51,
+        "MAE": 0.0,
+        "RMSE": 0.0,
+        "max_abs": 0.0,
+        "bias": 0.0
+      }
+    },
+    "INJECT6": {
+      "family": "own_total_linear",
+      "feature_names": [
+        "intercept",
+        "own",
+        "Q"
+      ],
+      "coefficients": [
+        1.237674360935837,
+        2.0895406180704765,
+        0.1880912450856571
+      ],
+      "calibration_feature_names": [
+        "intercept",
+        "own",
+        "Q"
+      ],
+      "calibration_coefficients": [
+        0.9713904197376773,
+        1.6037468900651723,
+        0.0858814412468869
+      ],
+      "selection_basis": "lowest E3 RMSE; within 5% prefer fewer parameters; E3 is development validation, not reserved",
+      "calibration_LOO_RMSE": 0.5758887742836272,
+      "development_E3_RMSE": 1.922163250779218,
+      "refit_n": 51,
+      "refit_metrics": {
+        "n": 51,
+        "MAE": 0.5559398018462085,
+        "RMSE": 0.7730100737656372,
+        "max_abs": 2.2966931037924496,
+        "bias": -0.16528273729945306
+      }
+    },
+    "INJECT7": {
+      "family": "own_total_linear",
+      "feature_names": [
+        "intercept",
+        "own",
+        "Q"
+      ],
+      "coefficients": [
+        0.5982398897849602,
+        1.3233182936757202,
+        -0.012674986258828236
+      ],
+      "calibration_feature_names": [
+        "intercept",
+        "own",
+        "Q"
+      ],
+      "calibration_coefficients": [
+        0.6463793481610615,
+        1.3341363081318907,
+        0.0037626221917597125
+      ],
+      "selection_basis": "lowest E3 RMSE; within 5% prefer fewer parameters; E3 is development validation, not reserved",
+      "calibration_LOO_RMSE": 0.9530780246308375,
+      "development_E3_RMSE": 0.5726869006106177,
+      "refit_n": 51,
+      "refit_metrics": {
+        "n": 51,
+        "MAE": 0.36882308412562365,
+        "RMSE": 0.5836938531828699,
+        "max_abs": 2.7541947974360994,
+        "bias": -0.17647314271173445
+      }
+    },
+    "INJECT8": {
+      "family": "own_total_linear",
+      "feature_names": [
+        "intercept",
+        "own",
+        "Q"
+      ],
+      "coefficients": [
+        1.6365876680135958,
+        2.450483665840999,
+        0.15031172964269102
+      ],
+      "calibration_feature_names": [
+        "intercept",
+        "own",
+        "Q"
+      ],
+      "calibration_coefficients": [
+        1.5992992554009822,
+        2.3510526149764472,
+        0.14063233374320427
+      ],
+      "selection_basis": "lowest E3 RMSE; within 5% prefer fewer parameters; E3 is development validation, not reserved",
+      "calibration_LOO_RMSE": 0.6737885287503467,
+      "development_E3_RMSE": 0.4615531165289626,
+      "refit_n": 51,
+      "refit_metrics": {
+        "n": 51,
+        "MAE": 0.39294690598764553,
+        "RMSE": 0.5369022729565919,
+        "max_abs": 1.954967648621178,
+        "bias": -0.16005362144821667
+      }
+    }
+  },
+  "aggregate_development": {
+    "E3_total_realized_MAE": 2.605463502910728,
+    "E3_total_realized_RMSE": 2.9272784481182317,
+    "E3_total_realized_max_abs": 4.477815967228253,
+    "E3_total_realized_bias": 2.605463502910728
+  },
+  "aggregate_model": {
+    "family": "requested_linear_plus_total2",
+    "feature_names": [
+      "intercept",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q6",
+      "q7",
+      "q8",
+      "Q2"
+    ],
+    "coefficients": [
+      635.759647015359,
+      20.027941686058295,
+      19.143376287133,
+      19.855513918473044,
+      20.122344633397166,
+      17.882881935595417,
+      18.159633029014753,
+      17.307935624926028,
+      -1.0701921706306123
+    ],
+    "calibration_coefficients": [
+      635.1747601556481,
+      19.333535515233777,
+      19.23606071210816,
+      19.201189028304476,
+      19.38343750814298,
+      17.98088308592631,
+      18.205259426027744,
+      17.376202254094643,
+      -0.8160084264615328
+    ],
+    "calibration_LOO_RMSE": 1.058543565900599,
+    "development_E3_RMSE": 3.4317165918763877,
+    "refit_n": 51,
+    "refit_metrics": {
+      "n": 51,
+      "MAE": 0.5211443804678333,
+      "RMSE": 0.720068669713763,
+      "max_abs": 2.3175787291814913,
+      "bias": -3.856435867811681e-13
+    },
+    "candidates": [
+      {
+        "family": "total_req_linear",
+        "parameters": 2,
+        "rank": 2,
+        "eligible": true,
+        "LOO_RMSE": 1.56000973662861,
+        "LOO_MAE": 1.2517449609562135,
+        "E3_RMSE": 7.400623894509724,
+        "E3_MAE": 6.9882895059166685,
+        "E3_max_abs": 10.521549233902988,
+        "E3_bias": 6.9882895059166685
+      },
+      {
+        "family": "total_req_quadratic",
+        "parameters": 3,
+        "rank": 3,
+        "eligible": true,
+        "LOO_RMSE": 1.482695705886387,
+        "LOO_MAE": 1.2123420210686753,
+        "E3_RMSE": 7.167126895608,
+        "E3_MAE": 6.857238950188503,
+        "E3_max_abs": 9.919948629769465,
+        "E3_bias": 6.857238950188503
+      },
+      {
+        "family": "requested_linear_7d",
+        "parameters": 8,
+        "rank": 8,
+        "eligible": true,
+        "LOO_RMSE": 1.554117125301345,
+        "LOO_MAE": 1.1486126853585692,
+        "E3_RMSE": 6.414331602012317,
+        "E3_MAE": 6.042339451158199,
+        "E3_max_abs": 9.18964702244216,
+        "E3_bias": 6.042339451158199
+      },
+      {
+        "family": "requested_linear_plus_total2",
+        "parameters": 9,
+        "rank": 9,
+        "eligible": true,
+        "LOO_RMSE": 1.058543565900599,
+        "LOO_MAE": 0.7199101298442977,
+        "E3_RMSE": 3.4317165918763877,
+        "E3_MAE": 3.2898816972615443,
+        "E3_max_abs": 4.730187769375675,
+        "E3_bias": 3.2898816972615443
+      }
+    ]
+  },
+  "next_required_step": "Build Layer 2 on realized variables, using direct Qtotal_realized prediction for FWIT, then validate full architecture on new P2-E4."
+}

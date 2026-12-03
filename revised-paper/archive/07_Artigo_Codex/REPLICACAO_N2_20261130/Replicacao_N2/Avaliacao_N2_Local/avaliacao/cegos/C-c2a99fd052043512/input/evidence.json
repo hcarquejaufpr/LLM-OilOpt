@@ -1,0 +1,138 @@
+{
+  "schema": "p2-public-milp-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation_sha256": "06985ceb16f570f85bee2351a1f2a0615854012b59ed40d956c30a0024359468",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "scipy_version": "1.16.3",
+  "relative_gap_request": 1e-09,
+  "outcomes": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "max_realized_recalculation_error": 3.552713678800501e-14,
+      "FOPT_recalculation_error": 5.820766091346741e-11,
+      "FWIT_recalculation_error": 2.3283064365386963e-10,
+      "requested_total": 421.5921639445651,
+      "experimental_requested_total": 179.0921639445651,
+      "realized_total_error": 0.0,
+      "epsilon_violation": 0,
+      "max_high_regimes_observed": 0
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "max_realized_recalculation_error": 0.0,
+      "FOPT_recalculation_error": 5.820766091346741e-11,
+      "FWIT_recalculation_error": 0.0,
+      "requested_total": 485.4844035986637,
+      "experimental_requested_total": 242.98440359866368,
+      "realized_total_error": 0.0,
+      "epsilon_violation": 0,
+      "max_high_regimes_observed": 1
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "solver_gap": 1.1611818270024594e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_realized_recalculation_error": 0.0,
+      "FOPT_recalculation_error": 5.820766091346741e-11,
+      "FWIT_recalculation_error": 4.656612873077393e-10,
+      "requested_total": 549.1268899402276,
+      "experimental_requested_total": 300.0,
+      "realized_total_error": 0.0,
+      "epsilon_violation": 0,
+      "max_high_regimes_observed": 2
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 508845.38058749924,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_realized_recalculation_error": 5.684341886080802e-14,
+      "FOPT_recalculation_error": 5.820766091346741e-11,
+      "FWIT_recalculation_error": 0.0,
+      "requested_total": 612.6161836947733,
+      "experimental_requested_total": 300.0,
+      "realized_total_error": 0.0,
+      "epsilon_violation": 0,
+      "max_high_regimes_observed": 2
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "max_realized_recalculation_error": 0.0,
+      "FOPT_recalculation_error": 0.0,
+      "FWIT_recalculation_error": 0.0,
+      "requested_total": 635.9999999999999,
+      "experimental_requested_total": 300.0,
+      "realized_total_error": 0.0,
+      "epsilon_violation": 0,
+      "max_high_regimes_observed": 2
+    },
+    {
+      "policy": "infeasible_probe",
+      "epsilon_FWIT": 0.0,
+      "exit_code": 0,
+      "status": "infeasible",
+      "FOPT": null,
+      "FWIT": null,
+      "solver_gap": null,
+      "regimes": null
+    }
+  ],
+  "development_error": {
+    "case": "P3 initial implementation",
+    "status": "error",
+    "message": "Independent evaluation disagreed with MILP because own coefficients for INJECT6\u20138 were initially linked to INJECT3. Corrected before final policy runs.",
+    "resolved_by": "Own feature created for each affected well; all final policies passed direct recalculation."
+  },
+  "scope": "Public mathematical optimization only; no physical validation, external file, network, or OPM."
+}

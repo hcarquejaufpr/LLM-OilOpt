@@ -1,0 +1,145 @@
+{
+  "schema": "p2-public-tdd-evidence-v1",
+  "inputs_sha256": {
+    "shared/problema_p2_public.json": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "B/public_tdd.py": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+  },
+  "implementation_sha256": {
+    "solve.py": "6ac598a255ff1b8352cda3016b1c415cfececc68e59ce67bd6fd86e379709b89"
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "observation": "Before solve.py existed, subprocess failed: python3 could not open solve.py; public_tdd.py raised CalledProcessError at first policy P1."
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS"
+    }
+  },
+  "independent_recheck": {
+    "method": "Invoke solve.py for each public epsilon and call B.public_tdd.check on reported solutions",
+    "runs": [
+      {
+        "policy": "P1",
+        "epsilon_FWIT": 1512109.412187,
+        "exit_code": 0,
+        "public_check_pass": true,
+        "status": "optimal",
+        "FOPT": 478838.35353625234,
+        "FWIT": 1512109.412187,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 0
+        }
+      },
+      {
+        "policy": "P2",
+        "epsilon_FWIT": 1728051.611471,
+        "exit_code": 0,
+        "public_check_pass": true,
+        "status": "optimal",
+        "FOPT": 491681.53876462363,
+        "FWIT": 1728051.611471,
+        "solver_gap": 2.3676976385860366e-16,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 0,
+          "INJECT8": 1
+        }
+      },
+      {
+        "policy": "P3",
+        "epsilon_FWIT": 1943993.810755,
+        "exit_code": 0,
+        "public_check_pass": true,
+        "status": "optimal",
+        "FOPT": 501279.4685542743,
+        "FWIT": 1943993.810755,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      {
+        "policy": "P4",
+        "epsilon_FWIT": 2159936.010039,
+        "exit_code": 0,
+        "public_check_pass": true,
+        "status": "optimal",
+        "FOPT": 508845.3805874992,
+        "FWIT": 2159936.0100390003,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      },
+      {
+        "policy": "P5",
+        "epsilon_FWIT": 2289501.32961,
+        "exit_code": 0,
+        "public_check_pass": true,
+        "status": "optimal",
+        "FOPT": 510307.9619746651,
+        "FWIT": 2242453.54696496,
+        "solver_gap": 0.0,
+        "regimes": {
+          "INJECT6": 0,
+          "INJECT7": 1,
+          "INJECT8": 1
+        }
+      }
+    ]
+  },
+  "requirements_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:build q bounds and capacity",
+        "solve.py:build epsilon constraint",
+        "solve.py:build experimental regime and group constraints"
+      ],
+      "tests": [
+        "B/public_tdd.py:check fixed/domains/capacity/FWIT/regimes/cardinality/group"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:pwl adjacent lambda/segment graph",
+        "solve.py:build deficit equalities and clipping graph",
+        "solve.py:build layer2 FOPT/FWIT equalities"
+      ],
+      "tests": [
+        "B/public_tdd.py:check recomputes public interpolations, clipping, R, FOPT, FWIT"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main --epsilon/--output",
+        "solve.py:build objective maximize FOPT",
+        "solve.py:main output serialization"
+      ],
+      "tests": [
+        "B/public_tdd.py:five epsilon candidates and required fields"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "tests": [
+        "red and green outcomes recorded in this file"
+      ]
+    }
+  },
+  "interpretation": "These checks validate public feasibility, mathematical recomputation and solver-reported optimality. They do not establish external physical validity."
+}

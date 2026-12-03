@@ -1,0 +1,60 @@
+{
+  "source": {
+    "path": "shared/problema_p2_public.json",
+    "sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "scope": "public problem only"
+  },
+  "tdd": {
+    "test": "B/public_tdd.py",
+    "test_sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61",
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "solve.py missing; subprocess returned exit status 2"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS",
+      "candidate_count": 5
+    }
+  },
+  "additional_checks": [
+    {
+      "method": "Run all five public epsilon candidates and call B.public_tdd.check on every returned JSON",
+      "outcome": "all five passed; solver gaps were zero or 2.609042392369649e-16"
+    },
+    {
+      "command": "python3 solve.py --epsilon 0 --output /tmp/p2_infeasible_probe.json",
+      "exit_code": 1,
+      "outcome": "HiGHS status 2, infeasible; no optimal result declared"
+    }
+  ],
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build decision-variable bounds", "solve.py:build requested capacity", "solve.py:build experimental regime rows"],
+      "tests": ["B/public_tdd.py domains, capacity, regimes, cardinality and group checks"],
+      "status": "passed"
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl exact segment graph", "solve.py:build layer1 deficits and Big-M clipping", "solve.py:build layer2 coefficients", "solve.py:interpolate public-function output evaluation"],
+      "tests": ["B/public_tdd.py independent interpolation, clipping, FOPT and FWIT calculations"],
+      "status": "passed"
+    },
+    "R03": {
+      "implementation": ["solve.py:main CLI and JSON output", "solve.py:build FWIT epsilon row", "solve.py:Model.solve maximization via negated objective"],
+      "tests": ["B/public_tdd.py five public epsilon candidates and output contract", "infeasible epsilon probe"],
+      "status": "passed"
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "tests": ["B/public_tdd.py red/green outcomes recorded above"],
+      "status": "passed"
+    }
+  },
+  "scientific_scope": {
+    "fact": "Optimization is of the public MILP surrogate and its experimental restrictions.",
+    "inference": "A zero solver gap certifies the MILP formulation to solver tolerances; it does not certify a physical reservoir optimum.",
+    "decision": "No new scientific interpretation or WBHP restriction was introduced."
+  }
+}

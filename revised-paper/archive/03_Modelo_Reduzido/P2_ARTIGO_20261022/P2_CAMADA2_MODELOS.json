@@ -1,0 +1,93 @@
+{
+  "status": "CAMADA2_DEVELOPMENT_SELECTED_NOT_E4_VALIDATED",
+  "p2_e2_used": false,
+  "calibration_n": 39,
+  "development_validation_n": 12,
+  "refit_n": 51,
+  "sources": {
+    "layer1_dataset": "032d510f672a48d4c8b57b5cce64d3159860690cb2dc554d99a0b1feabdca2e6",
+    "layer1_models": "6407cfbce1f1c6ad1ba04ea3435ecedc7fcd8c8ad9d9fe90a8b630bdadc259a9",
+    "stage2_results": "df0e2a218a103ca93a1eb2bea40c8ff403142c95e3ff6fb7422d3c57a5644795",
+    "e1_results": "88d2750cbcb4aea98a07ded67624c2ccb0dc9231f2b7502e66145a0470073787",
+    "e3_results": "cbe1aab65ef078678d16c0165d6fc96651a0d7a052c53cf309958ab45ee32812",
+    "old_direct_surrogate": "d27af4fc6a3565679c2ed3a819060a80e8f00e2c3564ca5b0b6a8a5e79be876e"
+  },
+  "selection_rule": "lowest E3 oracle RMSE; within 5% prefer fewer parameters; FWIT may use direct Qtotal_realized prediction from Layer 1; end-to-end E3 reported separately",
+  "models": {
+    "FOPT": {
+      "family": "linear_8d_plus_total2",
+      "feature_names": [
+        "intercept",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "rtotal2"
+      ],
+      "coefficients": [
+        501555.5938340376,
+        -14719.837617462217,
+        235.1707114443161,
+        1599.6347095184774,
+        318.9085949158334,
+        570.0842702497193,
+        1606.473270241966,
+        1703.0746679149643,
+        1783.656679566027,
+        -167.73716538798362
+      ],
+      "refit_n": 51,
+      "calibration_LOO_RMSE": 276.19167458320896,
+      "development_E3_oracle_RMSE": 430.21515219849346,
+      "development_E3_e2e_RMSE": 211.50070023116936,
+      "refit_oracle_metrics": {
+        "n": 51,
+        "MAE": 112.66220559149082,
+        "RMSE": 159.58192763911015,
+        "max_abs": 454.74619757867185,
+        "bias": -1.906015563244913e-10
+      }
+    },
+    "FWIT": {
+      "family": "total_real_linear",
+      "feature_names": [
+        "intercept",
+        "rtotal"
+      ],
+      "coefficients": [
+        2159936.0100392425,
+        71980.73309472566
+      ],
+      "refit_n": 51,
+      "calibration_LOO_RMSE": 58.86695473003198,
+      "development_E3_oracle_RMSE": 205.29503795490206,
+      "development_E3_e2e_RMSE": 12234.977833937803,
+      "refit_oracle_metrics": {
+        "n": 51,
+        "MAE": 58.82422949916537,
+        "RMSE": 108.23840209154999,
+        "max_abs": 422.82467900170013,
+        "bias": -1.0180634026433906e-09
+      }
+    }
+  },
+  "old_direct_requested_baseline_on_E3": {
+    "FOPT": {
+      "MAE": 593.0933326817903,
+      "RMSE": 692.3822286584472,
+      "max_abs": 1348.2218963673222,
+      "bias": 593.0933326817903
+    },
+    "FWIT": {
+      "MAE": 6747.085873161365,
+      "RMSE": 7782.234941143525,
+      "max_abs": 13625.339165955316,
+      "bias": 6747.085873161365
+    }
+  },
+  "next_required_step": "Assess improvement, freeze full two-layer architecture, then create untouched P2-E4."
+}

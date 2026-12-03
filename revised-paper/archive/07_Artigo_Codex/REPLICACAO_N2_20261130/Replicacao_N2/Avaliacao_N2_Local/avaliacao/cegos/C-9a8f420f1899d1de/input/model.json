@@ -1,0 +1,98 @@
+{
+  "schema": "p2-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "objective": "maximize layer2.FOPT",
+  "epsilon_parameter": "epsilon_FWIT",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "variables": {
+    "count": 150,
+    "binary_count": 63,
+    "requested": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "realized": [
+      "INJECT1",
+      "INJECT2",
+      "INJECT3",
+      "INJECT4",
+      "INJECT5",
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ],
+    "regimes": [
+      "INJECT6",
+      "INJECT7",
+      "INJECT8"
+    ]
+  },
+  "linear_constraints": 110,
+  "formulation": {
+    "requested": "q_1=79.5; q_i in public domains; sum(q)<=636",
+    "features": "Q=(sum(q)-600)/20; own_i=(q_i-80)/20; Z=(sum(r)-600)/20; real_i=(r_i-80)/20",
+    "deficit": "all nonzero public layer1 coefficients, with own2 and Q2 as public PWL graphs",
+    "pwl": "one segment binary s_k and fraction t_k per segment; sum(s)=1; 0<=t_k<=s_k; x=sum(x_k*s_k+delta_x_k*t_k); value=sum(v_k*s_k+delta_v_k*t_k)",
+    "clipping": "c>=0; c>=d; c<=U*b; c<=d-L*(1-b); r=q-c; U<min(q) certifies clip(d,0,q)=max(0,d)",
+    "experimental_regimes": "q_i<=90+(h_i-90)y_i; q_i>=l_i+(90-l_i)y_i; sum(y)<=2; q_6+q_7+q_8<=300",
+    "FWIT": "intercept+beta_Z*Z<=epsilon_FWIT",
+    "FOPT": "intercept+sum(beta_i*real_i)+beta_Z2*PWL_Z2(Z)",
+    "external_validation": "WBHP 420 bar excluded"
+  },
+  "pwl_segments": {
+    "own2_INJECT3": 9,
+    "Q2": 22,
+    "Z2": 24
+  },
+  "big_m": {
+    "INJECT1": {
+      "L": -4.158623732287,
+      "U": 2.243320064458,
+      "minimum_requested": 79.5,
+      "upper_clip_inactive_certified": true
+    },
+    "INJECT3": {
+      "L": -0.22799949676,
+      "U": 3.841545285355,
+      "minimum_requested": 59.5,
+      "upper_clip_inactive_certified": true
+    },
+    "INJECT6": {
+      "L": -2.587521417103,
+      "U": 5.58293273824,
+      "minimum_requested": 59.5,
+      "upper_clip_inactive_certified": true
+    },
+    "INJECT7": {
+      "L": -0.780976337499,
+      "U": 5.144797301615,
+      "minimum_requested": 59.5,
+      "upper_clip_inactive_certified": true
+    },
+    "INJECT8": {
+      "L": -2.220448070776,
+      "U": 5.889184739362,
+      "minimum_requested": 59.5,
+      "upper_clip_inactive_certified": true
+    }
+  },
+  "auxiliary_bounds_policy": "deficit_bounds and realized_bounds are not independently imposed constraints",
+  "output_fields": [
+    "status",
+    "epsilon_FWIT",
+    "requested",
+    "realized",
+    "R",
+    "FOPT",
+    "FWIT",
+    "solver_gap",
+    "regimes"
+  ]
+}

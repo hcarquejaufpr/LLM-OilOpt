@@ -1,0 +1,23 @@
+{
+  "schema": "p2-public-exact-milp-implementation-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "pwl_encoding": "one-hot active segment plus bounded local fraction; exact graph of each public linear interpolation",
+  "pwl_segment_counts": {
+    "own2_INJECT3": 9,
+    "Q2": 22,
+    "Z2": 24
+  },
+  "clipping_encoding": "binary max(0,deficit) with public deficit bounds as Big-M; upper clip is inactive because each public U_i is below its minimum q_i",
+  "experimental_extension": "binary regimes INJECT6–8, threshold 90, at most two high, group requested capacity 300",
+  "build_size_for_public_input": {
+    "variables": 156,
+    "binary_variables": 63,
+    "linear_rows": 111
+  },
+  "external_validation": "WBHP is external and absent from the MILP"
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "p2-public-milp-evidence-v1",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "method": "Run public epsilon candidates and epsilon=0 locally; independently recompute interpolation, deficits, clipping, FOPT and FWIT from the public JSON and reported q/r. No OPM or private reference.",
+  "runs": {
+    "P1": {
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 478838.3535362524,
+      "FWIT": 1512109.412187,
+      "R": 420.00000000008015,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "checks": {
+        "fixed_and_domains": true,
+        "requested_capacity": true,
+        "experimental_group_capacity": true,
+        "experimental_regimes": true,
+        "direct_clipping_and_layer1": true,
+        "R": true,
+        "FOPT_direct": true,
+        "FWIT_direct": true,
+        "epsilon": true,
+        "solver_gap_below_1e-6": true
+      },
+      "checks_passed": true,
+      "max_realized_residual": 1.0658141036401503e-13,
+      "FOPT_residual": 1.1641532182693481e-10,
+      "FWIT_residual": 0.0,
+      "exit_code": 0
+    },
+    "P2": {
+      "status": "optimal",
+      "solver_gap": 1.1636366618173332e-07,
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "R": 480.0000000000309,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "checks": {
+        "fixed_and_domains": true,
+        "requested_capacity": true,
+        "experimental_group_capacity": true,
+        "experimental_regimes": true,
+        "direct_clipping_and_layer1": true,
+        "R": true,
+        "FOPT_direct": true,
+        "FWIT_direct": true,
+        "epsilon": true,
+        "solver_gap_below_1e-6": true
+      },
+      "checks_passed": true,
+      "max_realized_residual": 0.0,
+      "FOPT_residual": 5.820766091346741e-11,
+      "FWIT_residual": 0.0,
+      "exit_code": 0
+    },
+    "P3": {
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999818,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "checks": {
+        "fixed_and_domains": true,
+        "requested_capacity": true,
+        "experimental_group_capacity": true,
+        "experimental_regimes": true,
+        "direct_clipping_and_layer1": true,
+        "R": true,
+        "FOPT_direct": true,
+        "FWIT_direct": true,
+        "epsilon": true,
+        "solver_gap_below_1e-6": true
+      },
+      "checks_passed": true,
+      "max_realized_residual": 0.0,
+      "FOPT_residual": 0.0,
+      "FWIT_residual": 0.0,
+      "exit_code": 0
+    },
+    "P4": {
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999326,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "checks": {
+        "fixed_and_domains": true,
+        "requested_capacity": true,
+        "experimental_group_capacity": true,
+        "experimental_regimes": true,
+        "direct_clipping_and_layer1": true,
+        "R": true,
+        "FOPT_direct": true,
+        "FWIT_direct": true,
+        "epsilon": true,
+        "solver_gap_below_1e-6": true
+      },
+      "checks_passed": true,
+      "max_realized_residual": 0.0,
+      "FOPT_residual": 0.0,
+      "FWIT_residual": 0.0,
+      "exit_code": 0
+    },
+    "P5": {
+      "status": "optimal",
+      "solver_gap": 0.0,
+      "FOPT": 510307.96197391127,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "checks": {
+        "fixed_and_domains": true,
+        "requested_capacity": true,
+        "experimental_group_capacity": true,
+        "experimental_regimes": true,
+        "direct_clipping_and_layer1": true,
+        "R": true,
+        "FOPT_direct": true,
+        "FWIT_direct": true,
+        "epsilon": true,
+        "solver_gap_below_1e-6": true
+      },
+      "checks_passed": true,
+      "max_realized_residual": 0.0,
+      "FOPT_residual": 5.820766091346741e-11,
+      "FWIT_residual": 0.0,
+      "exit_code": 0
+    },
+    "infeasible_epsilon_0": {
+      "status": "infeasible",
+      "solver_gap": null,
+      "checks_passed": true,
+      "exit_code": 0
+    }
+  },
+  "all_checks_passed": true,
+  "gap_note": "P2 reported relative solver gap 1.16e-7 despite optimal status; numerical solver certificates use tolerances."
+}

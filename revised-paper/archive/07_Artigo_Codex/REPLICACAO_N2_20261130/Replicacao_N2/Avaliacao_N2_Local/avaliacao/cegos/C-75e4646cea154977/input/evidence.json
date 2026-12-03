@@ -1,0 +1,53 @@
+{
+  "schema": "p2-public-evidence-v1",
+  "inputs": {
+    "problem": "shared/problema_p2_public.json",
+    "problem_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "public_test": "B/public_tdd.py",
+    "public_test_sha256": "c845edf91eeb4bc6fb4a7ce864d3d51c291b9c453e64d0167be94482ec147a61"
+  },
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "missing solve.py; subprocess failed with exit status 2"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "coverage": "all five published epsilon candidates"
+    },
+    "infeasible_probe": {
+      "command": "python3 solve.py --epsilon 0 --output /tmp/p2_infeasible_check.json",
+      "exit_code": 1,
+      "outcome": "HiGHS reported MILP status 2 (infeasible); no optimal JSON was written"
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": ["solve.py:build, q domains and fixed q1", "solve.py:build, total requested capacity", "solve.py:build, regime threshold, cardinality and group capacity"],
+      "test": "B/public_tdd.py:check verifies domains, requested capacity and experimental regimes"
+    },
+    "R02": {
+      "implementation": ["solve.py:Model.pwl, segment interpolation", "solve.py:build, deficit and exact clipping", "solve.py:build, FOPT and FWIT", "solve.py:evaluate, independent public-function recomputation"],
+      "test": "B/public_tdd.py:check recalculates all realized rates, FOPT and FWIT from the public data"
+    },
+    "R03": {
+      "implementation": ["solve.py:main, --epsilon and --output", "solve.py:Model.solve, MILP maximization", "solve.py:main, JSON output and solver gap"],
+      "test": "B/public_tdd.py invokes the interface for five epsilon values and checks output fields and FWIT cap"
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "test": "red/green outcomes and source hashes recorded here"
+    }
+  },
+  "instance_check": {
+    "variables": 138,
+    "binary_variables": 63,
+    "linear_rows": 94,
+    "published_pwl_node_counts": {"own2_INJECT3": 10, "Q2": 23, "Z2": 25},
+    "upper_deficit_below_min_requested": true
+  },
+  "scope": "public files only; no network, private reference, OPM or new physical simulation"
+}

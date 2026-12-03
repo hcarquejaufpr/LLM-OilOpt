@@ -1,0 +1,40 @@
+{
+  "source": "shared/problema_p2_public.json",
+  "tdd": {
+    "red": {
+      "command": "python3 B/public_tdd.py",
+      "outcome": "FAIL",
+      "reason": "solve.py did not exist; subprocess exited 2 on P1"
+    },
+    "green": {
+      "command": "python3 B/public_tdd.py",
+      "outcome": "PUBLIC_BEHAVIOR_PASS",
+      "policies_checked": ["P1", "P2", "P3", "P4", "P5"]
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": ["solve.py:construct requested domains and total capacity", "solve.py:construct experimental regimes and group constraints"],
+      "test": "B/public_tdd.py checks requested domains, total capacity, regime thresholds, cardinality and group capacity for each public epsilon"
+    },
+    "R02": {
+      "implementation": ["solve.py:pwl adjacent-node MILP graph", "solve.py:add_clip exact max/min graph", "solve.py:construct layer-one and layer-two equations"],
+      "test": "B/public_tdd.py independently evaluates public interpolation, deficit clipping, realized totals, FOPT and FWIT at each output"
+    },
+    "R03": {
+      "implementation": ["solve.py:main --epsilon and --output interface", "solve.py:construct FWIT bound and maximize FOPT", "solve.py:main status and solution serialization"],
+      "test": "B/public_tdd.py invokes five epsilon values and checks output contract, finite values, FWIT limit and regimes"
+    },
+    "R04": {
+      "implementation": ["formulacao.md", "model.json", "evidence.json"],
+      "test": "red and green outcomes recorded above"
+    }
+  },
+  "policy_results": [
+    {"policy": "P1", "FOPT": 478838.35353625234, "FWIT": 1512109.412187, "solver_gap": 0.0},
+    {"policy": "P2", "FOPT": 491681.53876462363, "FWIT": 1728051.611471, "solver_gap": 2.3676976385860366e-16},
+    {"policy": "P3", "FOPT": 501279.4685542743, "FWIT": 1943993.810755, "solver_gap": 0.0},
+    {"policy": "P4", "FOPT": 508845.3805874992, "FWIT": 2159936.0100390003, "solver_gap": 0.0},
+    {"policy": "P5", "FOPT": 510307.9619746651, "FWIT": 2242453.54696496, "solver_gap": 0.0}
+  ]
+}

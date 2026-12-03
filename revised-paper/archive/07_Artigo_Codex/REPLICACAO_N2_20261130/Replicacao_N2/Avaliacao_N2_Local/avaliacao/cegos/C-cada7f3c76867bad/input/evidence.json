@@ -1,0 +1,134 @@
+{
+  "schema": "p2-implementation-evidence-v1",
+  "source": {
+    "path": "shared/problema_p2_public.json",
+    "sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+    "scope": "public file only"
+  },
+  "tdd": {
+    "test": "python3 B/public_tdd.py",
+    "red": {
+      "exit_code": 1,
+      "observed": "python3: cannot open file .../work/solve.py: [Errno 2] No such file or directory; subprocess.CalledProcessError on first epsilon 1512109.412187",
+      "stage": "before solve.py existed"
+    },
+    "green": {
+      "exit_code": 0,
+      "observed": "PUBLIC_BEHAVIOR_PASS",
+      "stage": "after implementation; all five public epsilon candidates"
+    }
+  },
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build requested variables and capacity",
+        "solve.py:build experimental regime implications, cardinality, group capacity",
+        "solve.py:build FWIT epsilon row"
+      ],
+      "verification": [
+        "B/public_tdd.py: fixed rate, domains, capacity, FWIT, regimes, cardinality, group capacity"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:LinearModel.pwl segment graph",
+        "solve.py:build layer1 deficits and exact clipping via valid Big-M",
+        "solve.py:build layer2 FOPT/FWIT equations"
+      ],
+      "verification": [
+        "B/public_tdd.py: direct interpolation and public function reevaluation at output",
+        "formulacao.md: proof that published deficit upper bounds remain below minimum q"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:--epsilon and --output CLI",
+        "solve.py:scipy.optimize.milp objective -FOPT",
+        "solve.py:status, requested, realized, R, FOPT, FWIT, solver_gap, regimes output"
+      ],
+      "verification": [
+        "B/public_tdd.py: five parameterized invocations and output contract",
+        "direct solver status/gap inspection across P1-P5"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md: mathematical formulation and semantics",
+        "model.json: structured model description and source hash",
+        "evidence.json: requirement trace and preserved tests"
+      ],
+      "verification": [
+        "JSON parse of model.json and evidence.json",
+        "source hash check"
+      ]
+    }
+  },
+  "direct_solver_inspection": [
+    {
+      "policy": "P1",
+      "status": "optimal",
+      "FOPT": 478838.353536,
+      "FWIT_minus_epsilon": 0.0,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      }
+    },
+    {
+      "policy": "P2",
+      "status": "optimal",
+      "FOPT": 491681.538767,
+      "FWIT_minus_epsilon": 0.0,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P3",
+      "status": "optimal",
+      "FOPT": 501279.468554,
+      "FWIT_minus_epsilon": 0.0,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P4",
+      "status": "optimal",
+      "FOPT": 508845.380587,
+      "FWIT_minus_epsilon": 0.0,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    },
+    {
+      "policy": "P5",
+      "status": "optimal",
+      "FOPT": 510307.961974,
+      "FWIT_minus_epsilon": -47047.7826414,
+      "solver_gap": 1.1406379137867182e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      }
+    }
+  ],
+  "files": {
+    "solve.py": "958a6c204c6975c81be8b4a8501639d4428b48f95d7304d8f871874b18858d0c",
+    "formulacao.md": "d3b365d7ba692d28b758fbb9b19d8a812fe66840146c1b3f4acf1191a18ffed8",
+    "model.json": "30af4be9047e2c94c90a3b69e30e3724d267837bb75fba221c914cff3378e241"
+  },
+  "scientific_scope": "Exact MILP for the supplied public mathematical model. No physical simulation or validation was performed."
+}

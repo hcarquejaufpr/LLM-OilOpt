@@ -1,0 +1,102 @@
+{
+  "schema": "p2-public-tdd-evidence-v1",
+  "scope": "only local public problem and public TDD; no network, private reference or OPM",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "tdd": [
+    {
+      "phase": "red",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 1,
+      "outcome": "FAIL: solve.py absent; subprocess exited 2 before checks"
+    },
+    {
+      "phase": "green",
+      "command": "python3 B/public_tdd.py",
+      "exit_code": 0,
+      "outcome": "PUBLIC_BEHAVIOR_PASS; all five public epsilon candidates passed"
+    }
+  ],
+  "solver_runs": [
+    {
+      "policy": "P1",
+      "status": "optimal",
+      "FOPT": 478838.353536,
+      "FWIT": 1512109.412187,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P2",
+      "status": "optimal",
+      "FOPT": 491681.538765,
+      "FWIT": 1728051.611471,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P3",
+      "status": "optimal",
+      "FOPT": 501279.468554,
+      "FWIT": 1943993.810755,
+      "solver_gap": 2.6090423923696505e-16
+    },
+    {
+      "policy": "P4",
+      "status": "optimal",
+      "FOPT": 508845.380587,
+      "FWIT": 2159936.010039,
+      "solver_gap": 0.0
+    },
+    {
+      "policy": "P5",
+      "status": "optimal",
+      "FOPT": 510307.961974,
+      "FWIT": 2242453.546969,
+      "solver_gap": 0.0
+    }
+  ],
+  "requirements": {
+    "R01": {
+      "implementation": [
+        "solve.py:build, q domains/capacity",
+        "solve.py:build, experimental regime rows"
+      ],
+      "test": "B/public_tdd.py checks fixed/domain/capacity, regime, group and cardinality"
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:pwl exact interval graph",
+        "solve.py:build deficit and clipping",
+        "solve.py:main objective and FWIT evaluation"
+      ],
+      "test": "B/public_tdd.py independently evaluates deficit, clipping, PWL FOPT and FWIT at returned points"
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main --epsilon/--output",
+        "solve.py:build FWIT epsilon row",
+        "solve.py:main JSON contract"
+      ],
+      "test": "B/public_tdd.py invokes five epsilon policies and checks required fields"
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "test": "documented public test results and trace above"
+    }
+  },
+  "limitations": "Public TDD checks feasibility and function values at returned points. MILP optimality status/gap are provided by HiGHS; no independent global enumeration was performed.",
+  "additional_checks": [
+    {
+      "command": "python3 -m py_compile solve.py",
+      "exit_code": 0,
+      "outcome": "syntax valid"
+    },
+    {
+      "command": "python3 solve.py --epsilon 0 --output /tmp/p2_infeasible_check.json",
+      "exit_code": 1,
+      "outcome": "structured infeasible JSON written; status=infeasible, empty solutions, null metrics, solver message retained"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "p2-public-replication-evidence-v1",
+  "scope": "public mathematical problem only; no network, external reference, private data, or OPM",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "tdd": {
+    "test": "B/public_tdd.py",
+    "red": {
+      "exit_code": 1,
+      "outcome": "test failed before implementation: solve.py missing; subprocess returned exit status 2"
+    },
+    "green": {
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "policies": [
+        {
+          "policy": "P1",
+          "epsilon_FWIT": 1512109.412187,
+          "exit_code": 0,
+          "public_check": true,
+          "status": "optimal",
+          "FOPT": 478838.35353625234,
+          "FWIT": 1512109.412187,
+          "solver_gap": 0.0
+        },
+        {
+          "policy": "P2",
+          "epsilon_FWIT": 1728051.611471,
+          "exit_code": 0,
+          "public_check": true,
+          "status": "optimal",
+          "FOPT": 491681.53876462363,
+          "FWIT": 1728051.611471,
+          "solver_gap": 1.1838488192930183e-16
+        },
+        {
+          "policy": "P3",
+          "epsilon_FWIT": 1943993.810755,
+          "exit_code": 0,
+          "public_check": true,
+          "status": "optimal",
+          "FOPT": 501279.4685542743,
+          "FWIT": 1943993.810755,
+          "solver_gap": 1.1611818270024594e-16
+        },
+        {
+          "policy": "P4",
+          "epsilon_FWIT": 2159936.010039,
+          "exit_code": 0,
+          "public_check": true,
+          "status": "optimal",
+          "FOPT": 508845.38058749924,
+          "FWIT": 2159936.010039,
+          "solver_gap": 0.0
+        },
+        {
+          "policy": "P5",
+          "epsilon_FWIT": 2289501.32961,
+          "exit_code": 0,
+          "public_check": true,
+          "status": "optimal",
+          "FOPT": 510307.9619739112,
+          "FWIT": 2242453.5469685593,
+          "solver_gap": 1.1406379137867182e-16
+        }
+      ]
+    }
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:formulate requested q domains, capacity, FWIT, experimental regimes/cardinality/group capacity"
+      ],
+      "test": [
+        "B/public_tdd.py:check domains, capacity, epsilon, regimes, cardinality, group"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl exact segment graph",
+        "solve.py:formulate deficits, exact clipping, realized rates, FOPT and FWIT"
+      ],
+      "test": [
+        "B/public_tdd.py:check recomputed PWL deficits, realized rates, FOPT, FWIT"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main CLI epsilon and output",
+        "solve.py:Model.solve maximize FOPT"
+      ],
+      "test": [
+        "B/public_tdd.py:five epsilon candidates and output schema",
+        "evidence.json:policy run status and solver gaps"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "test": [
+        "evidence.json:TDD red and green outcomes"
+      ]
+    }
+  },
+  "interpretation": "Optimality and reported gaps apply to the formulated public MILP only."
+}

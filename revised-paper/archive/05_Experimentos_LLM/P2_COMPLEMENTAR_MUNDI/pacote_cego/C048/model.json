@@ -1,0 +1,37 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "data_source": "shared/problema_p2_public.json",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize",
+  "objective": "FOPT",
+  "parameter": "epsilon_FWIT",
+  "variables": {
+    "q_i": "continuous, public fixed value or public domain",
+    "r_i": "continuous, determined by q_i minus exact clipped deficit",
+    "Q, Z, own_INJECT3": "continuous normalized features",
+    "deficit_i": "continuous affine function of normalized features and public PWL values",
+    "clip_i": "continuous nonnegative max(0, deficit_i) for nonzero models",
+    "positive_i": "binary max branch for nonzero models",
+    "segment_j": "binary active segment for each PWL graph",
+    "distance_j": "continuous segment distance, 0 <= distance_j <= width_j * segment_j",
+    "FOPT, FWIT": "continuous layer-two output variables"
+  },
+  "constraints": [
+    "q_INJECT1 = 79.5; all other q_i in their public domains",
+    "sum(q_i) <= capacity_requested",
+    "Q = (sum(q_i)-600)/20; own_INJECT3=(q_INJECT3-80)/20",
+    "each PWL: sum(segment_j)=1, x=sum(node_j*segment_j+distance_j), y=sum(value_j*segment_j+slope_j*distance_j)",
+    "deficit_i = public layer1 expression with exact PWL outputs",
+    "clip_i >= 0; clip_i >= deficit_i; clip_i <= U_i*positive_i; clip_i <= deficit_i-L_i*(1-positive_i)",
+    "r_i=q_i-clip_i; r_i=q_i when deficit model is empty",
+    "Z=(sum(r_i)-600)/20",
+    "FOPT=public layer2 FOPT equation using exact Z2 PWL",
+    "FWIT=public layer2 FWIT equation; FWIT<=epsilon_FWIT"
+  ],
+  "big_m_source": "public deficit_bounds, padded outward by 1e-7 solely for valid M",
+  "upper_clip_proof": "max public deficit bound plus padding is below minimum q_i for each nonzero deficit model",
+  "excluded_as_independent_constraints": ["deficit_bounds", "realized_bounds", "WBHP"],
+  "interpolation": "linear between consecutive public nodes, no extrapolation",
+  "experimental_extension": "When present, add public group capacity, high-regime cardinality and threshold implication constraints; output regimes"
+}

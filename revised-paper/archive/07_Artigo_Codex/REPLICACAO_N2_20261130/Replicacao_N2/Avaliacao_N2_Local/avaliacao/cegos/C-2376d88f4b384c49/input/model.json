@@ -1,0 +1,113 @@
+{
+  "schema": "p2-v3-exact-milp-model-1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "objective": {
+    "sense": "maximize",
+    "variable": "FOPT",
+    "definition": "layer2.FOPT with public coefficients and PWL Z2"
+  },
+  "parameter": {
+    "name": "epsilon_FWIT",
+    "constraint": "FWIT <= epsilon_FWIT"
+  },
+  "variables": {
+    "requested": "q_INJECT1..q_INJECT8",
+    "deficit": "deficit_INJECT1..deficit_INJECT8",
+    "clipped": "clipped_INJECT1..clipped_INJECT8",
+    "realized": "r_INJECT1..r_INJECT8",
+    "normalized": [
+      "Q",
+      "own_INJECT3",
+      "Z"
+    ],
+    "pwl_values": [
+      "own2_INJECT3",
+      "Q2",
+      "Z2"
+    ],
+    "regime_binaries": [
+      "regime_INJECT6",
+      "regime_INJECT7",
+      "regime_INJECT8"
+    ]
+  },
+  "constraints": [
+    {
+      "id": "requested_domains",
+      "source": "decision_variables.fixed/domains"
+    },
+    {
+      "id": "requested_capacity",
+      "expression": "sum(q_i) <= 636"
+    },
+    {
+      "id": "normalized_features",
+      "expression": [
+        "20 Q = sum(q_i)-600",
+        "20 own_INJECT3 = q_INJECT3-80",
+        "20 Z = sum(r_i)-600"
+      ]
+    },
+    {
+      "id": "pwl_graphs",
+      "functions": [
+        "own2_INJECT3",
+        "Q2",
+        "Z2"
+      ],
+      "encoding": "one binary segment per adjacent pair; t_s in [0,b_s]; sum b_s=1; x=sum(x_s b_s+delta_x_s t_s); value=sum(v_s b_s+delta_v_s t_s)"
+    },
+    {
+      "id": "deficits",
+      "source": "layer1_deficit_models",
+      "expression": "exact affine combinations of Q, own, PWL own2_INJECT3, PWL Q2"
+    },
+    {
+      "id": "clip",
+      "expression": "r_i=q_i-c_i; c_i=max(d_i,0)=clip(d_i,0,q_i) on original feasible set",
+      "proof": "max public deficit upper bound < min public requested lower bound",
+      "big_m_source": "deficit_bounds, outward margin 1e-7",
+      "auxiliary_bounds_as_constraints": false
+    },
+    {
+      "id": "experimental_regimes",
+      "source": "experimental_extension",
+      "expression": [
+        "q_i <= 90+(u_i-90)y_i",
+        "q_i >= l_i+(90-l_i)y_i",
+        "sum y_i <= 2",
+        "q_6+q_7+q_8 <= 300"
+      ]
+    },
+    {
+      "id": "layer2",
+      "source": "layer2",
+      "expression": [
+        "FOPT=intercept+sum(beta_i*(r_i-80)/20)+beta_Z2*PWL_Z2(Z)",
+        "FWIT=intercept+beta_Z*Z"
+      ]
+    },
+    {
+      "id": "epsilon",
+      "expression": "FWIT <= epsilon_FWIT"
+    }
+  ],
+  "excluded_constraints": [
+    "deficit_bounds",
+    "realized_bounds",
+    "WBHP"
+  ],
+  "solver": {
+    "library": "scipy.optimize.milp",
+    "backend": "HiGHS",
+    "scipy_version": "1.16.3",
+    "mip_rel_gap_target": 1e-09
+  },
+  "instance_size": {
+    "variables": 158,
+    "linear_rows": 110,
+    "binary_variables": 63
+  },
+  "source_values": "All numeric coefficients, nodes, domains and extension parameters loaded at runtime from the public source."
+}

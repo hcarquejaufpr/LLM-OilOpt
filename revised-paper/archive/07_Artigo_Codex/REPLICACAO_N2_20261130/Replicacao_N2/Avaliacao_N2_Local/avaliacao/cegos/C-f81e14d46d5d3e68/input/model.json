@@ -1,0 +1,34 @@
+{
+  "schema": "p2-public-exact-milp-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize FOPT",
+  "parameter": "epsilon_FWIT",
+  "linear_constraints": [
+    "q1 = 79.5; q2..q8 within public domains",
+    "sum(q) <= capacity_requested",
+    "Q = (sum(q)-600)/20; own_i = (q_i-80)/20",
+    "deficit_i = public layer1 model with exact PWL own2_INJECT3 and Q2 terms",
+    "r_i = q_i - max(deficit_i,0), exactly equivalent to public clipping on its domain",
+    "R = sum(r); Z = (R-600)/20",
+    "FOPT = public intercept + sum(beta_i*(r_i-80)/20) + beta_Z2*PWL_Z2(Z)",
+    "FWIT = public intercept + beta_Z*Z; FWIT <= epsilon_FWIT",
+    "experimental: y_i=0 implies q_i<=90; y_i=1 implies q_i>=90 for wells 6,7,8",
+    "experimental: sum(y)<=2; q6+q7+q8<=300"
+  ],
+  "pwl_encoding": {
+    "functions": ["own2_INJECT3", "Q2", "Z2"],
+    "per_segment": "binary b_j and continuous t_j with 0<=t_j<=b_j",
+    "graph": "sum b_j=1; x=sum[x_j*b_j+(x_{j+1}-x_j)*t_j]; f=sum[v_j*b_j+(v_{j+1}-v_j)*t_j]",
+    "extrapolation": false
+  },
+  "clipping_encoding": {
+    "per_well": "t>=0; t>=d; t<=Mplus*z; t<=d+Mminus*(1-z); r=q-t",
+    "big_m_source": "public deficit_bounds only, with 1e-6 outward margin",
+    "auxiliary_bounds_as_feasibility_constraints": false
+  },
+  "experimental_regime_output": "regimes maps INJECT6, INJECT7, INJECT8 to binary values",
+  "instance_size": {"variables": 169, "binary_variables": 66, "linear_rows": 127}
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "p2-milp-evidence-v1",
+  "source": "shared/problema_p2_public.json",
+  "source_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "red_green_tdd": {
+    "test": "python3 B/public_tdd.py",
+    "red": {
+      "exit_code": 1,
+      "outcome": "failed before implementation because solve.py did not exist"
+    },
+    "green": {
+      "exit_code": 0,
+      "stdout": "PUBLIC_BEHAVIOR_PASS",
+      "outcome": "five public epsilon candidates passed"
+    },
+    "public_test_modified": false
+  },
+  "requirement_trace": {
+    "R01": {
+      "implementation": [
+        "solve.py:build requested domain and capacity",
+        "solve.py:build experimental regime and group constraints"
+      ],
+      "verification": [
+        "B/public_tdd.py:check domains, capacity, regimes, cardinality, group"
+      ]
+    },
+    "R02": {
+      "implementation": [
+        "solve.py:Model.pwl exact adjacent-segment graph",
+        "solve.py:build deficit and clipping",
+        "solve.py:build layer2 equations"
+      ],
+      "verification": [
+        "B/public_tdd.py:check independent interpolation, clipping, FOPT, FWIT at returned solutions",
+        "formulacao.md:mathematical proof of clipping branch elimination"
+      ]
+    },
+    "R03": {
+      "implementation": [
+        "solve.py:main argparse and JSON output",
+        "solve.py:Model.solve global MILP objective and gap"
+      ],
+      "verification": [
+        "B/public_tdd.py:five parameter values and output fields",
+        "evidence.json:five run statuses and solver gaps",
+        "evidence.json:infeasible outcome"
+      ]
+    },
+    "R04": {
+      "implementation": [
+        "formulacao.md",
+        "model.json",
+        "evidence.json"
+      ],
+      "verification": [
+        "JSON parse of model.json and evidence.json",
+        "model.json:source hash and instance size"
+      ]
+    }
+  },
+  "public_candidate_runs": [
+    {
+      "policy": "P1",
+      "epsilon_FWIT": 1512109.412187,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 478838.35353625234,
+      "FWIT": 1512109.412187,
+      "R": 420.0000000000801,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 0
+      },
+      "public_behavior_check": "pass"
+    },
+    {
+      "policy": "P2",
+      "epsilon_FWIT": 1728051.611471,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 491681.53876462363,
+      "FWIT": 1728051.611471,
+      "R": 480.00000000003087,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 0,
+        "INJECT8": 1
+      },
+      "public_behavior_check": "pass"
+    },
+    {
+      "policy": "P3",
+      "epsilon_FWIT": 1943993.810755,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 501279.4685542743,
+      "FWIT": 1943993.810755,
+      "R": 539.9999999999817,
+      "solver_gap": 1.1611818270024594e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_behavior_check": "pass"
+    },
+    {
+      "policy": "P4",
+      "epsilon_FWIT": 2159936.010039,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 508845.3805874992,
+      "FWIT": 2159936.010039,
+      "R": 599.9999999999326,
+      "solver_gap": 0.0,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_behavior_check": "pass"
+    },
+    {
+      "policy": "P5",
+      "epsilon_FWIT": 2289501.32961,
+      "exit_code": 0,
+      "status": "optimal",
+      "FOPT": 510307.9619739112,
+      "FWIT": 2242453.5469685597,
+      "R": 622.9276733874675,
+      "solver_gap": 1.1406379137867182e-16,
+      "regimes": {
+        "INJECT6": 0,
+        "INJECT7": 1,
+        "INJECT8": 1
+      },
+      "public_behavior_check": "pass"
+    }
+  ],
+  "infeasible_probe": {
+    "epsilon_FWIT": 0,
+    "exit_code": 1,
+    "status": "infeasible"
+  },
+  "scope": "Mathematical MILP only; no OPM or physical validation.",
+  "limitations": [
+    "Public behavioral test checks feasibility and function values at reported solutions, not optimality independently.",
+    "Optimality and solver_gap are reported by HiGHS for the formulated MILP."
+  ]
+}

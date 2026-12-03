@@ -1,0 +1,29 @@
+{
+  "schema": "p2-exact-milp-v1",
+  "public_input": "shared/problema_p2_public.json",
+  "public_input_sha256": "e5dd7c1a89d87f5220a8bfbeba42f174bb10cee5f4d223f21b99c6682bfb222b",
+  "implementation": "solve.py",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "sense": "maximize",
+  "objective": "FOPT",
+  "parameter": "epsilon_FWIT",
+  "formulation": {
+    "requested": "public fixed value and interval domains; total requested capacity",
+    "features": "linear equalities for Q, own_i, R, Z and realized_i substitution",
+    "pwl": "adjacent-node convex weights with one binary selected segment for each public function",
+    "clipping": "exact max(deficit_i,0) disjunction using public deficit bounds as Big-M constants; public upper bounds prove clipping at q_i inactive",
+    "layer2": "public linear coefficients and exact Z2 piecewise interpolation",
+    "epsilon": "FWIT <= epsilon_FWIT",
+    "experimental_extension": "binary regimes for INJECT6-8, at most two high, group requested capacity 300"
+  },
+  "size_for_public_v3": {
+    "variables": 172,
+    "binary_variables": 66,
+    "linear_rows": 133
+  },
+  "excluded_from_feasible_set": [
+    "deficit_bounds as direct constraints",
+    "realized_bounds as direct constraints",
+    "WBHP external validation"
+  ]
+}

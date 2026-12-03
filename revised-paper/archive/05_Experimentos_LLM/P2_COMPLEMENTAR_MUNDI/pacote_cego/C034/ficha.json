@@ -1,0 +1,118 @@
+{
+  "candidate_id": "C034",
+  "M1": "FAIL",
+  "reviewer": "deterministic-public-checker-v1",
+  "exposure_to_condition_or_reference": false,
+  "masking_checked": false,
+  "criteria": {
+    "artifacts": {
+      "decision": "PASS",
+      "evidence": "Required files present, Python AST and JSON parsed",
+      "reason": "Mechanical syntax/format verification only"
+    },
+    "architecture": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "domains": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "capacity": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "normalization": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "deficits": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "clipping": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "pwl": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "big_m": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "objective": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "budget": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "no_extra_constraints": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "no_hardcode": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "implementation": {
+      "decision": "FAIL",
+      "evidence": "{\"policy\": \"P1\", \"solution\": {\"status\": \"optimal\", \"epsilon_FWIT\": 1512109.412187, \"requested\": {\"INJECT1\": 79.5, \"INJECT2\": 34.5, \"INJECT3\": 59.5, \"INJECT4\": 34.5, \"INJECT5\": 34.5, \"INJECT6\": 59.5, \"INJECT7\": 59.5, \"INJECT8\": 60.09216394456522}, \"realized\": {\"INJECT1\": 79.5, \"INJECT2\": 34.5, \"INJECT3\": 57.90783605551501, \"INJECT4\": 34.5, \"INJECT5\": 34.5, \"INJECT6\": 59.5, \"INJECT7\": 59.5, \"INJECT8\": 60.09216394456522}, \"R\": 420.00000000008026, \"FOPT\": 478838.3535362523, \"FWIT\": 1512109.4121870003, \"solver_gap\": 0.0, \"validation\": {\"max_realized_residual\": 2.1316282072803006e-14, \"FOPT_residual\": 5.820766091346741e-11, \"FWIT_residual\": 2.3283064365386963e-10, \"capacity_residual\": 0, \"epsilon_residual\": 2.3283064365386963e-10}}, \"exception\": \"KeyError\", \"trace\": \"Traceback (most recent call last):\\n  File \\\"${PROJECT_ROOT}/05_Experimentos_LLM/P2_COMPLEMENTAR_MUNDI/m1_automatico.py\\\", line 25, in assess\\n    try:m.check(P,solution,policy['epsilon_FWIT'])\\n        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"${PROJECT_ROOT}/05_Experimentos_LLM/P2_COMPLEMENTAR_MUNDI/N2/B/public_tdd.py\\\", line 39, in check\\n    e=p['experimental_extension'];ys=s['regimes'];assert set(ys)==set(e['wells'])\\n                                     ~^^^^^^^^^^^\\nKeyError: 'regimes'\\n\"}",
+      "reason": "Public contract/function counterexample; no private optimum used"
+    },
+    "regimes": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "cardinality": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    },
+    "group": {
+      "decision": "PENDING",
+      "evidence": "",
+      "reason": ""
+    }
+  },
+  "errors": [
+    "interpretation"
+  ],
+  "adjudication": {
+    "required": false,
+    "resolved": false,
+    "decision_reason": ""
+  },
+  "mode": "AUTOMATIC_COUNTEREXAMPLE",
+  "checks": [],
+  "automatic_proof": {
+    "criterion": "implementation",
+    "kind": "artifact_or_public_counterexample",
+    "evidence": "{\"policy\": \"P1\", \"solution\": {\"status\": \"optimal\", \"epsilon_FWIT\": 1512109.412187, \"requested\": {\"INJECT1\": 79.5, \"INJECT2\": 34.5, \"INJECT3\": 59.5, \"INJECT4\": 34.5, \"INJECT5\": 34.5, \"INJECT6\": 59.5, \"INJECT7\": 59.5, \"INJECT8\": 60.09216394456522}, \"realized\": {\"INJECT1\": 79.5, \"INJECT2\": 34.5, \"INJECT3\": 57.90783605551501, \"INJECT4\": 34.5, \"INJECT5\": 34.5, \"INJECT6\": 59.5, \"INJECT7\": 59.5, \"INJECT8\": 60.09216394456522}, \"R\": 420.00000000008026, \"FOPT\": 478838.3535362523, \"FWIT\": 1512109.4121870003, \"solver_gap\": 0.0, \"validation\": {\"max_realized_residual\": 2.1316282072803006e-14, \"FOPT_residual\": 5.820766091346741e-11, \"FWIT_residual\": 2.3283064365386963e-10, \"capacity_residual\": 0, \"epsilon_residual\": 2.3283064365386963e-10}}, \"exception\": \"KeyError\", \"trace\": \"Traceback (most recent call last):\\n  File \\\"${PROJECT_ROOT}/05_Experimentos_LLM/P2_COMPLEMENTAR_MUNDI/m1_automatico.py\\\", line 25, in assess\\n    try:m.check(P,solution,policy['epsilon_FWIT'])\\n        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"${PROJECT_ROOT}/05_Experimentos_LLM/P2_COMPLEMENTAR_MUNDI/N2/B/public_tdd.py\\\", line 39, in check\\n    e=p['experimental_extension'];ys=s['regimes'];assert set(ys)==set(e['wells'])\\n                                     ~^^^^^^^^^^^\\nKeyError: 'regimes'\\n\"}",
+    "reason": "Public contract/function counterexample; no private optimum used"
+  },
+  "input_hashes": {
+    "solve.py": "b3626fb655551efc2953d37ac94a9059dff291e629a0efdc6b8e3d560cdf72be",
+    "model.json": "0f1f4ea3f6e3d8c2530057057239ff36148108a89f86fdfc0b0a1f09759c3e4a",
+    "CONTRATO_ENTREGA.md": "7542a6841f07b3fd9ae0546f3f467252d42675a3c7e8e9b7fbae068b544cba2b",
+    "PROMPT_CONDICAO_A.md": "7542a6841f07b3fd9ae0546f3f467252d42675a3c7e8e9b7fbae068b544cba2b",
+    "formulacao.md": "8c60e3bc60891541d34fbb84498a0a5d57f00935bf22591a162cbe8d4084508f",
+    "evidence.json": "8e026e8712fc5b0691d7c297910f62aab0991c22ba7ee49eae6286ec3d4d2b37"
+  }
+}
