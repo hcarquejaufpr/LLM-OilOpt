@@ -11,7 +11,7 @@ def verify():
         if not p.is_file() or p.is_symlink() or sha(p)!=h:bad.append(name)
         checked+=1
     manifest_names={s.split('  ',1)[1] for s in (ROOT/'SHA256SUMS').read_text().splitlines()}
-    actual={str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.relative_to(ROOT).parts and p.name!='SHA256SUMS'}
+    actual={str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.relative_to(ROOT).parts and p!=ROOT/'SHA256SUMS'}
     if actual!=manifest_names:bad+=sorted(actual.symmetric_difference(manifest_names))
     provenance=json.loads((ROOT/'revised-paper/PROVENANCE.json').read_text())
     for r in provenance['files']:
